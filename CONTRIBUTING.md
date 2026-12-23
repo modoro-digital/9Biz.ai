@@ -9,7 +9,7 @@ Code, bug reports, documentation and translations are all welcome.
 - You sign a [Contributor License Agreement](CLA.md) once. It lets MODORO also use your contribution in commercial versions, including the hosted service and paid licenses.
 - The CLA does not give you the right to run 9BIZ.AI as a hosted service.
 
-If you would rather own and sell your work yourself, build a plugin with the MIT-licensed SDK. No CLA is needed for your own plugins.
+If you would rather own and sell your work yourself, build an agent or plugin with the MIT-licensed SDK. No CLA is needed for your own agents and plugins.
 
 ## How to contribute
 
