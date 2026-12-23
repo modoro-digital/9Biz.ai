@@ -1,4 +1,4 @@
-# 9BIZ.AI
+# 9BIZ.AI - The first business platform with agents
 
 ## Find a great product. Let 9BIZ.AI handle the business.
 
