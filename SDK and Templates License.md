@@ -1,7 +1,7 @@
 # 9BIZ.AI SDK and Templates License
 
-This license covers everything in this repository: the SDK, sample plugins and
-templates. What you build with them is yours to keep private, publish or sell.
+This license covers everything in this repository: the SDK, sample agents,
+plugins and templates. What you build with them is yours to keep private, publish or sell.
 
 It does not cover the 9BIZ.AI core, which uses the Elastic License 2.0, or the
 9BIZ.AI name and logo, which are covered by the trademark policy in the core
