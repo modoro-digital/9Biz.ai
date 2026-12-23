@@ -14,7 +14,7 @@ Most people never need this page. 9BIZ.AI is free to use, modify and self-host, 
 |---|---|
 | Your company runs 9BIZ.AI for its own staff | No |
 | You install, customize or teach 9BIZ.AI for a client who runs it on their own infrastructure | No |
-| You sell a plugin built with the MIT-licensed SDK | No |
+| You sell an agent or plugin built with the MIT-licensed SDK | No |
 | You run 9BIZ.AI on your servers and clients pay to access it | **Yes** |
 | You operate a separate 9BIZ.AI instance for each client | **Yes** |
 | You ship 9BIZ.AI under your own brand | **Yes** |
