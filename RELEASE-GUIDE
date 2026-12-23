@@ -1,0 +1,41 @@
+# 9BIZ.AI release guide
+
+Internal to MODORO. Do not publish this file on GitHub.
+
+## Before making the repositories public
+
+- [ ] Check that `9bizclaw@modoro.com.vn` receives outside email and has an owner
+- [ ] Check "MODORO CORP" against the English name on the business registration
+- [ ] Have an IP lawyer review `CLA.md`, `NOTICE`, `COMMERCIAL.md` and `TRADEMARK.md`
+- [ ] Review the license of every dependency; keep GPL and AGPL code out of the core
+- [ ] Confirm MODORO owns the code written by employees, freelancers and partners
+- [ ] Scan the full Git history for passwords, API keys and customer data
+- [ ] Show the notice and logo on the sign-in screen and in the footer
+- [ ] Search and file the 9BIZ.AI trademark in target markets
+- [ ] Add installation steps to `README.md`
+
+## Publishing on GitHub
+
+1. Create two private repositories: `9biz-ai` (core) and `9biz-ai-sdk` (SDK and templates). Choose **No license** in the license menu.
+2. Copy each folder into the repository with the same name. Do not edit the license terms in either `LICENSE.md` file.
+3. If there is a `package.json`, set `"license": "Elastic-2.0"` for the core and `"license": "MIT"` for the SDK repository.
+4. Turn on Issues, Discussions, private vulnerability reporting and protection for the `main` branch.
+5. Set up a CLA signing tool for pull requests to the core.
+6. Finish the checklist above, then make the repositories public.
+
+## In-product notice
+
+```html
+<footer>
+  <img src="/logo-9biz-ai.svg" alt="9BIZ.AI" height="20">
+  Powered by 9BIZ.AI © MODORO CORP
+</footer>
+```
+
+The option to hide this notice must be locked by a license key and available only to white-label customers.
+
+## License discipline
+
+- Never copy code from the core into the MIT-licensed SDK repository.
+- Never merge a pull request into the core without a signed CLA.
+- Grant SaaS or white-label rights only through a signed contract.
