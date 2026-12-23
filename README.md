@@ -1,8 +1,10 @@
 # 9BIZ.AI
 
-**Run your business with a team of AI agents.**
+## Find a great product. Let 9BIZ.AI handle the business.
 
-9BIZ.AI is a source-available business platform where each AI agent has a job: marketing, sales, customer care or operations. Agents attract customers on social media, answer their messages, move deals forward and report their work on a shared board. Your people assign the work, train the agents and make the decisions.
+9BIZ.AI is a source-available business platform run by a team of AI agents. You bring a good product and set the goals. The agents find customers, talk to them, sell, provide support and report back on a shared board.
+
+Start with the built-in agents, add more from the Agent Store, or build your own and sell it.
 
 Run it on your own machine or in the cloud. Manage it from the web or your phone. Built in Rust.
 
@@ -10,16 +12,19 @@ Run it on your own machine or in the cloud. Manage it from the web or your phone
 
 ## Why 9BIZ.AI
 
-A growing business often runs on separate tools for social posts, chat, sales pages, customer records and tasks. Information gets lost between them, and adding a chatbot only adds one more tool.
+Many people can make a good product. Far fewer can also run marketing, sales, support and operations at the same time. The usual answer is to hire a team or piece together separate tools, and information gets lost between them.
 
-9BIZ.AI puts the work in one place:
+9BIZ.AI puts that work in one place:
 
 - **Agents with roles.** Each one has a job, goals, knowledge and limits, like a member of staff.
 - **One customer record.** Every message, order and deal belongs to the same customer.
 - **Visible work.** Agents and people share one task board, so you can see who did what, and why.
+- **An open store.** When you need a new skill, install an agent that has it.
 - **Your data, your choice.** Host it yourself or in the cloud.
 
-## Meet the agents
+## Built-in agents
+
+Every workspace starts with a basic team:
 
 | Agent | What it does |
 |---|---|
@@ -27,7 +32,57 @@ A growing business often runs on separate tools for social posts, chat, sales pa
 | **Sales** | Qualifies leads, recommends products, follows up, updates the pipeline |
 | **Customer care** | Answers questions, handles order requests, passes difficult cases to a person |
 | **Operations** | Creates and assigns tasks, sends reminders, prepares reports |
-| **Your own** | Built with the SDK for the way your business works |
+
+Train them with your own products, policies and examples.
+
+## Agent Store
+
+Need a real estate sales agent, a restaurant booking agent or a specialist in your language? Find one in the store and add it to your team.
+
+**For businesses:** see what an agent does, what it costs and which permissions it needs before you install it.
+
+**For developers:** package your expertise as an agent, publish it, and offer it free or for a price.
+
+### What is inside an agent
+
+| Part | What it is | Example |
+|---|---|---|
+| **Role** | The job, goals and limits | Book tables; never confirm more than 20 guests |
+| **Skills** | How to do specific work | Handle a booking change |
+| **Knowledge** | What it needs to know | Menu, opening hours, house rules |
+| **Tools** | What it can use to act | Calendar, messaging, payment link |
+| **Permissions** | What it may access | Read bookings; send messages |
+
+An early sketch of an agent package. The format will change:
+
+```yaml
+name: restaurant-booking
+version: 0.1.0
+role: Manage table bookings for a restaurant
+skills:
+  - skills/new-booking.md
+  - skills/change-booking.md
+knowledge:
+  - knowledge/booking-policy.md
+tools:
+  - calendar
+  - messaging
+permissions:
+  - bookings:read
+  - bookings:write
+  - messages:send
+requires_approval:
+  - bookings.large_group
+```
+
+### Trust in the store
+
+- Agents declare their permissions, and you approve them before installation.
+- Agents are reviewed before they are listed.
+- Each agent runs in isolation and cannot read another agent's private data.
+- Your business data is not shared with the agent's developer unless you allow it.
+
+Store terms, fees and payouts will be published before the store opens.
 
 ## Features
 
@@ -47,7 +102,7 @@ Each channel works through its official API and follows that platform's rules.
 
 ### CRM
 
-- Customer profiles with full conversation and purchase history
+- Customer profiles with conversations, orders, activity and preferences in one place
 - Products and services catalog, which agents use to answer and recommend
 - Sales pipeline with stages you define
 
@@ -56,6 +111,12 @@ Each channel works through its official API and follows that platform's rules.
 - Invite employees, freelancers and partners
 - Control what each person and each agent can see and do
 - Assign work to agents and train them with documents, examples and feedback
+
+### Analytics
+
+- Results by agent, channel and mission
+- Which conversations and content led to sales
+- Agent quality: response time, handovers and customer feedback
 
 ### Tasks and Kanban
 
@@ -71,19 +132,30 @@ Each channel works through its official API and follows that platform's rules.
 
 ## How it works
 
+You set a goal. 9BIZ.AI turns it into work, does the work, and learns from the result.
+
 ```mermaid
 flowchart LR
-    C[Customers] --> CH[Social, chat and sales pages]
-    CH <--> CORE[9BIZ.AI core]
-    CORE <--> A[AI agents]
-    CORE <--> DB[(CRM, products, pipeline)]
-    CORE <--> T[Tasks and Kanban]
-    P[Your team] <--> UI[Web and mobile app]
-    UI <--> CORE
-    A <--> M[AI models]
+    D[Your data<br/>products, company, customers] --> G[Goal<br/>what you want to achieve]
+    G --> M[Missions<br/>who to reach, and why]
+    M --> A[Agents<br/>choose and take the next step]
+    A --> T[Tools<br/>CRM, orders, content]
+    A --> C[Channels<br/>chat, social, sales pages]
+    C --> R[Results<br/>replies, orders, revenue]
+    T --> R
+    R --> D
+    P[Your team] -.->|approve, train, correct| A
 ```
 
-**An example:**
+| Step | What happens | Example |
+|---|---|---|
+| **1. Goal** | You say what you want | Get more first-time coffee buyers to order again this quarter |
+| **2. Insight** | 9BIZ.AI looks for patterns in your data | Most repeat orders come about four weeks after the first bag |
+| **3. Mission** | The goal becomes work for specific customers | Reach first-time buyers in week four |
+| **4. Action** | Agents write, reply, recommend and follow up | Send a message to customers who agreed to receive one |
+| **5. Result** | You see what worked and what it earned | Replies, orders and revenue for each mission |
+
+**Inside one conversation:**
 
 1. A customer asks about a product on WhatsApp.
 2. The Sales agent checks the catalog, answers and creates a lead.
@@ -92,7 +164,9 @@ flowchart LR
 5. You approve it from your phone.
 6. The agent replies, updates the pipeline and logs the result on the task.
 
-## People stay in control
+## You stay in control
+
+9BIZ.AI handles the daily work. You own the product, the promises made to customers and the final decisions.
 
 - **Approval rules.** Choose which actions need a person, such as discounts, refunds or public posts.
 - **Limits.** Each agent gets only the data and tools its job needs.
@@ -127,9 +201,9 @@ Installation packages are not available yet. Watch this repository to hear about
 | Phase | Focus | Status |
 |---|---|---|
 | **1. Foundation** | Rust core, workspace, roles, CRM, task board | In design |
-| **2. First agents** | Customer care and Sales agents, first messaging channel, approval rules | Planned |
-| **3. Growth** | Marketing agent, social publishing, sales pages, mobile app | Planned |
-| **4. Ecosystem** | SDK, plugins, Operations agent, more channels, local AI models | Planned |
+| **2. First agents** | Built-in Customer care and Sales agents, first messaging channel, approval rules | Planned |
+| **3. Growth** | Built-in Marketing and Operations agents, social publishing, sales pages, analytics, mobile app | Planned |
+| **4. Ecosystem** | Agent SDK, Agent Store, more channels, local AI models | Planned |
 
 Have an idea or a need we missed? Open a discussion.
 
@@ -149,7 +223,7 @@ The core is licensed under the [Elastic License 2.0](LICENSE.md). It is source-a
 |---|---|
 | Download, run and modify 9BIZ.AI for free | Yes |
 | Use it inside your company, on your own machine or cloud server | Yes |
-| Build and sell your own plugins with the SDK | Yes |
+| Build and sell your own agents and plugins with the SDK | Yes |
 | Offer 9BIZ.AI to others as a hosted or managed service | Only with a [commercial license](COMMERCIAL.md) |
 | Remove or replace the 9BIZ.AI notice and logo | Only with a [commercial license](COMMERCIAL.md) |
 
