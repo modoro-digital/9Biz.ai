@@ -2,7 +2,7 @@
 
 > **Trạng thái: đề xuất, chưa duyệt (25/12/2026).** Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
 
-**65 màn hình, 8 mục menu chính, ba đợt:** 37 màn đợt 1, 19 màn đợt 2, 9 màn đợt 3.
+**67 màn hình, 8 mục menu chính, ba đợt:** 39 màn đợt 1, 19 màn đợt 2, 9 màn đợt 3.
 
 - Một "màn" là một trang, hoặc một tab hay khung chi tiết có nội dung riêng. Hộp xác nhận, thông báo nhỏ và trạng thái trống không tính.
 - "Đợt" là thứ tự lập trình đề xuất, không phải giai đoạn trong README.
@@ -12,7 +12,7 @@
 ## Cây menu 9Biz.ai
 
 ```
-9BIZ.AI (65)
+9BIZ.AI (67)
 ├── Before the app (4)
 │   ├── Set up workspace
 │   ├── Sign in
@@ -73,10 +73,12 @@
 │       └── AI usage
 │
 └── BOTTOM OF MENU
-    ├── Settings (12)
+    ├── Settings (14)
     │   ├── General
     │   ├── Account
     │   ├── Members and roles
+    │   ├── Departments
+    │   │   └── Department details
     │   ├── Channels
     │   │   ├── Connect a channel
     │   │   └── Channel details
@@ -122,7 +124,7 @@
 | C1 | New chat | Chọn trợ lý, giao việc bằng chữ, giọng nói hoặc file. Xem lại các cuộc chat cũ. | 1 |
 | C2 | Conversation | Làm việc với trợ lý, xem các bước và file tạo ra, duyệt ngay trong chat, chia đôi màn hình. | 1 |
 | C3 | Team room | Nhân sự và trợ lý bàn một ca trong nội bộ. Luôn ghi rõ “Internal”, không gửi được cho khách từ đây. | 1 |
-| D1 | Inbox | Gom tin khách từ mọi kênh, trả lời, xem ai đang phụ trách và hồ sơ khách ở cột bên. | 1 |
+| D1 | Inbox | Hội thoại đa kênh: gom tin khách từ mọi kênh và mọi tài khoản. Lọc theo kênh, phòng ban, người phụ trách, chưa trả lời. Trả lời qua đúng kênh khách nhắn, giao cho người, phòng ban hoặc trợ lý, ghi chú nội bộ, xem hồ sơ khách ở cột bên. | 1 |
 | D2 | Handover | Xem vì sao trợ lý cần người, tóm tắt ca và gợi ý trả lời. Nhận ca, trả lại trợ lý hoặc đóng ca. | 1 |
 
 ### E. Customers
@@ -155,7 +157,7 @@
 
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
-| G1 | Team | Danh sách trợ lý, vai trò, trạng thái. Dừng một hoặc tất cả trợ lý. | 1 |
+| G1 | Team | Danh sách trợ lý theo phòng ban, vai trò, trạng thái. Dừng một hoặc tất cả trợ lý. | 1 |
 | G2 | Agent overview | Việc đang làm, việc chờ người, kết quả và chi phí của một trợ lý. | 1 |
 | G3 | Agent skills | Bật, tắt kỹ năng và công cụ của trợ lý. | 2 |
 | G4 | Agent profile and rules | Tên, vai trò, giọng nói, giới hạn, kênh phụ trách và khi nào phải hỏi người. | 1 |
@@ -185,16 +187,18 @@
 | --- | --- | --- | --- |
 | J1 | General | Thông tin doanh nghiệp, ngôn ngữ, múi giờ, tiền tệ, sáng tối, loại thông báo muốn nhận. | 1 |
 | J2 | Account | Hồ sơ cá nhân, mật khẩu, các thiết bị đang đăng nhập. | 1 |
-| J3 | Members and roles | Mời người, chọn vai trò, thu hồi lời mời, khóa thành viên. | 1 |
+| J3 | Members and roles | Mời người, chọn vai trò và phòng ban, chọn trợ lý được làm việc cùng, thu hồi lời mời, khóa thành viên. | 1 |
 | J4 | Channels | Các kênh đã nối, trạng thái, cảnh báo mất kết nối. | 1 |
 | J5 | Connect a channel | Nối kênh mới từng bước, kiểm tra trước khi bật. | 1 |
 | J6 | Channel details | Trợ lý phụ trách, giờ trả lời, ai được nhắn, đăng nhập lại hoặc ngắt kênh. | 1 |
-| J7 | Permissions and security | Việc nào phải duyệt, trợ lý được dùng dữ liệu nào, quyền đã cấp sẵn, khóa bí mật. | 1 |
+| J7 | Permissions and security | Bảng quyền theo vai trò và phòng ban cho cả người và trợ lý: xem, sửa, gửi, duyệt. Việc nào phải duyệt, quyền đã cấp sẵn, khóa bí mật. | 1 |
 | J8 | AI models | Nối tài khoản AI, chọn model mặc định, dự phòng và mức chi tối đa. | 1 |
 | J9 | Apps and MCP | Nối lịch, email, bảng tính và công cụ ngoài. | 2 |
 | J10 | Remote access | Tên miền, đường truy cập từ xa, kiểm tra kết nối và ghép điện thoại. | 1 |
 | J11 | Backup | Sao lưu, kiểm tra bản sao và khôi phục. | 1 |
 | J12 | System and updates | Tình trạng máy chủ, hàng đợi tin, cập nhật phiên bản, nhật ký lỗi. | 1 |
+| J13 | Departments | Danh sách phòng ban, trưởng phòng, số người và số trợ lý. Tạo, đổi tên, đóng phòng ban. | 1 |
+| J14 | Department details | Người và trợ lý trong phòng, kênh phụ trách, dữ liệu được xem, ai duyệt và ai nhận ca khi trợ lý cần người. | 1 |
 
 ### K. Account menu
 
@@ -238,13 +242,14 @@ Nguồn: [đặc tả giao diện, mục 29 đến 31](../sad/9BIZ-Local-SAD.vi.
 | [Orca](https://github.com/stablyai/orca/blob/main/docs/site/content/docs/bots/index.mdx) | Nhóm “Needs you” đặt đầu Today và Agent overview, một hộp Notifications chung, trả lời ngay tại thẻ | Quản lý nhánh mã, source control, chạy lệnh |
 | [Grok Bot](https://grok.com/news/designing-grok-bot) | Trợ lý là trung tâm, trạng thái hiện ngay trên avatar, thẻ duyệt nằm trong chat | Màn điều khiển máy tính của trợ lý |
 
-## Chưa nằm trong 65 màn
+## Chưa nằm trong 67 màn
 
 App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. README xếp cả ba vào giai đoạn 3. Bản web vẫn phải dùng được trên điện thoại.
 
 ## Còn phải chốt
 
 - **A1 Set up workspace.** RD đề xuất thiết lập trên web, SAD hiện yêu cầu IPC tại máy. Chưa lập trình màn này trước khi PO quyết định và SAD được cập nhật.
+- **J13, J14 Departments.** SAD hiện chỉ có 5 vai trò cố định, chưa có phòng ban. Cần bổ sung vào SAD, cơ sở dữ liệu và kiểm tra quyền ở máy chủ trước khi lập trình. Doanh nghiệp một người thì ẩn phần này cho tới khi mời người thứ hai.
 - **J5 Connect a channel.** SAD và RD còn khác nhau về Zalo. Thứ tự các kênh đầu tiên cũng chưa chốt.
 - **E7 Sequence editor.** Mỗi kênh có giới hạn gửi tin riêng. Màn này phải báo giới hạn trước khi gửi.
 - **K2 Checkout.** Chưa chọn cổng thanh toán.
