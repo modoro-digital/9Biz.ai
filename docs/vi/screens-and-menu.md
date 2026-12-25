@@ -1,8 +1,8 @@
 # Danh sách màn hình và cây menu 9BIZ.AI
 
-> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 15 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu và lịch đang chờ duyệt. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
+> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
 
-**82 màn hình, 8 mục menu chính, ba đợt:** 57 màn đợt 1, 16 màn đợt 2, 9 màn đợt 3. Đợt 1 tăng từ 39 lên 57: 15 màn mới, và 3 màn E4, E5, I1 chuyển lên từ đợt 2.
+**84 màn hình, 8 mục menu chính, ba đợt:** 59 màn đợt 1, 16 màn đợt 2, 9 màn đợt 3. Đợt 1 tăng từ 39 lên 59: 17 màn mới, và 3 màn E4, E5, I1 chuyển lên từ đợt 2.
 
 - Một "màn" là một trang, hoặc một tab hay khung chi tiết có nội dung riêng. Hộp xác nhận, thông báo nhỏ và trạng thái trống không tính.
 - "Đợt" là thứ tự lập trình đề xuất, không phải giai đoạn trong README.
@@ -12,7 +12,7 @@
 ## Cây menu 9Biz.ai
 
 ```
-9BIZ.AI (82)
+9BIZ.AI (84)
 ├── Before the app (4)
 │   ├── Set up workspace
 │   ├── Sign in
@@ -20,6 +20,7 @@
 │   └── Service status
 │
 ├── MAIN MENU
+│   ├── Get started (1, chỉ hiện khi chưa xong các bước)
 │   ├── Home (4)
 │   │   ├── Today
 │   │   ├── Ideas
@@ -84,6 +85,7 @@
 │       └── AI usage
 │
 └── BOTTOM OF MENU
+    ├── Mobile app (1)
     ├── Settings (18)
     │   ├── General
     │   ├── Account
@@ -131,6 +133,7 @@
 | B2 | Ideas | Chọn mẫu việc có sẵn để giao cho trợ lý. | 3 |
 | B3 | Search | Tìm khách, đơn, hội thoại, tài liệu, hoặc nhảy tới màn khác bằng bàn phím. | 2 |
 | B4 | Notifications | Danh sách việc mới. Lọc phần chưa đọc, mở thẳng nơi cần xử lý. | 1 |
+| B5 | Get started | Trang mở mặc định sau đăng nhập khi chưa xong 6 bước: tạo doanh nghiệp, nối AI, nối kênh, dạy tài liệu, tạo trợ lý, thử rồi bật. Có tiến độ, thời gian còn lại, nút bỏ qua tạm. Xong hết thì tự rời menu. | 1 |
 
 ### C. Chat và D. Inbox
 
@@ -229,6 +232,7 @@
 | J16 | Object settings | Trường, liên kết, khung xem đã lưu và thời hạn của một đối tượng. Tắt mà không mất dữ liệu. | 1 |
 | J17 | Edit field | Loại trường, lựa chọn, bắt buộc, không trùng, ai được xem và sửa, trợ lý nào được đọc, truy vấn, ghi. | 1 |
 | J18 | Import and duplicates | Nhập khách từ file, ghép cột, gộp hồ sơ trùng, hoàn tác lần nhập. | 1 |
+| J19 | Mobile app | Nối app điện thoại bằng mã quét dùng một lần, danh sách máy đã nối, đăng xuất từ xa, chọn việc báo về điện thoại, khóa bằng khuôn mặt hoặc vân tay. | 1 |
 
 ### K. Account menu
 
@@ -271,6 +275,12 @@
 | Trường tự thêm, nhập file, gộp trùng | J15 đến J18 |
 | Báo cáo | I1 |
 
+**Get started**
+
+1. Chưa xong 6 bước thì sau đăng nhập luôn mở trang này, mục Get started nằm đầu menu kèm số bước đã xong.
+2. Bỏ qua tạm được, nhưng mục trong menu vẫn còn cho tới khi xong.
+3. Áp dụng cho chủ doanh nghiệp. Nhân viên được mời vào thẳng Today, vì họ không có quyền làm các bước này.
+
 **Tự thêm trường dữ liệu**
 
 1. Bộ CRM có sẵn dùng được ngay, không phải cấu hình trước.
@@ -279,7 +289,7 @@
 
 ## Khớp với tài liệu của đội kỹ thuật
 
-SAD đã đặc tả 17 màn, mã U01 đến U17. Tất cả đã nằm trong đợt 1. 15 màn mới (E9 đến E13, F9 đến F13, G11, J15 đến J18) chưa có trong đặc tả:
+SAD đã đặc tả 17 màn, mã U01 đến U17. Tất cả đã nằm trong đợt 1. 17 màn mới (B5, E9 đến E13, F9 đến F13, G11, J15 đến J19) chưa có trong đặc tả:
 
 | Màn trong đặc tả | Màn ở đây |
 | --- | --- |
@@ -309,7 +319,7 @@ Nguồn: [đặc tả giao diện, mục 29 đến 31](../sad/9BIZ-Local-SAD.vi.
 | [Grok Bot](https://grok.com/news/designing-grok-bot) | Trợ lý là trung tâm, trạng thái hiện ngay trên avatar, thẻ duyệt nằm trong chat | Màn điều khiển máy tính của trợ lý |
 | [Twenty CRM](https://docs.twenty.com/user-guide/data-model/overview) | Đối tượng có sẵn và tự thêm, trường có kiểu, liên kết hai chiều, tắt thay vì xóa, [quyền tới từng trường và gán được cho trợ lý](https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions) | Trường JSON, mảng, chỉ mục và bảng nối: tự xử lý ngầm, không bắt chủ doanh nghiệp hiểu |
 
-## Chưa nằm trong 82 màn
+## Chưa nằm trong 84 màn
 
 App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. README xếp cả ba vào giai đoạn 3. Bản web vẫn phải dùng được trên điện thoại.
 
@@ -322,6 +332,7 @@ App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. R
 - **J15 đến J17 Data model.** Cần chốt cách lưu trường tự thêm trước khi tạo bảng khách hàng, vì sửa sau rất tốn. Nên khóa kiểu trường khi đã có dữ liệu.
 - **F12, F13 đặt lịch.** Đây là trang công khai đầu tiên của máy chủ khách: cần chống spam, giới hạn số lần đặt và chống trùng giờ. Khách chỉ mở được khi máy chủ có đường truy cập từ xa (J10). Doanh nghiệp không nhận lịch thì ẩn cả hai.
 - **F11 giờ dự kiến xong.** Lấy từ thời gian của các việc tương tự. Chưa đủ dữ liệu thì chỉ hiện hạn chót, không đoán.
+- **J19 Mobile app.** README xếp app điện thoại vào giai đoạn 3, SAD để app native lại sau. Trong lúc chờ, mã quét mở bản web trên điện thoại và thêm vào màn hình chính.
 - **J5 Connect a channel.** SAD và RD còn khác nhau về Zalo. Thứ tự các kênh đầu tiên cũng chưa chốt.
 - **E7 Sequence editor.** Mỗi kênh có giới hạn gửi tin riêng. Màn này phải báo giới hạn trước khi gửi.
 - **K2 Checkout.** Chưa chọn cổng thanh toán.
