@@ -1,6 +1,6 @@
 # Danh sách màn hình và cây menu 9BIZ.AI
 
-> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Ngày 26/12/2026 đã vẽ xong 84 màn, rồi thêm 11 màn về chatbox, form, link cho khách, luật tự động, quyền riêng tư, đánh giá, cùng 66 popup. Tiếp theo thêm 14 màn và 16 popup: tìm khách mới, thanh toán, tag, lệnh nhanh, ưu đãi, mức tự chủ, báo cáo, menu gọn. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
+> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Ngày 26/12/2026 đã vẽ xong 84 màn, rồi thêm 11 màn về chatbox, form, link cho khách, luật tự động, quyền riêng tư, đánh giá, cùng 66 popup. Tiếp theo thêm 14 màn và 16 popup: tìm khách mới, thanh toán, tag, lệnh nhanh, ưu đãi, mức tự chủ, báo cáo, menu gọn. Đêm 25 rạng sáng 26/12/2026 cải tiến năm vòng, thêm 2 popup, không thêm màn mới; các thay đổi này chờ duyệt. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
 
 **109 màn hình, 8 mục menu chính, ba đợt:** 73 màn đợt 1, 27 màn đợt 2, 9 màn đợt 3. Popup liệt kê riêng ở mục [Popup chức năng](#popup-chức-năng).
 
@@ -145,7 +145,7 @@
 
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
-| A1 | Set up workspace | Chủ doanh nghiệp mở link sau khi cài. Nhập tên doanh nghiệp, email, mật khẩu, múi giờ. Có thể nối AI và kênh ngay hoặc bỏ qua. | 1 |
+| A1 | Set up workspace | Chủ doanh nghiệp mở link sau khi cài. Nhập tên doanh nghiệp, email, mật khẩu, múi giờ. Có thể nối AI và kênh ngay hoặc bỏ qua. Nhập địa chỉ website để hệ thống đọc sẵn trang làm tri thức. | 1 |
 | A2 | Sign in | Đăng nhập bằng email và mật khẩu, trợ giúp khi quên mật khẩu. | 1 |
 | A3 | Accept invitation | Nhân viên xem lời mời, vai trò, thời hạn, rồi tạo tài khoản. Phải dùng tốt trên điện thoại. | 1 |
 | A4 | Service status | Báo máy chủ đang khởi động, mất kết nối hoặc lỗi, kèm nút thử lại và cách khôi phục. | 1 |
@@ -154,11 +154,11 @@
 
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
-| B1 | Today | Xem việc cần mình quyết, khách đang chờ, trợ lý đang làm gì và kết quả hôm nay. Người mới thấy các bước bắt đầu tại đây. Ba con số đầu trang: tỷ lệ trợ lý tự làm xong, tỷ lệ đúng ngay lần đầu, lãi trên mỗi $1 chi phí AI. | 1 |
+| B1 | Today | Xem việc cần mình quyết, khách đang chờ, trợ lý đang làm gì và kết quả hôm nay. Người mới thấy các bước bắt đầu tại đây. Ba con số đầu trang: tỷ lệ trợ lý tự làm xong, tỷ lệ đúng ngay lần đầu, lãi trên mỗi $1 chi phí AI. Ô “Just done” liệt kê việc trợ lý vừa tự làm, hoàn tác được trong thời hạn ghi rõ. | 1 |
 | B2 | Ideas | Chọn mẫu việc có sẵn để giao cho trợ lý. | 3 |
 | B3 | Search | Tìm khách, đơn, hội thoại, tài liệu, hoặc nhảy tới màn khác bằng bàn phím. | 2 |
 | B4 | Notifications | Danh sách việc mới. Lọc phần chưa đọc, mở thẳng nơi cần xử lý. | 1 |
-| B5 | Get started | Trang mở mặc định sau đăng nhập khi chưa xong 6 bước: tạo doanh nghiệp, nối AI, nối kênh, dạy tài liệu, tạo trợ lý, thử rồi bật. Có tiến độ, thời gian còn lại, nút bỏ qua tạm. Xong hết thì tự rời menu. | 1 |
+| B5 | Get started | Trang mở mặc định sau đăng nhập khi chưa xong 6 bước: tạo doanh nghiệp, nối AI, nối kênh, dạy tài liệu, tạo trợ lý, thử rồi bật. Có tiến độ, thời gian còn lại, nút bỏ qua tạm. Xong hết thì tự rời menu. Có nút xem doanh nghiệp mẫu với dữ liệu giả trước khi nhập dữ liệu thật. | 1 |
 
 ### C. Chat và D. Inbox
 
@@ -167,14 +167,14 @@
 | C1 | New chat | Chọn trợ lý, giao việc bằng chữ, giọng nói hoặc file. Xem lại các cuộc chat cũ. | 1 |
 | C2 | Conversation | Làm việc với trợ lý, xem các bước và file tạo ra, duyệt ngay trong chat, chia đôi màn hình. Sau mỗi câu trả lời, trợ lý đưa 2 đến 3 bước tiếp theo để chọn, bước nào cần duyệt thì ghi rõ. | 1 |
 | C3 | Team room | Nhân sự và trợ lý bàn một ca trong nội bộ. Luôn ghi rõ “Internal”, không gửi được cho khách từ đây. | 1 |
-| D1 | Inbox | Hội thoại đa kênh: gom tin khách từ mọi kênh và mọi tài khoản. Lọc theo kênh, phòng ban, người phụ trách, chưa trả lời. Trả lời qua đúng kênh khách nhắn, giao cho người, phòng ban hoặc trợ lý, ghi chú nội bộ, xem hồ sơ khách ở cột bên. Gõ “/” để mở lệnh nhanh, xem trước rồi mới gửi. Lọc theo tag. | 1 |
-| D2 | Handover | Xem vì sao trợ lý cần người, tóm tắt ca và gợi ý trả lời. Nhận ca, trả lại trợ lý hoặc đóng ca. | 1 |
-| D3 | Website chat | Chatbox khách thấy, nhúng trên website bất kỳ hoặc mở bằng link. Trợ lý chào và hỏi trước, có câu gợi ý chạm là hỏi. Hết số tin miễn phí thì xác thực email, hành vi lạ thì hiện CAPTCHA. | 1 |
+| D1 | Inbox | Hội thoại đa kênh: gom tin khách từ mọi kênh và mọi tài khoản. Lọc theo kênh, phòng ban, người phụ trách, chưa trả lời. Trả lời qua đúng kênh khách nhắn, giao cho người, phòng ban hoặc trợ lý, ghi chú nội bộ, xem hồ sơ khách ở cột bên. Gõ “/” để mở lệnh nhanh, xem trước rồi mới gửi. Lọc theo tag. Xếp khách chờ lâu nhất lên đầu, ghi số phút. Cho biết còn trả lời miễn phí trên WhatsApp tới lúc nào, quá 24 giờ thì chỉ gửi được mẫu tin đã duyệt. | 1 |
+| D2 | Handover | Xem vì sao trợ lý cần người, tóm tắt ca và gợi ý trả lời. Nhận ca, trả lại trợ lý hoặc đóng ca. Khi người đã nhận ca, trợ lý vẫn soạn sẵn câu trả lời và chuẩn bị đơn hoặc hoàn tiền. | 1 |
+| D3 | Website chat | Chatbox khách thấy, nhúng trên website bất kỳ hoặc mở bằng link. Trợ lý chào và hỏi trước, có câu gợi ý chạm là hỏi. Hết số tin miễn phí thì xác thực email, hành vi lạ thì hiện CAPTCHA. Khi chờ người thật, khách thấy thời gian chờ và cách để lại liên lạc. | 1 |
 | D4 | Rate the help | Khách chấm 1 đến 5 sau khi được hỗ trợ, nói thêm lý do, hoặc báo là chưa xong. | 2 |
 | D5 | Open a ticket | Khách tự báo sự cố qua link: loại, mã đơn, mô tả, ảnh, xác thực email. | 2 |
 | D6 | Ticket status | Khách theo dõi ticket của mình, nhắn thêm, xác nhận đã xong hoặc xin gặp người. | 2 |
-| D7 | Pay | Trang thanh toán của link cố định: một món, một giá, chọn cách trả. Chỉ hiện đếm ngược khi ưu đãi thật sự hết hạn. Có trang báo đã trả. | 1 |
-| D8 | Cart | Giỏ hàng trợ lý hoặc nhân viên soạn sẵn. Khách đổi số lượng, bỏ hoặc thêm món. Đếm ngược tới lúc hết giữ giá và giữ hàng, hết giờ thì xin link mới. | 1 |
+| D7 | Pay | Trang thanh toán của link cố định: một món, một giá, chọn cách trả. Chỉ hiện đếm ngược khi ưu đãi thật sự hết hạn. Có trang báo đã trả. Ghi rõ không cần tài khoản và lời hứa đổi hàng hoặc trả tiền, ngay dưới nút trả tiền. | 1 |
+| D8 | Cart | Giỏ hàng trợ lý hoặc nhân viên soạn sẵn. Khách đổi số lượng, bỏ hoặc thêm món. Đếm ngược tới lúc hết giữ giá và giữ hàng, hết giờ thì xin link mới. Trả một chạm bằng ví điện thoại, không bắt tạo tài khoản. | 1 |
 | D9 | After sending | Sau khi khách gửi form, ticket, đánh giá, đặt lịch hoặc trả tiền: chat tiếp với trợ lý (đã biết nội dung vừa gửi), cảm ơn rồi đóng, hoặc chuyển sang link khác. | 1 |
 
 ### E. Customers
@@ -204,12 +204,12 @@
 | --- | --- | --- | --- |
 | F1 | Board | Bảng việc chung của người và trợ lý. Kéo thả, lọc theo người, trợ lý, hạn. | 1 |
 | F2 | Task details | Mục tiêu, tiến độ, kết quả, vướng mắc, bình luận, việc con và việc phải xong trước. Duyệt hoặc trả lại. Người review chọn được người hoặc trợ lý khác, kết quả review kèm lý do. | 1 |
-| F3 | Approvals | Một nơi để duyệt giảm giá, hoàn tiền, đăng bài, mua hàng. Trợ lý hỏi người phụ trách trước, vượt hạn mức mới lên cấp trên. Duyệt, sửa hoặc từ chối, xem lịch sử. Mỗi yêu cầu hiện trợ lý khác đã kiểm tra thế nào. | 1 |
+| F3 | Approvals | Một nơi để duyệt giảm giá, hoàn tiền, đăng bài, mua hàng. Trợ lý hỏi người phụ trách trước, vượt hạn mức mới lên cấp trên. Duyệt, sửa hoặc từ chối, xem lịch sử. Mỗi yêu cầu hiện trợ lý khác đã kiểm tra thế nào. Ghi trước điều gì xảy ra sau khi đồng ý và có hoàn tác được không. Gợi ý nâng hạn mức khi loại việc đó luôn được đồng ý. | 1 |
 | F4 | Missions | Đặt mục tiêu kinh doanh và theo dõi các chiến dịch đang chạy. | 2 |
 | F5 | Mission details | Nhóm khách, kế hoạch, trợ lý tham gia, chi phí và doanh thu của một chiến dịch. | 2 |
 | F6 | Schedules | Danh sách việc tự chạy theo giờ hoặc theo sự kiện, tạm dừng hoặc chạy ngay. Báo việc bị lỡ khi máy chủ tắt, chọn chạy bù hoặc bỏ qua. | 2 |
 | F7 | Schedule details | Tạo, sửa lịch, chọn trợ lý, xem các lần chạy và lỗi. | 2 |
-| F8 | Activity log | Tra trợ lý đã làm gì, dùng thông tin nào, ai duyệt và lỗi ở đâu. | 1 |
+| F8 | Activity log | Tra trợ lý đã làm gì, dùng thông tin nào, ai duyệt và lỗi ở đâu. Mỗi việc có nút hỏi lý do, và nút hoàn tác khi còn làm được. | 1 |
 | F9 | Data log | Ai đọc, truy vấn, thay đổi dữ liệu nào, giá trị cũ và mới, vì việc gì. Ghi cả lần bị chặn. Hoàn tác được thay đổi. Không tắt được. | 1 |
 | F10 | Calendar | Một tuần trên một màn: lịch hẹn, việc trợ lý đang chạy và giờ dự kiến xong, việc của người, lịch khách đặt, hạn chót. Xác nhận lịch khách đặt ngay tại đây. | 1 |
 | F11 | Timeline | Mỗi việc một thanh: bắt đầu lúc nào, xong bao nhiêu phần trăm, dự kiến xong khi nào so với hạn. Báo việc trễ, tắc hoặc có nguy cơ trễ. | 1 |
@@ -226,7 +226,7 @@
 | G2 | Agent overview | Việc đang làm, việc chờ người, kết quả và chi phí của một trợ lý. | 1 |
 | G3 | Agent skills | Bật, tắt kỹ năng và công cụ của trợ lý. | 2 |
 | G4 | Agent profile and rules | Tên, vai trò, giọng nói, giới hạn, kênh phụ trách. Bắt buộc có người phụ trách (Reports to) và người thay thế. | 1 |
-| G5 | Teach agent | Dạy bằng ví dụ, thử câu trả lời, công bố hoặc quay lại bản cũ. Xem và xóa điều trợ lý đã nhớ. | 1 |
+| G5 | Teach agent | Dạy bằng ví dụ, thử câu trả lời, công bố hoặc quay lại bản cũ. Xem và xóa điều trợ lý đã nhớ. Có bộ câu hỏi kiểm tra chạy lại trước mỗi lần công bố. | 1 |
 | G6 | Create agent | Tạo từ mẫu hoặc từ đầu, chạy thử trước khi bật. Chưa chọn người phụ trách thì không bật được. | 1 |
 | G7 | Skills | Thư viện kỹ năng dùng chung của doanh nghiệp. | 2 |
 | G8 | Skill details | Xem, tạo, sửa, thử một kỹ năng và chọn trợ lý được dùng. | 2 |
@@ -244,10 +244,10 @@
 | H3 | Products and services | Danh mục sản phẩm, giá, tồn kho, ảnh. Nhập từ file. Mỗi sản phẩm có mức giảm tối đa. | 1 |
 | H4 | Media | Ảnh doanh nghiệp, ảnh AI tạo và mẫu ảnh. | 2 |
 | H5 | Knowledge map | Xem tài liệu, sản phẩm và khách liên hệ với nhau ra sao. | 3 |
-| H6 | Offers | Mọi chương trình ưu đãi, gồm flash sale: sản phẩm, mức giảm, giờ, số lượng, nhóm khách, trợ lý nào bán. Trợ lý tự đề xuất, người duyệt. Đo doanh thu và lãi sau giảm. | 2 |
-| I1 | Results | Khách mới, đơn, doanh thu theo kênh, lý do mất cơ hội và khách phàn nàn điều gì. | 1 |
+| H6 | Offers | Mọi chương trình ưu đãi, gồm flash sale: sản phẩm, mức giảm, giờ, số lượng, nhóm khách, trợ lý nào bán. Trợ lý tự đề xuất, người duyệt. Đo doanh thu và lãi sau giảm. Đếm ngược luôn thật: hết giờ thì giá về như cũ, không kéo dài, không chạy lại ngay. | 2 |
+| I1 | Results | Khách mới, đơn, doanh thu theo kênh, lý do mất cơ hội và khách phàn nàn điều gì. Mục tiêu tháng, dự báo, phần còn thiếu và cách trợ lý đề xuất để bù. Lãi sau giá vốn, ai bán được đơn (trợ lý, người, hoặc cả hai). | 1 |
 | I2 | Agent quality | Tốc độ trả lời, tỷ lệ phải chuyển người, đánh giá của khách. | 2 |
-| I3 | AI usage | Lượng dùng và chi phí AI theo trợ lý, theo ngày. | 2 |
+| I3 | AI usage | Lượng dùng và chi phí AI theo trợ lý, theo ngày. Có số tin WhatsApp đã gửi và phần còn miễn phí. | 2 |
 | I4 | Customer feedback | Điểm trung bình, từng nhận xét, trợ lý hay người đã giúp. Chọn lúc nào thì hỏi khách. Điểm 1 hoặc 2 tự tạo ticket. | 2 |
 | I5 | Reports | Báo cáo ngày, tuần, tháng: ai nhận, qua đâu, lúc nào. Kho báo cáo cũ và quyết định còn mở. | 1 |
 | I6 | Read a report | Kết luận trước, rồi việc cần quyết kèm nút, kết quả so với mục tiêu, nguyên nhân kèm link tới nguồn số. Hỏi tiếp trợ lý về báo cáo. | 1 |
@@ -256,7 +256,7 @@
 
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
-| J1 | General | Thông tin doanh nghiệp, ngôn ngữ, múi giờ, tiền tệ, sáng tối, loại thông báo muốn nhận. | 1 |
+| J1 | General | Thông tin doanh nghiệp, ngôn ngữ, múi giờ, tiền tệ, sáng tối, loại thông báo muốn nhận. Mọi trang cài đặt có ô tìm nhanh, gõ “refund” là ra trang cần mở. | 1 |
 | J2 | Account | Hồ sơ cá nhân, mật khẩu, đăng nhập 2 bước, các thiết bị đang đăng nhập. | 1 |
 | J3 | Members and roles | Mời người, chọn vai trò và phòng ban, chọn trợ lý được làm việc cùng, thu hồi lời mời, khóa thành viên. | 1 |
 | J4 | Channels | Các kênh đã nối, trạng thái, cảnh báo mất kết nối. | 1 |
@@ -279,7 +279,7 @@
 | J21 | Chatbox and forms | Mọi chatbox và form, trợ lý phụ trách từng cái, và các link gửi khách: chat, báo sự cố, đánh giá, đặt lịch. | 1 |
 | J22 | Chatbox editor | Chọn trợ lý, lời chào, câu gợi ý và việc xảy ra khi chạm, giao diện, website được phép nhúng, số tin miễn phí, CAPTCHA, trần chi phí AI mỗi tháng. Xem trước ngay bên cạnh. | 1 |
 | J23 | Form editor | Chọn câu hỏi, ghi vào trường nào, tạo liên hệ, cơ hội hoặc ticket, giao cho ai, xin phép gửi tin. | 2 |
-| J24 | Payments | Nối công ty thanh toán, cách trả tiền, hạn của link, trần giá trị một link. | 1 |
+| J24 | Payments | Nối công ty thanh toán, cách trả tiền, hạn của link, trần giá trị một link. Viết lời hứa hiện dưới nút trả tiền. | 1 |
 | J25 | Menu | Menu gọn 5 mục hoặc đủ mục, chọn mục hiện cho từng vai trò. | 1 |
 | J26 | Tags | Một danh sách tag cho hội thoại, khách, công ty, cơ hội, đơn, ticket, việc. Trợ lý chỉ dùng tag có sẵn, tag mới phải có người duyệt. | 1 |
 | J27 | Quick commands | Lệnh gõ nhanh trong Inbox: /product, /flashsale, /pay, /book, /ticket, /review và lệnh tự tạo. Ai được dùng lệnh nào. | 2 |
@@ -297,13 +297,14 @@
 
 ## Popup chức năng
 
-82 popup. Mã gồm mã màn mở popup và số thứ tự, ví dụ E5.1 mở từ E5. “Mọi màn” là popup dùng chung. Popup rủi ro cao luôn nói rõ hậu quả trước khi bấm. Trên điện thoại, popup trượt lên từ đáy màn hình.
+84 popup. Mã gồm mã màn mở popup và số thứ tự, ví dụ E5.1 mở từ E5. “Mọi màn” là popup dùng chung. Popup rủi ro cao luôn nói rõ hậu quả trước khi bấm. Trên điện thoại, popup trượt lên từ đáy màn hình.
 
 | Mã | Popup | Chức năng |
 | --- | --- | --- |
 | A2.1 | Forgot password | Gửi link đặt lại mật khẩu. |
 | D1.1 | Assign to someone | Giao hội thoại cho người, trợ lý hoặc phòng ban. |
 | D1.2 | Write first | Nhắn trước cho khách, chọn kênh, gửi ngay hoặc hẹn giờ. |
+| D2.3 | Hand back to the agent | Trả ca cho trợ lý kèm ghi chú việc còn dở và lúc cần gọi lại người. |
 | E1.1 | Add contact | Thêm khách, báo khi email đã có. |
 | E1.2 | Add your own field | Tự thêm trường, chọn loại và quyền của trợ lý. |
 | E2.1 | Log activity | Ghi cuộc gọi, buổi gặp, email, ghi chú và việc tiếp theo. |
@@ -331,6 +332,7 @@
 | F5.1 | Pause a mission or task | Tạm dừng chiến dịch hoặc việc, giữ hay gửi tin đã hẹn. |
 | F7.1 | Delete a schedule | Báo việc nào bị ảnh hưởng, gợi ý chỉ tạm dừng. |
 | F8.1 | Export | Chọn loại file, khoảng ngày, bỏ thông tin liên hệ. |
+| F8.2 | Why an agent did this | Thông tin trợ lý đã dùng, quy định áp dụng, và nút báo sai. |
 | F10.1 | Add appointment | Đặt lịch, báo trùng giờ, mời khách. |
 | F10.2 | Appointment details | Xem lịch hẹn, ghi kết quả, dời, xóa. |
 | G1.1 | Pause all agents | Dừng mọi trợ lý, chọn khách nhận tin gì trong lúc đó. |
