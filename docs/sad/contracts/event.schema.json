@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9BIZ Local. Sự kiện đã lọc ở thời điểm phát và đọc bù.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "lead.changed",
+        "lead.created",
+        "access.changed",
+        "member.created",
+        "case.changed",
+        "channel.changed",
+        "delivery.changed"
+      ]
+    },
+    "cursor": {
+      "type": "string",
+      "maxLength": 256,
+      "minLength": 1
+    },
+    "resourceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "v",
+    "eventId",
+    "workspaceId",
+    "type",
+    "cursor",
+    "resourceId",
+    "revision"
+  ],
+  "additionalProperties": false
+}

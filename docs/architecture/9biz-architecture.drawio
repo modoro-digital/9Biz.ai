@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false" type="device">
+  <diagram id="biz1" name="01  Module và dữ liệu">
+    <mxGraphModel dx="1280" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="800" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="brand" value="9BIZ.AI    /    THIẾT KẾ PHẦN MỀM" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#00695F;fontSize=14;fontStyle=1;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="610" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="n" value="ĐỀ XUẤT   ·   24.12.2026      /      01    TRÊN    03" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#506D7C;fontSize=14;fontStyle=1;align=right;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="725" y="20" width="515" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Bảy module trong một lõi Rust" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#102C42;fontSize=29;fontStyle=1;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="47" width="1200" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Đề xuất dùng hai điểm vào là API và tiến trình xử lý nền. Các module chia sẻ hợp đồng, mỗi loại dữ liệu có một nơi được quyền ghi." style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#253F52;fontSize=16;fontStyle=0;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="95" width="1200" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="src" value="Tham chiếu từ README 07cafb1, Orca 1.4.314 và bản vẽ nội bộ 23/12. Cần đối chiếu lại với kế hoạch trên Drive." style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#506D7C;fontSize=14;fontStyle=0;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="750" width="1200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="&lt;div style=&quot;font-size:18px;color:#A4E9D7;line-height:1.23&quot;&gt;&lt;b&gt;M01  ·  Workspace, phiên, gói và quyền&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Kiểm tra doanh nghiệp, thành viên, vai trò, quyền của bot, hạn mức và trạng thái tạm dừng.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#102C42;fontColor=#FFFFFF;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="145" width="1200" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="&lt;div style=&quot;font-size:17px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;M03  ·  Agent và kênh&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Xác minh kênh, chuẩn hóa tin, chọn bot và model. Chỉ đề xuất câu trả lời theo tri thức đang có hiệu lực.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#E6F4EF;fontColor=#253F52;strokeColor=#A8CCC4;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="266" width="340" height="137" as="geometry" />
+        </mxCell>
+        <mxCell id="policy0" parent="1" source="m1" target="m3" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#506D7C;fontColor=#506D7C;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.14166666666666666;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="&lt;div style=&quot;font-size:17px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;M04  ·  Chăm sóc và phê duyệt&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Giữ chủ hội thoại, trạng thái việc, phiên bản và quyết định. Chọn bước tiếp theo hoặc chuyển người.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#E6F4EF;fontColor=#253F52;strokeColor=#A8CCC4;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="470" y="266" width="340" height="137" as="geometry" />
+        </mxCell>
+        <mxCell id="policy1" parent="1" source="m1" target="m4" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#506D7C;fontColor=#506D7C;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="&lt;div style=&quot;font-size:17px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;M05  ·  Skill và công cụ&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Kiểm tra lại quyền rồi gọi công cụ hoặc bộ kết nối M03. Theo dõi lần chạy, lần thử và biên nhận.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#E6F4EF;fontColor=#253F52;strokeColor=#A8CCC4;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="266" width="340" height="137" as="geometry" />
+        </mxCell>
+        <mxCell id="policy2" parent="1" source="m1" target="m5" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#506D7C;fontColor=#506D7C;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.8583333333333333;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="action" parent="1" source="m3" target="m4" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#00695F;fontColor=#00695F;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="Đề xuất" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="allow" parent="1" source="m4" target="m5" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#00695F;fontColor=#00695F;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="Lệnh" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;M07  ·  Đào tạo riêng&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Lưu nguồn, bản nháp, người duyệt và lịch sử. Chỉ xuất bản tri thức đã lọc dữ liệu riêng cho đúng bot.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#ECF3FA;fontColor=#253F52;strokeColor=#B6CDE0;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="466" width="340" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;M06  ·  Chat nhóm&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Nhân viên xem việc, trao đổi và duyệt trên nhóm. Nội dung riêng biệt với hội thoại của khách hàng.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#ECF3FA;fontColor=#253F52;strokeColor=#B6CDE0;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="470" y="466" width="340" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;M02  ·  CRM&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Sở hữu hồ sơ, định danh khách, lead, pipeline và lựa chọn liên hệ. Chỉ ghi nhận kết quả có bằng chứng.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#ECF3FA;fontColor=#253F52;strokeColor=#B6CDE0;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="466" width="340" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="publish" parent="1" source="m7" target="m3" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="Phiên bản đã duyệt" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="decide" parent="1" source="m6" target="m4" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="Nhận việc hoặc duyệt" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="result" parent="1" source="m5" target="m2" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="Cập nhật qua API của CRM" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work" value="&lt;div style=&quot;font-size:17px;color:#102C42;line-height:1.23&quot;&gt;&lt;b&gt;Ba trạng thái cần tách biệt&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;M04 theo dõi việc và quyết định. M05 theo dõi lệnh gửi. Biên nhận của kênh chưa phải là đơn hàng đã thanh toán.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#F1F5F7;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="636" width="1200" height="82" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="biz2" name="02  Chuyển người và phê duyệt">
+    <mxGraphModel dx="1280" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="800" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="brand" value="9BIZ.AI    /    THIẾT KẾ PHẦN MỀM" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#00695F;fontSize=14;fontStyle=1;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="610" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="n" value="ĐỀ XUẤT   ·   24.12.2026      /      02    TRÊN    03" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#506D7C;fontSize=14;fontStyle=1;align=right;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="725" y="20" width="515" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Khách xin giảm 12% khi Sales được tự quyết 5%" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#102C42;fontSize=29;fontStyle=1;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="47" width="1200" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Mức giảm là ví dụ. Việc được tạo một lần. Quyết định có hiệu lực cho đúng đề nghị và phải được kiểm tra lại trước khi gửi." style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#253F52;fontSize=16;fontStyle=0;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="95" width="1200" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="src" value="Tham chiếu từ README 07cafb1, Orca 1.4.314 và bản vẽ nội bộ 23/12. Cần đối chiếu lại với kế hoạch trên Drive." style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#506D7C;fontSize=14;fontStyle=0;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="750" width="1200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="receive" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;01  ·  M03 nhận tin&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Xác minh webhook. Loại bản trùng theo workspace, kênh và mã sự kiện.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#ECF3FA;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="154" width="336" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="quote" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;02  ·  M02 và M03 chuẩn bị&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Gắn khách với hồ sơ và báo giá. M03 đề xuất mức giảm và phản hồi.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#ECF3FA;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="472" y="154" width="336" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;03  ·  M04 mở việc xin duyệt&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;M05 kiểm tra quyền theo M01. Vượt ngưỡng nên chờ người có thẩm quyền.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#ECF3FA;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="904" y="154" width="336" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="1" source="receive" target="quote" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="1" source="quote" target="check" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="&lt;div style=&quot;font-size:16px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;04  ·  M06 hoặc web nhận quyết định&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;M04 xác nhận đúng người, báo giá và phiên bản. Chỉ quyết định hợp lệ đầu tiên có hiệu lực.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#E6F4EF;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="904" y="324" width="336" height="133" as="geometry" />
+        </mxCell>
+        <mxCell id="claim" value="&lt;div style=&quot;font-size:17px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;05  ·  M05 lấy lệnh&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Kiểm tra quyền, phiên bản, hạn, trạng thái bot và chủ hội thoại ngay trước khi gọi kênh.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#E6F4EF;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="472" y="324" width="336" height="133" as="geometry" />
+        </mxCell>
+        <mxCell id="send" value="&lt;div style=&quot;font-size:17px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;06  ·  M03 gửi ra kênh&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Gắn mã hành động cố định. Kiểm tra kết quả để cập nhật việc và hoạt động của khách.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#E6F4EF;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="324" width="336" height="133" as="geometry" />
+        </mxCell>
+        <mxCell id="down" parent="1" source="check" target="review" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#00695F;fontColor=#00695F;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="Chờ duyệt" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" parent="1" source="review" target="claim" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#00695F;fontColor=#00695F;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="Đã duyệt" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="go" parent="1" source="claim" target="send" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#00695F;fontColor=#00695F;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="Còn hiệu lực" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="unknown" value="&lt;div style=&quot;font-size:17px;color:#93520D;line-height:1.23&quot;&gt;&lt;b&gt;Đối soát trước khi gửi lại&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Tra cứu mã gửi ở nhà cung cấp. Nếu chưa xác định được kết quả, giữ việc để người phụ trách kiểm tra.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#FFF2DB;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="530" width="336" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="owner" value="&lt;div style=&quot;font-size:17px;color:#93520D;line-height:1.23&quot;&gt;&lt;b&gt;Chặn đề xuất cũ của bot&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Tăng phiên bản khi nhân viên tiếp quản. Lệnh đã gọi ra kênh cần được đối soát trước khi trả lời tiếp.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#FFF2DB;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="472" y="530" width="336" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" value="&lt;div style=&quot;font-size:17px;color:#93520D;line-height:1.23&quot;&gt;&lt;b&gt;Dừng hoặc tạo đề nghị mới&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Ghi lý do. Khi thay giá hay người nhận, mở đề nghị có phiên bản mới và xin duyệt lại.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#FFF2DB;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="904" y="530" width="336" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="lost" parent="1" source="send" target="unknown" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#93520D;fontColor=#93520D;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="Mất phản hồi" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handoff" parent="1" source="claim" target="owner" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#93520D;fontColor=#93520D;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="Đã đổi chủ hoặc thu hồi quyền" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="no" parent="1" source="review" target="stop" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#93520D;fontColor=#93520D;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="Từ chối, sửa giá hoặc hết hạn" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Khi kênh xác nhận đã nhận lệnh, M05 lưu biên nhận, M04 xét tiêu chí hoàn thành và M02 ghi hoạt động tương ứng." style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=#F1F5F7;fontColor=#102C42;fontSize=16;fontStyle=1;align=center;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="673" width="1200" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="biz3" name="03  Hai cách triển khai">
+    <mxGraphModel dx="1280" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="800" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="brand" value="9BIZ.AI    /    THIẾT KẾ PHẦN MỀM" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#00695F;fontSize=14;fontStyle=1;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="610" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="n" value="ĐỀ XUẤT   ·   24.12.2026      /      03    TRÊN    03" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#506D7C;fontSize=14;fontStyle=1;align=right;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="725" y="20" width="515" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Mỗi workspace chỉ có một đích ghi đang hoạt động" style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#102C42;fontSize=29;fontStyle=1;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="47" width="1200" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Cùng hợp đồng API cho web, desktop và mobile. Chọn mô hình vận hành theo từng doanh nghiệp và tránh ghi đồng thời ở hai nơi." style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#253F52;fontSize=16;fontStyle=0;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="95" width="1200" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="src" value="Tham chiếu từ README 07cafb1, Orca 1.4.314 và bản vẽ nội bộ 23/12. Cần đối chiếu lại với kế hoạch trên Drive." style="text;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#506D7C;fontSize=14;fontStyle=0;align=left;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="750" width="1200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="clients" value="&lt;div style=&quot;font-size:18px;color:#A4E9D7;line-height:1.23&quot;&gt;&lt;b&gt;Web   ·   Desktop Tauri   ·   Mobile Tauri&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;HTTPS để gọi API và đọc bù dữ liệu. WebSocket để báo thay đổi. Thiết bị chỉ thực thi trong phạm vi được cấp.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#102C42;fontColor=#FFFFFF;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="146" width="1200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" value="&lt;div style=&quot;font-size:18px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;CLOUD   /   Rust trên Cloudflare Workers&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;margin-top:6px;line-height:1.33&quot;&gt;SSO và phiên 9BIZ. Merchant đối soát đơn mua gói. Queues xử lý việc nền, R2 lưu tệp. Registry D1 tra đích ghi, phiên bản tuyến và schema.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#ECF3FA;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="279" width="786" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="native" value="&lt;div style=&quot;font-size:17px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;TỰ VẬN HÀNH   /   Rust native&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Máy chủ của doanh nghiệp chạy API, xử lý việc nền và kiểm tra quyền. Xác định rõ yêu cầu kết nối ra ngoài.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#E6F4EF;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="864" y="279" width="376" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="select1" parent="1" source="clients" target="cloud" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.3275;exitY=1;entryX=0.5;entryY=0;" value="Phương án cloud" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="select2" parent="1" source="clients" target="native" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#00695F;fontColor=#00695F;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.8433333333333334;exitY=1;entryX=0.5;entryY=0;" value="Phương án tại máy" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tier0" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;Free&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;D1 riêng từng workspace. Cần cấp binding và kiểm tra hạn mức của Worker.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#F1F5F7;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="436" width="246" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" parent="1" source="cloud" target="tier0" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.15648854961832062;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tier1" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;Pro / Business&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Cụm PostgreSQL chung. Mỗi doanh nghiệp có một DB và vai trò riêng.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#F1F5F7;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="310" y="436" width="246" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" parent="1" source="cloud" target="tier1" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tier2" value="&lt;div style=&quot;font-size:17px;color:#185384;line-height:1.23&quot;&gt;&lt;b&gt;Enterprise&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;Cụm PostgreSQL riêng. Đo thời gian sao lưu và khôi phục theo hợp đồng.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#F1F5F7;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="580" y="436" width="246" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" parent="1" source="cloud" target="tier2" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#185384;fontColor=#185384;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.8435114503816794;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ndata" value="&lt;div style=&quot;font-size:17px;color:#00695F;line-height:1.23&quot;&gt;&lt;b&gt;Dữ liệu nội bộ&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px;margin-top:6px;line-height:1.33&quot;&gt;PostgreSQL và kho tệp tại máy chủ. Chốt hành vi khi mất mạng, SSO, webhook và dữ liệu gửi cho model từ xa.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#F1F5F7;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="864" y="436" width="376" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" parent="1" source="native" target="ndata" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=1;html=1;strokeWidth=1.7;endArrow=block;endFill=1;strokeColor=#00695F;fontColor=#00695F;fontFamily=Segoe UI;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mig" value="&lt;div style=&quot;font-size:18px;color:#93520D;line-height:1.23&quot;&gt;&lt;b&gt;Nâng gói từ D1 sang PostgreSQL&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;margin-top:6px;line-height:1.33&quot;&gt;Khóa ghi nguồn, giữ bền vững tin đến, sao chép và đối soát, tăng phiên bản tuyến, rồi mở ghi ở đích. Khi đích đã nhận ghi mới, phải đồng bộ ngược và đối soát trước khi quay về nguồn.&lt;/div&gt;" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Segoe UI;fontSize=16;align=center;verticalAlign=middle;spacing=8;fillColor=#FFF2DB;fontColor=#253F52;strokeColor=none;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="613" width="1200" height="104" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

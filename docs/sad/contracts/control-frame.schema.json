@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Khung điều khiển WSS v1. Không kèm mã tài nguyên.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "sync.required"
+      ]
+    }
+  },
+  "required": [
+    "v",
+    "type"
+  ],
+  "additionalProperties": false
+}
