@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/ports",
+    "crates/usecases",
+    "crates/adapters",
+    "apps/server",
+    "apps/tunnel",
+    "apps/desktop",
+]
+default-members = ["apps/server", "apps/tunnel"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license-file = "LICENSE.md"
+publish = false
+
+[workspace.dependencies]
+ninebiz-domain = { path = "crates/domain" }
+ninebiz-ports = { path = "crates/ports" }
+ninebiz-usecases = { path = "crates/usecases" }
+ninebiz-adapters = { path = "crates/adapters" }
+anyhow = "1"
+argon2 = "0.5"
+axum = { version = "0.8", features = ["ws"] }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+hmac = "0.12"
+rand_core = { version = "0.6", features = ["getrandom"] }
+rmcp = { version = "3.17", default-features = false, features = ["client", "server", "macros", "transport-io"] }
+rpassword = "7"
+rusqlite = { version = "0.44", default-features = false, features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "net", "sync", "time", "io-util"] }
+tower = { version = "0.5", features = ["util"] }
+futures-util = "0.3"
+tower-http = { version = "0.6", features = ["fs"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+debug = 1

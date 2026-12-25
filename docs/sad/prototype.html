@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'"
+    />
+    <title>9BIZ Local • Luồng mời và bàn giao</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eef3f5;
+        color: #163349;
+        font:
+          15px/1.54 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: clamp(24px, 3vw, 33px);
+        line-height: 1.28;
+        letter-spacing: -0.65px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      header {
+        background: #102e43;
+        color: white;
+      }
+      header > div {
+        max-width: 1160px;
+        padding: 17px 26px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      strong.logo {
+        font-size: 21px;
+        letter-spacing: -1px;
+      }
+      strong.logo em {
+        color: #70dfc2;
+        font-style: normal;
+      }
+      .brand {
+        font-size: 13px;
+        color: #bdd3df;
+        border-left: 1px solid #547287;
+        padding-left: 14px;
+      }
+      .label {
+        font-weight: 700;
+        color: #125f56;
+        letter-spacing: 1.25px;
+        font-size: 11px;
+        text-transform: uppercase;
+      }
+      .note {
+        padding: 8px 12px;
+        color: #874e0d;
+        background: #fff1d9;
+        font-size: 13px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-left: auto;
+      }
+      main {
+        max-width: 1160px;
+        margin: auto;
+        padding: 28px 26px;
+      }
+      .headline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .headline p {
+        color: #526877;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 210px 1fr;
+        gap: 24px;
+      }
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .nav button {
+        background: none;
+        color: #304d60;
+        text-align: left;
+        padding: 10px;
+        border: 1px solid transparent;
+        font-size: 14px;
+      }
+      .nav button[aria-current="step"] {
+        background: #fff;
+        border-color: #becdd6;
+        color: #00695d;
+        box-shadow: 0 1px 3px #1529440b;
+      }
+      .nav .label {
+        padding: 10px 9px 4px;
+      }
+      .nav small {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #4d6474;
+        min-width: 32px;
+      }
+      button {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 11px 16px;
+        background: #006b60;
+        color: white;
+        border: 1px solid #006b60;
+        border-radius: 9px;
+        line-height: 1.4;
+        min-height: 43px;
+        transition: background-color 0.14s;
+      }
+      button:hover {
+        background: #00534a;
+      }
+      button:focus-visible {
+        outline: 3px solid #146bba;
+        outline-offset: 3px;
+      }
+      button.sec {
+        background: white;
+        border: 1px solid #bacbd4;
+        color: #233e52;
+      }
+      button.danger {
+        background: #fff;
+        border: 1px solid #d6a896;
+        color: #8f3a19;
+      }
+      button.sec:hover,
+      .nav button:hover {
+        background: #e2ecef;
+      }
+      button.danger:hover {
+        background: #ffebde;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .panel {
+        background: white;
+        border: 1px solid #d2dee3;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px #12394a05;
+      }
+      .bar {
+        display: flex;
+        gap: 12px;
+        padding: 14px 23px;
+        align-items: center;
+        background: #f8fafb;
+        border-bottom: 1px solid #dce5ea;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #48616f;
+      }
+      .state {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .state:before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        background: #088274;
+        border-radius: 50%;
+        flex: none;
+      }
+      .state.warn:before {
+        background: #bb5a15;
+      }
+      .pad {
+        padding: 25px;
+      }
+      .mainbox {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(200px, 32%);
+        gap: 28px;
+        align-items: start;
+      }
+      .mainbox > section {
+        min-width: 0;
+      }
+      aside {
+        background: #eef4f7;
+        border-radius: 12px;
+        padding: 18px;
+        font-size: 14px;
+        color: #365268;
+        overflow-wrap: anywhere;
+      }
+      aside p {
+        margin-bottom: 10px;
+      }
+      aside b {
+        color: #15374c;
+      }
+      aside div {
+        font-size: 13px;
+        padding-top: 13px;
+        border-top: 1px solid #ccdae1;
+      }
+      code {
+        font-family: Consolas, monospace;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .field {
+        font-size: 13px;
+        color: #4d6474;
+        font-weight: 600;
+        display: block;
+        margin: 12px 0 0;
+      }
+      .field span {
+        display: block;
+        background: #fafcfd;
+        border: 1px solid #d1dfe4;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-top: 4px;
+        font-size: 15px;
+        font-weight: 400;
+        color: #18384d;
+        overflow-wrap: anywhere;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .hint {
+        padding: 14px 16px;
+        background: #e5f5f1;
+        color: #145a53;
+        border-radius: 10px;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      .hint.bad {
+        background: #fff1e3;
+        color: #854312;
+      }
+      .fine {
+        color: #546d7c;
+        font-size: 13px;
+      }
+      footer {
+        border-top: 1px solid #d5e1e6;
+        margin-top: 27px;
+        padding-top: 15px;
+        font-size: 13px;
+        color: #4d687a;
+      }
+      .thread {
+        border-left: 3px solid #426c88;
+        padding: 8px 0 8px 15px;
+        margin: 10px 0;
+      }
+      .thread b {
+        display: block;
+      }
+      .frame {
+        max-width: 430px;
+      }
+      .number {
+        font-weight: 700;
+        font-size: 24px;
+        color: #086a5c;
+      }
+      .log {
+        margin-top: 13px;
+        font-size: 13px;
+        color: #556c7a;
+      }
+      .log summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      li {
+        padding: 3px 0;
+      }
+      h2:focus {
+        outline: none;
+      }
+      @media (max-width: 920px) {
+        .layout {
+          grid-template-columns: 175px 1fr;
+          gap: 14px;
+        }
+        .mainbox {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .nav button {
+          font-size: 13px;
+        }
+        .pad {
+          padding: 20px;
+        }
+        .frame {
+          max-width: none;
+        }
+      }
+      @media (max-width: 680px) {
+        header > div,
+        main {
+          padding: 15px;
+        }
+        .note {
+          width: 100%;
+          margin-left: 0;
+        }
+        .layout {
+          display: block;
+        }
+        .nav {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 4px;
+          margin-bottom: 12px;
+        }
+        .nav .label {
+          grid-column: 1/-1;
+          padding: 3px 5px;
+        }
+        .nav button {
+          padding: 7px 6px;
+          min-height: 38px;
+          font-size: 12px;
+        }
+        .nav small {
+          font-size: 11px;
+          min-width: 27px;
+        }
+        .headline {
+          flex-wrap: wrap;
+        }
+        .headline h1 {
+          margin-bottom: 6px;
+        }
+        .bar {
+          padding: 12px 15px;
+          flex-wrap: wrap;
+        }
+        .pad {
+          padding: 17px;
+        }
+        .actions button {
+          flex: auto;
+        }
+        .state {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 365px) {
+        .nav button {
+          font-size: 12px;
+        }
+        .nav small {
+          display: block;
+        }
+      }
+      #report {
+        font-weight: 600;
+        color: #13574e;
+        padding: 10px 0;
+      }
+      #test-area p {
+        margin: 8px 0;
+      }
+      .mobilebar {
+        display: none;
+      }
+      .nav {
+        gap: 2px;
+      }
+      .nav button {
+        min-height: 35px;
+        padding: 7px 9px;
+      }
+      .nav .label {
+        padding: 10px 9px 4px;
+      }
+      .mainbox,
+      .layout,
+      .panel,
+      .layout > div {
+        min-width: 0;
+      }
+      .pad,
+      .bar,
+      .mainbox {
+        overflow-wrap: anywhere;
+      }
+      select:focus-visible {
+        outline: 3px solid #146bba;
+        outline-offset: 2px;
+      }
+      @media (max-width: 680px) {
+        .nav {
+          display: none;
+        }
+        .mobilebar {
+          display: block;
+          margin-bottom: 13px;
+        }
+        .mobilebar select {
+          display: block;
+          width: 100%;
+          font: inherit;
+          color: #15374c;
+          font-weight: 600;
+          background: white;
+          border: 1px solid #b0c4cd;
+          padding: 10px 8px;
+          border-radius: 8px;
+        }
+        .headline p {
+          display: none;
+        }
+        .headline h1 {
+          font-size: 20px;
+          max-width: 260px;
+        }
+        .headline button {
+          padding: 6px 9px;
+          min-height: 38px;
+          font-size: 12px;
+        }
+        .headline {
+          flex-wrap: nowrap;
+          margin-bottom: 13px;
+        }
+        header > div {
+          gap: 9px;
+        }
+        .brand,
+        .note {
+          font-size: 12px;
+        }
+        .bar {
+          font-size: 12px;
+        }
+        .pad {
+          padding: 14px;
+        }
+        .actions {
+          margin-top: 13px;
+        }
+        .actions button {
+          min-height: 44px;
+        }
+        .field {
+          margin-top: 9px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+        .field span {
+          padding: 8px 10px;
+        }
+        .label {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong class="logo">9BIZ<em>.AI</em></strong
+        ><span class="brand">Local / Sprint 0</span
+        ><span class="note">Mô phỏng ngoại tuyến. Không nhập thông tin thật.</span>
+      </div>
+    </header>
+    <main>
+      <div class="headline">
+        <div>
+          <h1>Mời nhân viên và mở đúng hồ sơ</h1>
+          <p>Thử vai Owner và nhân viên trên dữ liệu mẫu An Phú.</p>
+        </div>
+        <button type="button" id="reset" class="sec">Làm lại từ đầu</button>
+      </div>
+      <div class="mobilebar"><select id="mobile" aria-label="Chuyển màn hình mô phỏng"></select></div>
+      <div class="layout">
+        <nav class="nav" id="nav" aria-label="Chọn màn hình"></nav>
+        <div>
+          <div class="panel">
+            <div class="bar"><span id="context"></span><span id="status" class="state"></span></div>
+            <div id="view" class="pad"></div>
+          </div>
+          <details class="log">
+            <summary>Nhật ký thao tác mô phỏng</summary>
+            <ol id="history"></ol>
+          </details>
+          <details class="log" id="test-area">
+            <summary>Kiểm tra lại 36 tình huống giao diện</summary>
+            <p>
+              Phép thử sẽ đặt lại dữ liệu mẫu, đi qua 17 màn hình ở chiều rộng hiện tại và trở về U01. Không
+              bấm nút khác trong lúc kiểm tra.
+            </p>
+            <button id="selfcheck" class="sec" type="button">Chạy 36 kiểm tra</button>
+            <p id="report" tabindex="-1" role="status" aria-live="polite"></p>
+          </details>
+        </div>
+      </div>
+      <footer>
+        <p><strong>9BIZ.AI</strong> · Powered by 9BIZ.AI © MODORO CORP</p>
+        Mẫu UX01 dùng dữ liệu giả. Dùng menu để chuyển màn. Các ví dụ ngày 7 chạy độc lập với luồng 72 giờ.
+        Không gọi API hoặc mở kênh thật. Dữ liệu mô phỏng được xóa khi tải lại.
+      </footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const titles = [
+        "Tạo Workspace",
+        "Máy chủ và Tunnel",
+        "Mời nhân viên",
+        "Xem lời mời",
+        "Tạo tài khoản",
+        "Đăng nhập",
+        "Lead của tôi",
+        "Chi tiết lead",
+        "Khóa phiên",
+        "Sao lưu",
+        "Tạo Agent",
+        "Kết nối kênh",
+        "Hội thoại khách",
+        "Nhận ca",
+        "Nhóm nội bộ",
+        "Dạy riêng",
+        "Dấu vết",
+      ];
+      const order = titles.map((_, i) => "U" + String(i + 1).padStart(2, "0"));
+      const groups = { 0: "Luồng 72 giờ", 9: "Vận hành ngày 14", 10: "Mẫu ngày 7" };
+      const btn = (label, action, kind = "", off = false) =>
+        '<button type="button" class="' +
+        kind +
+        '" data-act="' +
+        action +
+        '"' +
+        (off ? " disabled" : "") +
+        ">" +
+        label +
+        "</button>";
+      const field = (name, value) => '<div class="field">' + name + "<span>" + value + "</span></div>";
+      const hint = (msg, bad = false) =>
+        '<div class="hint' + (bad ? " bad" : "") + '" role="status">' + msg + "</div>";
+      const money = (n, discount) =>
+        ((n * 400000 * (discount && n >= 30 ? 95 : 100)) / 100).toLocaleString("vi-VN") + " đ";
+      let state, timer;
+      function reset() {
+        clearTimeout(timer);
+        state = {
+          stage: "U01",
+          created: false,
+          tunnel: false,
+          desktop: true,
+          server: true,
+          invite: "none",
+          member: false,
+          login: false,
+          locked: false,
+          rule: false,
+          n: 30,
+          events: [],
+          msg: "",
+          empty: false,
+          waiting: false,
+          invalid: false,
+          existing: false,
+          noLink: false,
+          stale: false,
+          uncertain: false,
+          backup: 0,
+          active: false,
+          tested: false,
+          budget: 100,
+          plug: true,
+          hold: "bot",
+          send: "none",
+          memberRoom: true,
+          revision: 1,
+          window: true,
+          reason: "Thiếu nguồn giá",
+          request: false,
+          askBot: false,
+          draft: false,
+        };
+        draw(false);
+      }
+      function go(k, msg = "") {
+        const s = state;
+        if (s.waiting && k !== "U05") return;
+        if (["U01", "U02", "U03", "U09", "U10"].includes(k)) s.desktop = true;
+        if (["U07", "U08"].includes(k) && s.server && s.tunnel && (!s.login || s.locked)) {
+          k = "U06";
+          s.login = false;
+          msg = "401. Phiên không còn hợp lệ. Hãy đăng nhập lại.";
+        }
+        if (k === "U08" && (s.empty || s.existing)) {
+          k = "U07";
+          msg = "404. Không tìm thấy hồ sơ được yêu cầu.";
+        }
+        if (k === "U05" && s.noLink) {
+          k = "U04";
+          msg = "Mở lại liên kết gốc để tiếp tục.";
+        }
+        if (k === "U05" && s.invite !== "pending") {
+          k = "U04";
+          msg = "410. Lời mời không còn hiệu lực.";
+        }
+        s.stage = k;
+        s.msg = msg;
+        s.events.unshift(k + " — " + (msg || titles[order.indexOf(k)]));
+        draw(true);
+      }
+      function draw(moved) {
+        const s = state,
+          k = s.stage,
+          index = order.indexOf(k),
+          phone = index >= 3 && index <= 7,
+          role = [
+            "Owner tại máy",
+            "Owner tại máy",
+            "Owner tại máy",
+            "Điện thoại",
+            "Điện thoại",
+            "Điện thoại",
+            "Điện thoại",
+            "Điện thoại",
+            "Owner tại máy",
+            "Owner tại máy",
+            "Owner",
+            "Owner tại máy",
+            "Kinh doanh",
+            "Nhân viên trực",
+            "Thành viên phòng",
+            "Huấn luyện",
+            "Kiểm tra",
+          ][index];
+        document.querySelector(".headline h1").textContent =
+          index < 9
+            ? "Mời nhân viên và mở đúng hồ sơ"
+            : index === 9
+              ? "Khôi phục trên máy khác"
+              : "Từ hội thoại đến bàn giao";
+        document.querySelector(".headline p").textContent =
+          index < 9
+            ? "Thử vai Owner và nhân viên trên dữ liệu mẫu An Phú."
+            : index === 9
+              ? "Thử kiểm bản sao trong môi trường tách biệt."
+              : "Thử kênh giả, bàn giao ca và chính sách giá của bot bán hàng.";
+        el("nav").innerHTML = order
+          .map(
+            (item, i) =>
+              (groups[i] ? '<div class="label">' + groups[i] + "</div>" : "") +
+              '<button type="button" data-route="' +
+              item +
+              '" ' +
+              (k === item ? 'aria-current="step" ' : "") +
+              (s.waiting ? "disabled" : "") +
+              "><small>" +
+              item +
+              "</small>" +
+              titles[i] +
+              "</button>",
+          )
+          .join("");
+        el("mobile").innerHTML = order
+          .map((item, i) => '<option value="' + item + '">' + item + " · " + titles[i] + "</option>")
+          .join("");
+        el("mobile").value = k;
+        el("mobile").disabled = s.waiting;
+        el("context").textContent = k + " / " + role + (phone ? " · 4G mẫu" : index > 9 ? " · Ngày 7" : "");
+        el("status").className = "state" + (!s.server || (phone && !s.tunnel) ? " warn" : "");
+        el("status").textContent = !s.server
+          ? "Máy chủ đã tắt"
+          : phone && !s.tunnel
+            ? "Mất đường truy cập"
+            : "Máy chủ đang chạy";
+        let head = "",
+          body = "",
+          controls = "",
+          detail = "",
+          api = "";
+        if (!s.server) {
+          head = "Không thể kết nối";
+          body = hint(
+            "Máy chủ đã ngừng. Chưa thể xác nhận thao tác. Bật lại dịch vụ và kiểm tra trạng thái trước khi thử tiếp.",
+            true,
+          );
+          controls = btn("Bật lại máy chủ", "power");
+          detail =
+            "Không dùng dữ liệu cũ để xác nhận thành công. Khi ngoại tuyến, chặn mọi lệnh thay đổi, kể cả khóa thành viên.";
+          api = "Không có phản hồi HTTP";
+        } else if (phone && !s.tunnel) {
+          head = "Không có đường truy cập";
+          body = hint(
+            "Kết nối bên ngoài chưa sẵn sàng. Danh sách trống và lỗi mạng là hai trạng thái khác nhau.",
+            true,
+          );
+          controls = btn("Về màn hình kết nối", "U02");
+          detail = "Owner cần khôi phục kết nối và xác minh lại cùng địa chỉ.";
+          api = "RD01 / DO02";
+        } else if (k === "U01") {
+          head = "Tạo Workspace tại máy";
+          body =
+            field("Tên nhóm", "An Phú · Nhóm A") +
+            field("Email Owner", "owner@example.invalid") +
+            field("Kho dữ liệu", "Thư mục được cấp · Tạo sẵn lead mẫu L1") +
+            field("Mật khẩu mô phỏng", "••••••••••••••••") +
+            '<p class="fine">Mẫu không ghi lên đĩa. Chỉ chuyển dữ liệu cá nhân khi Owner chủ động chọn.</p>';
+          controls =
+            btn(
+              s.created ? "Mở Workspace đã tạo" : s.request ? "Thử lại cùng yêu cầu" : "Tạo và tiếp tục",
+              "create",
+            ) +
+            (!s.created ? btn("Thử lỗi đĩa", "disk", "sec") + btn("Dùng cá nhân", "personal", "sec") : "");
+          detail =
+            "Chỉ tài khoản Windows được chỉ định mới được khởi tạo. Dùng lại cùng mã yêu cầu để không tạo hai nhóm.";
+          api = "IPC POST /workspaces · req-A";
+        } else if (k === "U02") {
+          head = "Mở kết nối từ xa";
+          body =
+            field("Tên miền thử", "nhom.example.invalid") +
+            field("Kho bí mật", "Chỉ hiển thị tham chiếu") +
+            hint(
+              s.tunnel
+                ? "Lần kiểm tra gần nhất đạt trong mô phỏng. Có thể tạo lời mời."
+                : "Dùng tại máy. Chưa xác nhận đường truy cập bên ngoài.",
+              !s.tunnel,
+            ) +
+            '<p class="fine">Nếu máy chủ ngủ hoặc tắt, cả nhóm sẽ mất kết nối.</p>';
+          controls =
+            btn("Kiểm tra Tunnel mẫu", "tunnel") +
+            (s.tunnel ? btn("Đến thành viên", "U03", "sec") + btn("Thử mất kết nối", "unplug", "sec") : "") +
+            btn("Tắt máy chủ mẫu", "power", "sec");
+          detail =
+            "Owner sở hữu địa chỉ cố định. Nhân viên chỉ cần đăng nhập 9BIZ. Kết quả mô phỏng chưa chứng minh đường 4G.";
+          api = "RD01 / DO02";
+        } else if (k === "U03") {
+          head = "Mời một nhân viên";
+          body =
+            field("Vai trò mẫu", "Mai · Kinh doanh (Sales)") +
+            field("Hồ sơ sau khi tham gia", "L1 · Chỉ dữ liệu mẫu") +
+            field(
+              "Lời mời",
+              {
+                none: "Chưa cấp",
+                pending: "Còn hiệu lực · Tối đa 24 giờ",
+                expired: "Hết hạn",
+                revoked: "Đã thu hồi",
+                used: "Đã dùng",
+              }[s.invite],
+            );
+          controls = !s.tunnel
+            ? btn("Thiết lập kết nối", "U02")
+            : s.member
+              ? btn("Quản lý thành viên", "U09")
+              : s.invite === "pending"
+                ? btn("Đóng Desktop và mở link trên điện thoại", "close") +
+                  btn("Thu hồi mã", "revoke", "danger") +
+                  btn("Giả lập hết hạn", "expire", "sec")
+                : btn("Phát lời mời mẫu", "issue");
+          detail =
+            "Đóng Desktop chỉ đóng giao diện. Dịch vụ và Tunnel vẫn chạy. Owner có thể mời Sales, CSKH, Trainer hoặc quản lý. Chỉ Sales và CSKH được giao mẫu.";
+          api = "POST /v1/invites";
+        } else if (k === "U04") {
+          let valid = s.invite === "pending";
+          head = s.noLink
+            ? "Cần mở lại liên kết"
+            : valid
+              ? "Bạn được mời vào An Phú"
+              : "Lời mời không dùng được";
+          body = s.noLink
+            ? hint("Mã đã được xóa khỏi thanh địa chỉ. Hãy mở lại liên kết gốc trong tin nhắn.", true)
+            : valid
+              ? field("Vai trò được mời", "Kinh doanh (Sales)") +
+                field("Thời hạn mẫu", "Trong 24 giờ kể từ khi tạo") +
+                hint("Xem trước chưa tiêu hao lời mời.")
+              : hint(
+                  "Liên kết đã dùng, hết hạn, bị thu hồi hoặc không hợp lệ. Đăng nhập nếu đã có tài khoản hoặc xin mã mới.",
+                  true,
+                );
+          controls = s.noLink
+            ? btn("Mở lại link gốc", "original")
+            : valid
+              ? btn("Tiếp tục", "U05") +
+                btn("Xem lại trước khi nhận", "U04", "sec") +
+                btn("Thử tải lại trang", "clean", "sec")
+              : btn("Đăng nhập", "U06") + btn("Về Owner", "owner", "sec");
+          detail =
+            "Không hiển thị mã hay hồ sơ khách. Quyền người cấp được kiểm tra lại khi xem trước và khi nhận.";
+          api = s.noLink ? "Mã trong bộ nhớ bị mất" : "POST /v1/invites/preview → " + (valid ? "200" : "410");
+        } else if (k === "U05") {
+          head = "Tạo tài khoản";
+          body =
+            field("Email mẫu", "mai@example.invalid") +
+            field("Vai trò chỉ đọc", "Kinh doanh (Sales)") +
+            field(
+              "Mật khẩu mới · 15 đến 128 ký tự",
+              s.invalid ? "Đã xóa, cần điền lại" : "••••••••••••••••",
+            ) +
+            field("Nhập lại mật khẩu", s.invalid ? "Đã xóa, cần điền lại" : "••••••••••••••••") +
+            '<p class="fine">Các ô dùng dữ liệu điền sẵn. Mật khẩu xác nhận phải khớp.</p>';
+          controls = s.invalid
+            ? btn("Điền lại dữ liệu mẫu", "fix")
+            : btn(s.waiting ? "Đang gửi…" : "Nhận lời mời", "accept", "", s.waiting) +
+              btn("Thử sai định dạng", "invalid", "sec", s.waiting) +
+              btn("Thử email đã tồn tại", "existing", "sec", s.waiting) +
+              btn("Thử lead đã đổi", "conflict", "sec", s.waiting);
+          detail =
+            "Máy chủ kiểm vai trò. Không tự xác minh email. Nếu mất phản hồi sau khi gửi, thử đăng nhập trước.";
+          api = "POST /v1/invites/accept → 201, 409, 410, 422";
+        } else if (k === "U06") {
+          head = "Đăng nhập vào An Phú";
+          body =
+            field("Email mẫu", s.existing ? "linh@example.invalid" : "mai@example.invalid") +
+            field("Mật khẩu", "••••••••••••••••") +
+            '<p class="fine"><strong>9BIZ.AI</strong> · Powered by 9BIZ.AI © MODORO CORP</p>';
+          controls =
+            btn("Đăng nhập mẫu", "login") +
+            btn("Mở lại link cũ", "original", "sec") +
+            btn("Liên hệ Owner", "owner", "sec");
+          detail =
+            "Phiên chỉ có hiệu lực ở nhóm A. Tài khoản có sẵn giữ nguyên quyền. Nếu không dùng link nữa, yêu cầu Owner thu hồi.";
+          api = "POST /v1/sessions → 200 hoặc 401";
+        } else if (k === "U07" || k === "U08") {
+          const empty = s.empty || s.existing;
+          head = k === "U07" ? "Lead được giao" : "Hồ sơ L1";
+          body = empty
+            ? hint("Chưa có lead được giao")
+            : field("Khách hàng mẫu", "GH-01 Demo A") +
+              (k === "U08"
+                ? field("Liên hệ", "demo@example.invalid") +
+                  field("Người nhận", "Mai · Kinh doanh (Sales)") +
+                  field(
+                    "Lần đồng bộ",
+                    s.stale ? "Có thể đã cũ · WSS mất kết nối" : "Dữ liệu mẫu · Phiên bản 2",
+                  )
+                : "") +
+              hint("Cửa sổ Desktop " + (s.desktop ? "đang mở" : "đã đóng") + ". Dịch vụ vẫn hoạt động.");
+          controls =
+            (!empty
+              ? (k === "U07"
+                  ? btn("Mở L1", "U08")
+                  : btn("Đọc lại L1", "reload") + btn("Thử đứt WSS", "stale", "sec")) +
+                btn("Thử lead L2 ngoài quyền", "denied", "sec")
+              : "") +
+            (!s.existing ? btn(empty ? "Giao lại L1 mẫu" : "Thử danh sách trống", "empty", "sec") : "") +
+            btn("Thử hết phiên", "expireSession", "sec") +
+            btn("Thử tắt máy chủ", "power", "sec") +
+            btn("Owner kiểm tra phiên", s.existing ? "U03" : "U09", "sec") +
+            btn("Dùng lại link", "original", "sec");
+          detail =
+            "Chỉ hiển thị hồ sơ được phép. Khi WSS đứt, đọc lại bằng API. Mất phiên thì xóa dữ liệu và về đăng nhập.";
+          api = empty
+            ? "GET /v1/leads → 200 · []"
+            : k === "U08"
+              ? "GET /v1/leads/L1 → 200"
+              : "GET /v1/leads → 200";
+        } else if (k === "U09") {
+          head = "Quản lý thành viên";
+          body = s.member
+            ? field(
+                "Mai · Kinh doanh (Sales)",
+                s.uncertain ? "Chưa xác nhận" : s.locked ? "Đã khóa" : "Đang hoạt động",
+              ) +
+              hint(
+                s.uncertain
+                  ? "Mất phản hồi. Đọc lại trạng thái trước khi thông báo kết quả."
+                  : "Khóa người này sẽ hủy mọi phiên và đóng luồng WebSocket.",
+                s.uncertain,
+              )
+            : hint("Chưa tạo thành viên. Hãy mời nhân viên trước.", true);
+          controls = !s.member
+            ? btn("Quay lại bước mời", "owner")
+            : s.uncertain
+              ? btn("Đọc lại trạng thái", "checkLock")
+              : s.locked
+                ? btn("Kiểm tra lại tab cũ", "U08")
+                : btn("Xác nhận khóa Mai", "lock", "danger") +
+                  btn("Thử mất phản hồi sau khóa", "lost", "sec") +
+                  btn("Thử tắt máy chủ", "power", "sec") +
+                  btn("Quay lại điện thoại", "U08", "sec");
+          detail =
+            "Chỉ Owner hoặc người được ủy quyền. Cấm tự khóa. Sau khi có phản hồi, xác minh lại hai thiết bị.";
+          api = "POST /v1/members/U1/lock · GET /v1/members/U1";
+        } else if (k === "U10") {
+          head = "Sao lưu và khôi phục";
+          body =
+            field("Đích được phép", "Kho sao lưu riêng của Owner") +
+            field(
+              "Trạng thái mẫu",
+              ["Chưa có snapshot", "Đã tạo snapshot mẫu", "Đã đối chiếu ở đích tách biệt"][s.backup],
+            ) +
+            hint(
+              "Khôi phục cần cấp lại bí mật, hủy phiên và mã mời cũ, cô lập máy cũ trước khi cho phép ghi.",
+              true,
+            );
+          controls = btn(s.backup === 1 ? "Mô phỏng kiểm trên máy sạch" : "Tạo snapshot mẫu", "backup");
+          detail =
+            "Bản chạy thật phải đo thời gian, đối chiếu DB, registry và tệp. Màn hình này không đọc hay ghi tệp.";
+          api = "Ngày 14 · QA10 · Owner tại máy";
+        } else if (k === "U11") {
+          head = "Tạo Agent bán hàng";
+          body =
+            field("Mẫu", "Bán hàng A · Dữ liệu giả") +
+            field("Nguồn AI và quyền", "Mô hình giả · Chỉ đọc giá GH-01") +
+            field("Ngân sách thử", s.budget + " đơn vị") +
+            hint(
+              s.active
+                ? "Agent đã bật trong mô phỏng."
+                : s.tested
+                  ? "Kiểm tra mẫu đã đạt. Có thể bật Agent."
+                  : "Đang là bản nháp. Cần thử trước khi bật.",
+            );
+          controls =
+            (!s.active
+              ? btn(s.tested ? "Bật Agent mẫu" : "Thử bản nháp", s.tested ? "activate" : "test")
+              : "") +
+            btn("Xem kết nối", "U12", "sec") +
+            btn(s.budget ? "Thử hết ngân sách" : "Đặt lại ngân sách", "budget", "sec");
+          detail =
+            "Người quản lý cần quyền riêng. Không cho bot tự sửa giá. Khi hết hạn mức phải dừng gọi model.";
+          api = "M03 · MD03";
+        } else if (k === "U12") {
+          head = "Hai tài khoản cùng kênh";
+          body =
+            field("Tài khoản A · Bán hàng A", s.plug ? "Có kết nối" : "Đã ngắt") +
+            field("Tài khoản B · Bot CSKH", "Có kết nối") +
+            hint("Tài khoản được định tuyến riêng theo Workspace, kênh và người gửi. Dùng bộ nối mô phỏng.");
+          controls = btn(s.plug ? "Ngắt A" : "Kết nối lại A", "plug") + btn("Hội thoại A", "U13", "sec");
+          detail =
+            "Ngắt A không ảnh hưởng đến B. Không tự chuyển tin từ A sang tài khoản B. Chỉ Owner tại máy nhập bí mật.";
+          api = "M03 · RD02 · Kênh giả";
+        } else if (k === "U13") {
+          head = "Hội thoại với khách";
+          const ready = s.active && s.plug && s.budget > 0,
+            open = ready && s.hold === "bot" && s.send === "none",
+            guard = !ready
+              ? !s.active
+                ? "Cần bật Agent A."
+                : !s.plug
+                  ? "Tài khoản A đã ngắt."
+                  : "Đã hết ngân sách. Chờ người trực."
+              : s.send === "unknown"
+                ? "Đang đối soát biên nhận. Chặn gửi lại."
+                : s.send === "ok"
+                  ? "Đã có đúng một biên nhận mẫu."
+                  : s.hold !== "bot"
+                    ? "Bot tạm dừng. Người trực đang xử lý."
+                    : "Bot được phép đề xuất, chưa gửi.";
+          body =
+            field("Đích phản hồi", "Kênh giả · Tài khoản A · Khách mẫu 01") +
+            '<div class="thread"><b>Khách · Ca 024</b>30 chiếc GH-01 giá bao nhiêu?</div>' +
+            hint(guard, !open && s.send !== "ok") +
+            (s.draft ? field("Nháp · Phiên bản " + s.revision, money(30, s.rule && s.window)) : "");
+          controls =
+            (!s.active
+              ? btn("Thiết lập Agent", "U11")
+              : !s.plug
+                ? btn("Sửa kết nối", "U12")
+                : !s.budget
+                  ? btn("Xem ngân sách", "U11")
+                  : open
+                    ? (s.draft ? btn("Gửi qua kênh giả", "send") : btn("Tạo nháp mẫu", "draft")) +
+                      btn("Thiếu nguồn giá", "handoff", "sec") +
+                      btn("Khách muốn gặp người", "requestHuman", "sec")
+                    : "") +
+            (s.send === "unknown" ? btn("Đối soát biên nhận", "reconcile") : "") +
+            btn("Xem ca 024", "U14", "sec") +
+            btn("Mở dấu vết", "U17", "sec");
+          detail =
+            "Mỗi phản hồi có mã tác vụ, phiên bản và đúng địa chỉ nhận. Chưa rõ kết quả thì đối soát trước khi thử lại.";
+          api = "M03–M05 · QA08";
+        } else if (k === "U14") {
+          head = "Bàn giao ca 024";
+          body =
+            field("Ngữ cảnh", "Khách 01 · Tài khoản A · 30 chiếc GH-01") +
+            field(
+              "Người giữ ca",
+              s.hold === "bot" ? "Bot bán hàng" : s.hold === "waiting" ? "Đang chờ nhân viên" : s.hold,
+            ) +
+            hint(
+              s.hold === "bot"
+                ? "Chưa chuyển ca. Có thể thử cảnh báo bán hàng."
+                : "Lý do chuyển ca · " + s.reason + ". Bot dừng gửi khi nhân viên giữ ca.",
+            );
+          controls =
+            (s.hold === "bot"
+              ? s.send === "none"
+                ? btn("Tạo cảnh báo bán hàng", "alert")
+                : btn("Xem trạng thái phản hồi", "U13")
+              : s.hold === "waiting"
+                ? btn("Mai nhận ca", "claim") + btn("Lan nhận ca", "claimOther", "sec")
+                : btn("Trả bot xử lý", "handback") + btn("Thử người thứ hai nhận", "again", "sec")) +
+            btn("Trao đổi nội bộ", "U15", "sec") +
+            btn("Hội thoại khách", "U13", "sec");
+          detail =
+            "Chỉ nhân viên có quyền được nhận. Khi có người nhận trước, màn hình của người còn lại chuyển sang chỉ đọc.";
+          api = "M04 · MD04 · Ca 024";
+        } else if (k === "U15") {
+          head = "Trao đổi trong ca 024";
+          body = s.memberRoom
+            ? hint("Nội bộ. Chỉ Mai (Kinh doanh), Lan (CSKH) và bot hỗ trợ được mời vào phòng.") +
+              '<div class="thread"><b>Mai · Kinh doanh (Sales)</b>Khách cần 30 chiếc GH-01. Có ưu đãi nào đang áp dụng?</div><div class="thread"><b>Lan · CSKH</b>Kiểm tra bảng giá gốc 400.000 đồng một chiếc. Không dùng ưu đãi riêng của khách khác.</div>' +
+              (s.askBot
+                ? '<div class="thread"><b>Bot hỗ trợ · Chỉ trong phòng</b>Hãy xác minh thời gian áp dụng và phiên bản chính sách của bot bán hàng.</div>'
+                : "")
+            : hint("Nội bộ. Bạn không còn quyền xem phòng.", true);
+          controls =
+            (s.memberRoom
+              ? btn("Hỏi bot trong phòng", "ask") + btn("Thử rút quyền", "room", "sec")
+              : btn("Khôi phục thành viên mẫu", "room")) + btn("Đổi sang vai Trainer", "U16", "sec");
+          detail =
+            "Phòng liên kết ca. Tin trong phòng không có đường gửi ra kênh khách. Ví dụ ngày 7 sử dụng dữ liệu độc lập với luồng mời.";
+          api = "M06 · MD06";
+        } else if (k === "U16") {
+          head = "Dạy riêng bot Bán hàng A";
+          body =
+            hint(
+              "Trainer · Giá gốc 400.000 đồng. Thử giảm 5% từ 30 chiếc GH-01 trong tháng 1/2027. Chỉ áp dụng cho bot A.",
+            ) +
+            field("Chính sách hiện tại · r" + s.revision, s.rule ? "Đã công bố mẫu 5%" : "Giá gốc") +
+            '<div class="thread">' +
+            s.n +
+            " chiếc · " +
+            (s.window ? "Trong kỳ" : "Hết kỳ") +
+            '<div class="number">' +
+            money(s.n, s.rule && s.window) +
+            "</div></div>" +
+            field("So sánh bot B không đổi", money(s.n, false)) +
+            (!s.rule ? field("Nếu công bố quy tắc 5%", money(s.n, s.window)) : "");
+          controls =
+            btn(s.rule ? "Hoàn tác" : "Công bố mẫu 5%", "rule") +
+            btn("Thử " + (s.n === 30 ? "29" : "30") + " chiếc", "quantity", "sec") +
+            btn(s.window ? "Thử ngoài kỳ" : "Thử trong kỳ", "period", "sec") +
+            btn("Xem nháp sau thay đổi", "U13", "sec") +
+            btn("Xem dấu vết", "U17", "sec");
+          detail =
+            "Chỉ Trainer hoặc người có quyền được công bố. Đổi phiên bản loại nháp chưa gửi. Tin riêng không đi đến khách.";
+          api = "M07 · GH-01 · Không gọi model";
+        } else if (k === "U17") {
+          head = "Dấu vết của ca 024";
+          body =
+            field("Mã yêu cầu mẫu", "req-024 · Kênh giả · Tài khoản A") +
+            field("Bot và tri thức hiện tại", "Bán hàng A · r" + s.revision) +
+            field("Công cụ được phép", "price.read · Không có quyền sửa giá") +
+            field(
+              "Biên nhận",
+              s.send === "ok"
+                ? "Một biên nhận mẫu · r" + s.sentRev
+                : s.send === "unknown"
+                  ? "Chưa rõ kết quả · r" + s.sentRev
+                  : "Chưa gửi",
+            ) +
+            hint("Đã ẩn token, email và nội dung trao đổi riêng.");
+          controls = btn("Trở về hội thoại", "U13") + btn("Kiểm tra phiên bản giá", "U16", "sec");
+          detail =
+            "Chỉ hiển thị thông tin trong phạm vi được kiểm. Đây là nhật ký minh họa, không phải biên nhận của nhà cung cấp.";
+          api = "M03–M07 · QA08 / QA09";
+        }
+        el("view").innerHTML =
+          '<div class="mainbox"><section class="' +
+          (phone ? "frame" : "") +
+          '"><h2 tabindex="-1">' +
+          head +
+          "</h2>" +
+          (s.msg ? hint(s.msg, /^(4|5|Chưa|Mất)/.test(s.msg)) : "") +
+          body +
+          '<div class="actions">' +
+          controls +
+          '</div></section><aside><p class="label">Điều cần kiểm</p><p>' +
+          detail +
+          "</p><div><code>" +
+          api +
+          "</code></div></aside></div>";
+        el("history").innerHTML = s.events
+          .slice(0, 12)
+          .map((m) => "<li>" + m + "</li>")
+          .join("");
+        if (moved) document.querySelector("#view h2").focus();
+      }
+      function accepted() {
+        const s = state;
+        if (!s.waiting) return;
+        s.waiting = false;
+        if (!s.server || !s.tunnel) return go("U05", "Mất kết nối. Chưa thể xác nhận.");
+        if (s.invite !== "pending") return go("U04", "410. Lời mời không còn hiệu lực.");
+        s.member = true;
+        s.invite = "used";
+        s.existing = false;
+        s.login = false;
+        s.empty = false;
+        go("U06", "201. Đã tạo thành viên mẫu. Hãy đăng nhập.");
+      }
+      el("mobile").addEventListener("change", (e) => {
+        if (order.includes(e.target.value)) go(e.target.value);
+      });
+      document.addEventListener("click", (event) => {
+        const b = event.target.closest("button");
+        if (!b || b.disabled) return;
+        if (b.id === "reset") return reset();
+        if (b.id === "selfcheck") return;
+        if (b.dataset.route) return go(b.dataset.route);
+        const a = b.dataset.act,
+          s = state;
+        if (!a || s.waiting) return;
+        if (order.includes(a)) return go(a);
+        if (!s.server && a !== "power") return go(s.stage);
+        switch (a) {
+          case "create": {
+            const status = s.created ? "200" : "201";
+            s.created = true;
+            go("U02", status + ". Đã mở đúng nhóm mẫu A.");
+            break;
+          }
+          case "disk":
+            s.request = true;
+            go("U01", "503. Kiểm tra dung lượng đĩa. Dùng lại mã req-A khi thử lại.");
+            break;
+          case "personal":
+            go("U01", "Đã chọn hồ sơ cá nhân mẫu. Khi cần mời người, hãy tạo Workspace.");
+            break;
+          case "tunnel":
+            if (!s.created) return go("U01", "Tạo nhóm trước khi mở truy cập từ xa.");
+            s.tunnel = true;
+            go("U02");
+            break;
+          case "unplug":
+            s.tunnel = false;
+            go("U02", "Mất kết nối từ xa.");
+            break;
+          case "issue":
+            if (!s.tunnel || s.member || s.invite === "pending") return;
+            s.invite = "pending";
+            s.noLink = false;
+            s.existing = false;
+            s.login = false;
+            s.invalid = false;
+            go("U03", "201. Đã phát một lời mời giả.");
+            break;
+          case "close":
+            s.desktop = false;
+            go("U04");
+            break;
+          case "revoke":
+            s.invite = "revoked";
+            s.noLink = false;
+            go("U04", "410. Đã thu hồi.");
+            break;
+          case "expire":
+            s.invite = "expired";
+            s.noLink = false;
+            go("U04", "410. Hết hạn.");
+            break;
+          case "clean":
+            s.noLink = true;
+            go("U04");
+            break;
+          case "original":
+            s.noLink = false;
+            go("U04");
+            break;
+          case "existing":
+            s.existing = true;
+            s.login = false;
+            go(
+              "U06",
+              "409. Email đã có tài khoản. Đăng nhập không đổi quyền hay giao L1. Mã vẫn chờ Owner thu hồi.",
+            );
+            break;
+          case "conflict":
+            s.invite = "revoked";
+            go("U04", "409. Hồ sơ mẫu đã thay đổi. Cần lời mời mới.");
+            break;
+          case "invalid":
+            s.invalid = true;
+            go("U05", "422. Mật khẩu chưa đạt yêu cầu. Đã giữ email và xóa cả hai ô mật khẩu.");
+            break;
+          case "fix":
+            s.invalid = false;
+            go("U05");
+            break;
+          case "accept":
+            if (s.invite !== "pending" || s.invalid) return;
+            s.waiting = true;
+            go("U05", "Đang gửi. Chờ máy chủ xác nhận.");
+            timer = setTimeout(accepted, 850);
+            break;
+          case "login":
+            if ((!s.member && !s.existing) || s.locked) return go("U06", "401. Không thể đăng nhập.");
+            s.login = true;
+            go("U07");
+            break;
+          case "reload":
+            s.stale = false;
+            go("U08", "200. Đã tải lại đúng L1.");
+            break;
+          case "stale":
+            s.stale = true;
+            go("U08", "Mất kết nối WSS. Dữ liệu có thể đã cũ.");
+            break;
+          case "expireSession":
+            s.login = false;
+            go("U06", "401. Phiên đã hết hạn. Vui lòng đăng nhập lại.");
+            break;
+          case "empty":
+            s.empty = !s.empty;
+            go("U07");
+            break;
+          case "denied":
+            go("U07", "404. Không tìm thấy hồ sơ được yêu cầu.");
+            break;
+          case "lock":
+          case "lost":
+            if (!s.member || s.locked) return;
+            s.locked = true;
+            s.login = false;
+            s.uncertain = a === "lost";
+            go(
+              "U09",
+              s.uncertain
+                ? "Chưa thể xác nhận kết quả."
+                : "200. Đã xác nhận trạng thái khóa và ngắt phiên mẫu.",
+            );
+            break;
+          case "checkLock":
+            s.uncertain = false;
+            go("U09", s.locked ? "200. Đã đọc lại trạng thái khóa." : "Thành viên vẫn hoạt động.");
+            break;
+          case "power":
+            s.server = !s.server;
+            go(s.stage);
+            break;
+          case "owner":
+            go("U03");
+            break;
+          case "backup":
+            s.backup = s.backup === 1 ? 2 : 1;
+            go("U10");
+            break;
+          case "test":
+            s.tested = true;
+            go("U11");
+            break;
+          case "activate":
+            s.active = s.tested;
+            go("U11");
+            break;
+          case "budget":
+            s.budget = s.budget ? 0 : 100;
+            s.draft = false;
+            go("U11", s.budget ? "Đã có ngân sách thử." : "Đã dừng gọi model.");
+            break;
+          case "plug":
+            s.plug = !s.plug;
+            s.draft = false;
+            go("U12");
+            break;
+          case "draft":
+            s.draft = true;
+            go("U13");
+            break;
+          case "send":
+            if (!s.draft || s.hold !== "bot" || !s.plug || !s.budget || s.send !== "none") return;
+            s.send = "unknown";
+            s.draft = false;
+            s.sentRev = s.revision;
+            go("U13");
+            break;
+          case "reconcile":
+            s.send = "ok";
+            go("U13");
+            break;
+          case "handoff":
+          case "requestHuman":
+          case "alert":
+            s.hold = "waiting";
+            s.draft = false;
+            s.reason = {
+              handoff: "Thiếu nguồn giá",
+              requestHuman: "Khách yêu cầu gặp người",
+              alert: "Cảnh báo bán hàng",
+            }[a];
+            go("U14");
+            break;
+          case "claim":
+          case "claimOther":
+            if (s.hold !== "waiting") return;
+            s.hold = a === "claim" ? "Mai" : "Lan";
+            go("U14");
+            break;
+          case "again":
+            go("U14", "409. " + s.hold + " đã nhận ca. Nhân viên thứ hai chỉ được xem.");
+            break;
+          case "handback":
+            s.hold = "bot";
+            go("U13");
+            break;
+          case "ask":
+            s.askBot = true;
+            go("U15");
+            break;
+          case "room":
+            s.memberRoom = !s.memberRoom;
+            go("U15");
+            break;
+          case "rule":
+            s.rule = !s.rule;
+            s.revision++;
+            s.draft = false;
+            go("U16", "Đã đổi phiên bản. Mọi nháp chưa gửi của bot A phải tính lại.");
+            break;
+          case "quantity":
+            s.n = s.n === 30 ? 29 : 30;
+            go("U16");
+            break;
+          case "period":
+            s.window = !s.window;
+            s.draft = false;
+            go("U16");
+            break;
+        }
+      });
+      reset();
+
+      // Run only on explicit request. All steps use the same synthetic UI controls.
+      el("selfcheck").addEventListener("click", async function () {
+        const report = el("report"),
+          startWidth = innerWidth;
+        this.disabled = true;
+        report.textContent = "Đang thử các luồng mẫu…";
+        try {
+          const [width, checks, screens, errors] = await (async () => {
+            const d = document,
+              q = (s) => d.querySelector(s),
+              get = (b) => q('[data-act="' + b + '"]') || q('[data-route="' + b + '"]') || q("#" + b),
+              screens = new Set(),
+              errors = [],
+              check = () => {
+                const k = q("#context").innerText.slice(0, 3);
+                screens.add(k);
+                if (
+                  d.documentElement.scrollWidth > innerWidth ||
+                  q("#view").scrollWidth > q("#view").clientWidth + 1
+                )
+                  errors.push(k + " tràn ngang");
+                if (!q("#view h2").innerText) errors.push(k + " trống");
+              },
+              c = (b) => {
+                const x = get(b);
+                if (!x) throw Error("Thiếu nút " + b + " tại " + q("#context").innerText);
+                if (b[0] === "U" && innerWidth < 681 && !x.dataset.act) {
+                  q("#mobile").value = b;
+                  q("#mobile").dispatchEvent(new Event("change"));
+                } else x.click();
+                check();
+              },
+              read = () => q("#view").innerText;
+            let n = 0;
+            const seq = (l, word, absent = null) => {
+                l.split(" ").filter(Boolean).forEach(c);
+                if (!read().includes(word) || (absent && read().includes(absent)))
+                  throw Error("Chưa đạt ở " + l + ". Cần thấy " + word);
+                n++;
+              },
+              start = "reset create tunnel U03 issue ";
+            seq("reset disk", "503");
+            seq(start + "close clean", "Cần mở lại");
+            seq("original U05 invalid", "Đã xóa");
+            seq("fix accept", "Đang gửi");
+            if (!get("accept").disabled) throw Error("Nút gửi vẫn còn hoạt động");
+            await new Promise((ok) => setTimeout(ok, 1000));
+            seq("login U08", "GH-01 Demo");
+            seq("stale", "Mất kết nối WSS");
+            seq("reload", "200");
+            seq("denied", "404");
+            seq("empty", "Chưa có lead được giao");
+            seq("empty U08 power U09", "Chưa thể xác nhận", "200.");
+            if (get("lock")) throw Error("Vẫn có thể khóa khi máy tắt");
+            seq("power U08 expireSession", "401", "demo@example.invalid");
+            seq("login U09 lost", "Chưa thể xác nhận", "200.");
+            seq("checkLock", "200. Đã đọc");
+            seq("U08", "401", "GH-01 Demo");
+            seq("U04", "không dùng được");
+            seq(start + "expire", "410");
+            seq(start + "revoke", "410");
+            seq(start + "close U05 existing", "409");
+            seq("login", "Chưa có lead được giao", "GH-01 Demo");
+            seq("U03", "Còn hiệu lực");
+            seq(start + "close U05 conflict", "409");
+            seq("U02 unplug U04", "Không có đường");
+            seq("reset U10 backup backup", "đích tách biệt");
+            seq("U11 test activate U12 plug U13", "đã ngắt");
+            seq("U12 plug U13 handoff claim again", "409");
+            seq("U15 ask", "Chỉ trong phòng");
+            seq("room", "không còn quyền", "30 chiếc");
+            seq("room U14 handback draft", "12.000.000");
+            seq("U16 rule", "11.400.000");
+            seq("quantity", "11.600.000");
+            seq("quantity period", "12.000.000", "11.400.000");
+            seq("period rule", "Giá gốc");
+            seq("U13", "Tạo nháp mẫu", "Nháp ·");
+            seq("draft send", "đối soát", "Gửi qua kênh giả");
+            seq("reconcile U17", "Một biên nhận");
+            seq("U11 budget U13", "hết ngân sách");
+            c("reset");
+            return [innerWidth, n, screens.size, errors];
+          })();
+          if (startWidth !== width) throw Error("Chiều rộng đã đổi. Hãy chạy lại ở một kích thước cố định.");
+          if (errors.length || screens !== 17 || checks !== 36)
+            throw Error("Cần kiểm tra lại. " + [...new Set(errors)].join(", "));
+          report.textContent =
+            "Đạt " +
+            checks +
+            "/36 điểm kiểm trên " +
+            screens +
+            " màn hình ở " +
+            width +
+            " px. Không tràn ngang trong các bước đã thử. Chỉ kiểm mẫu ngoại tuyến.";
+        } catch (err) {
+          report.textContent = "Chưa đạt. " + err.message;
+        } finally {
+          this.disabled = false;
+          report.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

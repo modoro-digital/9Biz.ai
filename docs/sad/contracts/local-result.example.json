@@ -1,0 +1,7 @@
+{
+  "status": 201,
+  "requestId": "req-A",
+  "workspaceId": "A",
+  "state": "ready",
+  "sampleLeadId": "L1"
+}

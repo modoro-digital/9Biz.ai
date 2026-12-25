@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Khởi tạo tại máy qua IPC. Ngữ cảnh đặc quyền do hệ điều hành xác thực.",
+  "type": "object",
+  "properties": {
+    "operation": {
+      "const": "POST /workspaces"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ownerEmail": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 254
+    },
+    "ownerPassword": {
+      "type": "string",
+      "format": "password",
+      "minLength": 15,
+      "maxLength": 128,
+      "writeOnly": true
+    },
+    "dataRootId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "createSample": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "operation",
+    "requestId",
+    "name",
+    "ownerEmail",
+    "ownerPassword",
+    "dataRootId",
+    "createSample"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Keep SQL contracts/migrations byte-identical across platforms.
+*.sql text eol=lf
+
+# Binary deliverables and assets.
+*.pptx binary
+*.pdf binary
+*.docx binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary

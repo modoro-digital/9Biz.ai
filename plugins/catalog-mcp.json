@@ -1,0 +1,6 @@
+{
+  "id": "catalog-mcp-v1",
+  "kind": "mcp",
+  "revision": 1,
+  "capabilities": ["catalog.read"]
+}

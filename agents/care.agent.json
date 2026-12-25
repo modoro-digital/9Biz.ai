@@ -1,0 +1,11 @@
+{
+  "id": "care",
+  "revision": 1,
+  "title": "Customer care",
+  "role": "care",
+  "skills": ["answer", "handover"],
+  "knowledge": ["policy:v1"],
+  "model": "fake-model-v1",
+  "tools": ["catalog.read", "channel.send"],
+  "requiresApproval": ["channel.send.discount_over_limit"]
+}

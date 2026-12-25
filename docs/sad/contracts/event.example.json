@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "eventId": "ev-17",
+  "workspaceId": "A",
+  "type": "lead.changed",
+  "cursor": "opaque-17",
+  "resourceId": "L1",
+  "revision": 2
+}

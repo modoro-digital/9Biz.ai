@@ -1,0 +1,9 @@
+{
+  "operation": "POST /workspaces",
+  "requestId": "req-A",
+  "name": "An Phú Demo",
+  "ownerEmail": "owner@example.invalid",
+  "ownerPassword": "DEMO-only-placeholder-never-use",
+  "dataRootId": "demo-root",
+  "createSample": true
+}

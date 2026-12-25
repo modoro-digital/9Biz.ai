@@ -1,0 +1,29 @@
+[package]
+name = "ninebiz-adapters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ninebiz-domain.workspace = true
+ninebiz-ports.workspace = true
+rusqlite.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+argon2.workspace = true
+base64.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+rand_core.workspace = true
+rmcp.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+ninebiz-usecases.workspace = true

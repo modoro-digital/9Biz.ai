@@ -1,0 +1,11 @@
+{
+  "id": "sales",
+  "revision": 1,
+  "title": "Sales",
+  "role": "sales",
+  "skills": ["quote", "follow-up"],
+  "knowledge": ["policy:v1"],
+  "model": "fake-model-v1",
+  "tools": ["catalog.read", "channel.send"],
+  "requiresApproval": ["channel.send.discount_over_limit"]
+}
