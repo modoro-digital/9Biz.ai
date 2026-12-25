@@ -421,7 +421,7 @@
 1. Mỗi loại việc có mức riêng: gợi ý (người gửi), hỏi trước (duyệt rồi làm), tự làm trong hạn mức (báo cáo sau).
 2. Lên mức phải có số liệu và một người đồng ý. Sai thì hạ mức ngay và báo người phụ trách.
 3. Tự chủ không thay cho người phụ trách: vượt hạn mức vẫn phải hỏi.
-4. Luật tự động không cho trợ lý thêm quyền. Các luật không được kích hoạt nhau thành vòng lặp.
+4. Luật tự động không cho trợ lý thêm quyền.
 
 **Ưu đãi**
 
