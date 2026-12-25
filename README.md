@@ -182,6 +182,38 @@ flowchart LR
 
 AI response time still depends mostly on the model you choose. Rust keeps everything around the model fast.
 
+## Project structure
+
+The repository is a Rust modular monolith with a React/Vite web app. The source tree is under active construction; see [docs/architecture/9biz-source-tree.vi.md](docs/architecture/9biz-source-tree.vi.md) for the annotated tree and [docs/architecture/9BIZ-Architecture-Full.vi.md](docs/architecture/9BIZ-Architecture-Full.vi.md) for the architecture + RD overview.
+
+```text
+crates/
+  domain/       Pure business rules for M01–M07 (no SQL, HTTP or IO)
+  ports/        Boundary traits: Store, Channel, Model, EventSink, tools...
+  usecases/     Application workflows (workspace, inbox, ...)
+  adapters/     SQLite stores, security, channels, models, plugins, MCP
+apps/
+  server/       9bizd: HTTP API (/v1), WebSocket (/v1/events), host routing
+  web/          React + Vite web app
+  desktop/      Optional shell that opens the web app
+  tunnel/       Optional remote-access tunnel configuration
+agents/         Built-in agent manifests (sales, care)
+plugins/        Built-in plugin manifests (fake-channel, fake-model, catalog-mcp)
+migrations/     SQLite migrations: control/ (machine) and workspace/ (tenant)
+scripts/        Structure checks and developer tooling
+tests/          Web/client tests
+docs/
+  sad/          SAD Local, contracts, QA evidence, sprint notes
+  architecture/ Architecture, source tree, integration and analysis docs
+  rd/           Research & Design deliverables (Markdown + slides)
+output/         Exported PDF/DOCX/ZIP deliverables
+```
+
+- `Cargo.toml` at the root is the Rust workspace; `Cargo.lock` is committed for reproducible builds.
+- `package.json` / `package-lock.json` manage the web toolchain (Vite, TypeScript, tests).
+- `migrations/control/0001_initial.sql` and `migrations/workspace/0001_initial.sql` are kept byte-identical to the contracts in `docs/sad/contracts/`.
+- Dependencies point one way: `apps/server → adapters → usecases → ports → domain`. `domain` stays free of SQL, HTTP and IO; `unsafe_code = "forbid"` applies across the Rust workspace.
+
 ## Deployment
 
 | | Local | Cloud |
@@ -209,7 +241,9 @@ Have an idea or a need we missed? Open a discussion.
 
 ## Contributing
 
-We welcome developers, designers, translators and business owners who can tell us how work really gets done. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+We welcome developers, designers, translators and business owners who can tell us how work really gets done. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [Code of Conduct](CODE-OF-CONDUCT.md).
+
+Working with an AI coding agent? Point it at [AGENTS.md](AGENTS.md) first — it documents the architecture rules, SAD invariants, testing commands, and the English-only policy for project documents in Git (docs may be split into `docs/en/` and `docs/vi/`).
 
 Found a security problem? Do not open a public issue. Follow [SECURITY.md](SECURITY.md).
 

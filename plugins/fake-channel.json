@@ -1,0 +1,6 @@
+{
+  "id": "fake-channel-v1",
+  "kind": "channel",
+  "revision": 1,
+  "capabilities": ["channel.receive", "channel.send"]
+}

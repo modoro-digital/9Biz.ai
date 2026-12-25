@@ -1,0 +1,6 @@
+{
+  "id": "fake-model-v1",
+  "kind": "model",
+  "revision": 1,
+  "capabilities": ["model.infer"]
+}
