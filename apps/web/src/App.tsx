@@ -43,7 +43,7 @@ export function App() {
 
   const onSessionExpired = useCallback(() => {
     setSession(null);
-    setBootError('Phiên đã hết hạn hoặc tài khoản đã bị khóa. Vui lòng đăng nhập lại.');
+    setBootError('Your session expired or the account was locked. Please sign in again.');
   }, []);
 
   const logout = useCallback(async () => {
@@ -60,7 +60,7 @@ export function App() {
     return (
       <main className="auth-shell">
         <section className="auth-card">
-          <p className="muted" aria-live="polite">Đang khôi phục phiên…</p>
+          <p className="muted" aria-live="polite">Restoring session…</p>
         </section>
       </main>
     );

@@ -21,7 +21,7 @@ export function JoinScreen({ token, onGoToLogin }: Props) {
   useEffect(() => {
     let active = true;
     if (!token) {
-      setLoadError('Liên kết không có mã lời mời hợp lệ.');
+      setLoadError('The link has no valid invitation token.');
       return;
     }
     api.preview(token).then((value) => {
@@ -52,42 +52,42 @@ export function JoinScreen({ token, onGoToLogin }: Props) {
     <main className="auth-shell">
       <section className="auth-card">
         <div className="brand-mark" aria-hidden="true"><ShieldCheck size={22} /></div>
-        <p className="eyebrow">9BIZ.AI · Lời mời thành viên</p>
+        <p className="eyebrow">9BIZ.AI · Member invitation</p>
         {accepted ? (
           <>
-            <h1>Tài khoản đã được tạo</h1>
+            <h1>Account created</h1>
             <p className="muted">
-              Vai trò <strong>{ROLE_LABELS[accepted.role]}</strong> đã được ghi nhận. Hãy đăng nhập
-              để mở đúng những hồ sơ được giao.
+              Role <strong>{ROLE_LABELS[accepted.role]}</strong> has been recorded. Sign in to
+              open the records assigned to you.
             </p>
-            <button className="button primary wide" onClick={onGoToLogin}>Đến trang đăng nhập</button>
+            <button className="button primary wide" onClick={onGoToLogin}>Go to sign in</button>
           </>
         ) : loadError ? (
           <>
-            <h1>Không mở được lời mời</h1>
+            <h1>Could not open invitation</h1>
             <p className="error-box" role="alert">{loadError}</p>
-            <p className="muted">Mã chỉ dùng một lần và có thể đã hết hạn hoặc bị thu hồi.</p>
-            <button className="button secondary wide" onClick={onGoToLogin}>Mở trang đăng nhập</button>
+            <p className="muted">The code is single-use and may have expired or been revoked.</p>
+            <button className="button secondary wide" onClick={onGoToLogin}>Open sign-in page</button>
           </>
         ) : !preview ? (
-          <p className="muted" aria-live="polite">Đang kiểm tra lời mời…</p>
+          <p className="muted" aria-live="polite">Checking invitation…</p>
         ) : (
           <>
-            <h1>Tham gia {preview.workspaceName}</h1>
+            <h1>Join {preview.workspaceName}</h1>
             <dl className="facts">
-              <div><dt>Vai trò</dt><dd>{ROLE_LABELS[preview.role]}</dd></div>
-              <div><dt>Hết hạn</dt><dd>{new Date(preview.expiresAt).toLocaleString('vi-VN')}</dd></div>
+              <div><dt>Role</dt><dd>{ROLE_LABELS[preview.role]}</dd></div>
+              <div><dt>Expires</dt><dd>{new Date(preview.expiresAt).toLocaleString('en-US')}</dd></div>
             </dl>
             <form className="stack" onSubmit={submit}>
               <label>
                 Email
                 <input
                   type="email" required autoComplete="email" value={email}
-                  onChange={(e) => setEmail(e.target.value)} placeholder="ban@congty.vn"
+                  onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com"
                 />
               </label>
               <label>
-                Mật khẩu mới (tối thiểu 15 ký tự)
+                New password (minimum 15 characters)
                 <input
                   type="password" required minLength={15} maxLength={128} autoComplete="new-password"
                   value={password} onChange={(e) => setPassword(e.target.value)}
@@ -95,12 +95,12 @@ export function JoinScreen({ token, onGoToLogin }: Props) {
               </label>
               {submitError && <p className="error-box" role="alert">{submitError}</p>}
               <button className="button primary wide" disabled={busy} type="submit">
-                {busy ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
+                {busy ? 'Creating account…' : 'Create account'}
               </button>
             </form>
             <p className="fine-print">
-              Lời mời chỉ dùng để tạo tài khoản mới. Nếu email đã có trong nhóm, hãy đăng nhập
-              thay vì dùng lại liên kết này.
+              Invitations are only for creating a new account. If the email already belongs to the
+              team, sign in instead of reusing this link.
             </p>
           </>
         )}

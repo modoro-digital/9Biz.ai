@@ -3,24 +3,23 @@ export function App() {
   return (
     <main className="desktop-shell">
       <section className="desktop-card">
-        <p className="eyebrow">9BIZ.AI · Ứng dụng máy chủ</p>
-        <h1>Bảng điều khiển Owner</h1>
+        <p className="eyebrow">9BIZ.AI · Desktop app</p>
+        <h1>Owner dashboard</h1>
         <p>
-          Ứng dụng này là vỏ máy tính để mở bảng điều khiển do máy chủ nội bộ phục vụ. Dữ liệu
-          doanh nghiệp nằm trong thư mục dữ liệu của tiến trình <code>9bizd</code>, không nằm
-          trong WebView.
+          This desktop app is a shell that opens the dashboard served by the local server. Business
+          data lives in the data directory of the <code>9bizd</code> process, not in the WebView.
         </p>
         <ol>
-          <li>Chạy <code>npm run dev</code> hoặc <code>9bizd demo</code> tại máy chủ.</li>
-          <li>Mở <code>{base}/</code> trên trình duyệt cùng máy.</li>
-          <li>Đăng nhập bằng tài khoản Owner đã tạo khi khởi tạo Workspace.</li>
+          <li>Run <code>npm run dev</code> or <code>9bizd demo</code> on the server machine.</li>
+          <li>Open <code>{base}/</code> in a browser on the same machine.</li>
+          <li>Sign in with the Owner account created when the Workspace was initialized.</li>
         </ol>
         <p className="note">
-          Bản này chưa đóng gói IPC named pipe, dịch vụ Windows hay Tunnel. Xem
-          <code>docs/architecture/9biz-source-architecture.vi.md</code> để biết phần nào đã có
-          trong mã nguồn và phần nào còn là ranh giới thiết kế.
+          This build does not yet package an IPC named pipe, a Windows service, or the Tunnel. See
+          <code>docs/architecture/9biz-source-architecture.vi.md</code> for what exists in the source
+          and what is still a design boundary.
         </p>
-        <a className="link-button" href={`${base}/`}>Mở bảng điều khiển</a>
+        <a className="link-button" href={`${base}/`}>Open dashboard</a>
       </section>
     </main>
   );

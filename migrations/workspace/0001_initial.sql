@@ -1,5 +1,5 @@
--- 9BIZ Local, SAD 1.0, mô hình tham chiếu cho M01/M02, mỗi tệp một workspace.
--- Thiết lập foreign_keys và busy_timeout cho MỖI kết nối. Không dùng dữ liệu thật ở đây.
+-- 9BIZ Local, SAD 1.0, reference model for M01/M02, one file per workspace.
+-- Set foreign_keys and busy_timeout for EVERY connection. No real data belongs here.
 PRAGMA foreign_keys = ON;
 PRAGMA busy_timeout = 5000;
 BEGIN IMMEDIATE;
@@ -18,7 +18,7 @@ CREATE TABLE member (
   role TEXT NOT NULL CHECK(role IN ('owner','manager','sales','care','trainer')),
   state TEXT NOT NULL DEFAULT 'active' CHECK(state IN ('active','locked')),
   auth_epoch INTEGER NOT NULL DEFAULT 1 CHECK(auth_epoch>0),
-  -- Thay đổi phạm vi đọc làm vô hiệu cursor, có thể giữ phiên đang hoạt động.
+  -- Scope changes invalidate the cursor; active sessions may stay open.
   scope_epoch INTEGER NOT NULL DEFAULT 1 CHECK(scope_epoch>0),
   created_at INTEGER NOT NULL
 ) STRICT;
@@ -59,7 +59,7 @@ CREATE TABLE invitation (
   role TEXT NOT NULL CHECK(role IN ('manager','sales','care','trainer')),
   created_by TEXT NOT NULL REFERENCES member(id),
   issuer_epoch INTEGER NOT NULL,
-  -- Ghi nhận hạn ủy quyền gốc nếu người phát là quản lý.
+  -- Record the original authorization expiry when a manager issues the invitation.
   issuer_grant_until INTEGER,
   sample_lead_id TEXT REFERENCES lead(id),
   state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','used','revoked')),
@@ -72,11 +72,11 @@ CREATE TABLE invitation (
   CHECK(issuer_grant_until IS NULL OR issuer_grant_until>created_at),
   CHECK(sample_lead_id IS NULL OR role IN ('sales','care'))
 ) STRICT;
--- Ràng buộc bổ sung sau kiểm tra quyền, hạn và trạng thái trong giao dịch.
+-- Additional constraints enforced after permission, expiry and state checks in the transaction.
 CREATE UNIQUE INDEX reserve_demo ON invitation(sample_lead_id)
   WHERE state='pending' AND sample_lead_id IS NOT NULL;
 CREATE INDEX invitation_by_issuer ON invitation(created_by,state);
--- Token đặt lại một lần, tách biệt với lời mời. Chưa cung cấp endpoint reset.
+-- Single-use reset token, separate from invitations. No reset endpoint yet.
 CREATE TABLE reset_code (
   digest TEXT PRIMARY KEY NOT NULL,
   member_id TEXT NOT NULL REFERENCES member(id),
@@ -115,8 +115,8 @@ CREATE TABLE change_log (
   version INTEGER NOT NULL,
   created_at INTEGER NOT NULL
 ) STRICT;
--- Một mã lệnh của một tác nhân không tạo bản ghi thứ hai.
--- Lưu tham chiếu kết quả, không lưu lại URL mời hoặc bí mật rõ.
+-- One command key from one actor never creates a second record.
+-- Store a result reference; never store the invite URL or clear-text secrets.
 CREATE TABLE command_key (
   actor_id TEXT NOT NULL,
   operation TEXT NOT NULL,

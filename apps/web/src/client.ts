@@ -153,28 +153,28 @@ export function isCursorReset(error: unknown): boolean {
 }
 
 const MESSAGES: Record<string, string> = {
-  INVALID_REQUEST: 'Yêu cầu không hợp lệ.',
-  VALIDATION_FAILED: 'Dữ liệu chưa đúng định dạng hoặc quá ngắn.',
-  SESSION_INVALID: 'Phiên đã hết hạn. Vui lòng đăng nhập lại.',
-  FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.',
-  ORIGIN_DENIED: 'Nguồn gửi yêu cầu không được phép. Hãy mở ứng dụng từ đúng địa chỉ máy chủ.',
-  NOT_FOUND: 'Không tìm thấy dữ liệu trong phạm vi được phép.',
-  LOGIN_REQUIRED: 'Email này đã có tài khoản. Hãy đăng nhập thay vì dùng lại lời mời.',
-  CONFLICT: 'Dữ liệu đã thay đổi hoặc trùng khóa. Hãy tải lại rồi thử lại.',
-  LEAD_CONFLICT: 'Hồ sơ mẫu đã được giao. Hãy chọn hồ sơ khác hoặc xin lời mời mới.',
-  INVITE_UNAVAILABLE: 'Lời mời không còn hiệu lực. Hãy xin người quản lý phát mã mới.',
-  CURSOR_RESET: 'Mốc đồng bộ đã cũ. Danh sách sẽ được tải lại.',
-  VERSION_CONFLICT: 'Phiên bản đã thay đổi. Hãy đọc lại trạng thái trước khi làm tiếp.',
-  RATE_LIMITED: 'Bạn thao tác quá nhanh. Vui lòng chờ một lát.',
-  UNAVAILABLE: 'Dịch vụ tạm thời chưa sẵn sàng. Dữ liệu chưa được ghi nhận.',
+  INVALID_REQUEST: 'Invalid request.',
+  VALIDATION_FAILED: 'The data is missing or in the wrong format.',
+  SESSION_INVALID: 'Your session expired. Please sign in again.',
+  FORBIDDEN: 'You do not have permission to perform this action.',
+  ORIGIN_DENIED: 'Request origin is not allowed. Open the app from the correct server address.',
+  NOT_FOUND: 'The requested data was not found in your permitted scope.',
+  LOGIN_REQUIRED: 'This email already has an account. Sign in instead of reusing the invitation.',
+  CONFLICT: 'The data changed or conflicts with an existing key. Reload and try again.',
+  LEAD_CONFLICT: 'The sample record was already assigned. Choose another record or request a new invitation.',
+  INVITE_UNAVAILABLE: 'This invitation is no longer valid. Ask a manager to issue a new code.',
+  CURSOR_RESET: 'The sync cursor is stale. The list will be reloaded.',
+  VERSION_CONFLICT: 'The version changed. Read the latest state before continuing.',
+  RATE_LIMITED: 'You are acting too quickly. Please wait a moment.',
+  UNAVAILABLE: 'The service is temporarily unavailable. Your changes were not recorded.',
 };
 
 export function friendlyError(error: unknown): string {
   if (error instanceof ApiError) {
-    const base = MESSAGES[error.code] ?? 'Có lỗi xảy ra.';
-    return `${base} (${error.code}, mã ${error.requestId})`;
+    const base = MESSAGES[error.code] ?? 'Something went wrong.';
+    return `${base} (${error.code}, request ${error.requestId})`;
   }
-  return 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
+  return 'Could not reach the server. Check your connection and try again.';
 }
 
 export function makeIdempotencyKey(): string {
@@ -325,11 +325,11 @@ export class Api {
 }
 
 export const ROLE_LABELS: Record<Role, string> = {
-  owner: 'Chủ doanh nghiệp',
-  manager: 'Quản lý',
-  sales: 'Kinh doanh',
-  care: 'Chăm sóc khách hàng',
-  trainer: 'Đào tạo',
+  owner: 'Owner',
+  manager: 'Manager',
+  sales: 'Sales',
+  care: 'Customer care',
+  trainer: 'Trainer',
 };
 
 export function canManage(role: Role): boolean {
@@ -340,5 +340,5 @@ export function formatDate(value: string | null): string {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString('vi-VN');
+  return date.toLocaleString('en-US');
 }

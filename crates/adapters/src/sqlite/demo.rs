@@ -6,8 +6,8 @@ use std::fs;
 
 pub const DEMO_OWNER: &str = "owner@example.invalid";
 const DEMO: [(&str, &str, &str); 2] = [
-    ("A", "localhost", "An Phú"),
-    ("B", "127.0.0.1", "Bình Minh"),
+    ("A", "localhost", "Acme"),
+    ("B", "127.0.0.1", "Globex"),
 ];
 
 /// Build the complete fixture beside the destination, then publish it atomically.
@@ -54,7 +54,7 @@ pub fn create_demo(root: &Path, password: &str, secrets: &dyn Secrets, now: i64)
             .db()?;
             for (lead, title, contact) in [
                 ("L1", "GH-01 Demo", "demo"),
-                ("L2", "Đơn hàng mẫu", "sample"),
+                ("L2", "Sample order", "sample"),
             ] {
                 tx.execute(
                     "INSERT INTO lead(id,name,contact_ref,sample,created_at)

@@ -58,10 +58,7 @@ fn extract_quantity(text: &str) -> Option<u32> {
         .map(|t| clean(t).to_ascii_lowercase())
         .filter(|t| !t.is_empty())
         .collect();
-    let units = [
-        "chiếc", "chiec", "cai", "cái", "hộp", "hop", "sản", "phẩm", "pham", "san", "unit",
-        "units", "pcs", "piece", "pieces",
-    ];
+    let units = ["unit", "units", "pcs", "piece", "pieces", "box", "boxes"];
     for (index, token) in tokens.iter().enumerate() {
         let Ok(value) = token.parse::<u32>() else {
             continue;
@@ -104,15 +101,7 @@ impl Model for FakeModel {
             return Err(Fault::Unavailable);
         }
         let lower = text.to_lowercase();
-        if [
-            "gặp người",
-            "gap nguoi",
-            "nhân viên",
-            "nhan vien",
-            "khiếu nại",
-            "khieu nai",
-            "human",
-        ]
+        if ["human", "agent", "staff", "representative"]
         .iter()
         .any(|needle| lower.contains(needle))
         {
@@ -132,16 +121,7 @@ impl Model for FakeModel {
                 percent,
             });
         }
-        if [
-            "giá",
-            "gia",
-            "báo giá",
-            "bao gia",
-            "quote",
-            "price",
-            "bao nhiêu",
-            "bao nhieu",
-        ]
+        if ["quote", "price", "how much", "cost"]
         .iter()
         .any(|needle| lower.contains(needle))
         {
@@ -159,14 +139,14 @@ mod tests {
     fn parses_quote_and_discount_but_not_prices() {
         let model = FakeModel::default();
         assert_eq!(
-            model.infer("Báo giá GH-01 30 chiếc").unwrap(),
+            model.infer("Quote GH-01 30 units").unwrap(),
             Intent::Quote {
                 sku: "GH-01".into(),
                 quantity: 30
             }
         );
         assert_eq!(
-            model.infer("Cho tôi giảm 12% GH-01 30 cái").unwrap(),
+            model.infer("Can you give me 12% off GH-01 30 units?").unwrap(),
             Intent::Discount {
                 sku: "GH-01".into(),
                 quantity: 30,
@@ -174,7 +154,7 @@ mod tests {
             }
         );
         assert_eq!(
-            model.infer("Tôi muốn gặp nhân viên").unwrap(),
+            model.infer("I want to talk to a human").unwrap(),
             Intent::AskHuman
         );
         assert_eq!(model.infer("hello").unwrap(), Intent::Unknown);

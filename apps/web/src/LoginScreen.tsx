@@ -32,10 +32,10 @@ export function LoginScreen({ onSignedIn, bootError }: Props) {
     <main className="auth-shell">
       <section className="auth-card">
         <div className="brand-mark" aria-hidden="true"><ShieldCheck size={22} /></div>
-        <p className="eyebrow">9BIZ.AI · Bản nội bộ</p>
-        <h1>Đăng nhập doanh nghiệp</h1>
+        <p className="eyebrow">9BIZ.AI · Internal build</p>
+        <h1>Business sign-in</h1>
         <p className="muted">
-          Dữ liệu được tách theo tên miền doanh nghiệp. Mỗi tài khoản chỉ thấy hồ sơ đúng phạm vi được giao.
+          Data is isolated by company domain. Each account sees only records within its granted scope.
         </p>
         <form className="stack" onSubmit={submit}>
           <label>
@@ -46,7 +46,7 @@ export function LoginScreen({ onSignedIn, bootError }: Props) {
             />
           </label>
           <label>
-            Mật khẩu
+            Password
             <input
               type="password" required autoComplete="current-password" value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -55,12 +55,12 @@ export function LoginScreen({ onSignedIn, bootError }: Props) {
           {bootError && !error && <p className="error-box" role="status">{bootError}</p>}
           {error && <p className="error-box" role="alert">{error}</p>}
           <button className="button primary wide" disabled={busy} type="submit">
-            {busy ? 'Đang đăng nhập…' : 'Đăng nhập'}
+            {busy ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
         <p className="fine-print">
-          Phiên dùng cookie HttpOnly, không lưu khóa truy cập trong localStorage. Tải lại trang sẽ
-          khôi phục phiên từ máy chủ.
+          The session uses an HttpOnly cookie and stores no access token in localStorage. Reloading
+          the page restores the session from the server.
         </p>
       </section>
     </main>

@@ -135,11 +135,11 @@ async fn run_demo(args: &[String]) -> anyhow::Result<()> {
         println!("Created synthetic demo fixture in {}", data.display());
         println!("Owner login: {DEMO_OWNER} / {password}");
         println!(
-            "  Workspace A (An Phú):     http://localhost:{}/",
+            "  Workspace A (Acme):       http://localhost:{}/",
             bind.port()
         );
         println!(
-            "  Workspace B (Bình Minh):  http://127.0.0.1:{}/",
+            "  Workspace B (Globex):     http://127.0.0.1:{}/",
             bind.port()
         );
     } else {

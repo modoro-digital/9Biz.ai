@@ -279,7 +279,7 @@ async fn invite_accepts_once_assigns_lead_and_respects_csrf_origin() {
         preview["workspaceName"]
             .as_str()
             .unwrap()
-            .contains("An Phú")
+            .contains("Acme")
     );
     let response = call(
         app,

@@ -56,7 +56,7 @@
 
 - **Repo-level project documents must be written in English** — `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, root guides, PR/issue templates, code comments, commit messages, error strings and API docs.
 - **Documents under `docs/` may be split into language subfolders** (`docs/en/…`, `docs/vi/…`) or use an explicit language suffix (existing `*.vi.md`, `*.en.md`). New docs default to English under `docs/en/` unless the task asks for Vietnamese; Vietnamese-only documentation goes under `docs/vi/` (keep existing files/links working until migrated).
-- UI copy follows the product language; identifiers, logs, errors and code stay English.
+- **All source code, comments, logs, error strings, fixtures and UI source strings in Git must be English.** Localization, if needed later, belongs in dedicated locale resource files (e.g. `locales/vi.*`), not hardcoded in source files.
 
 ## 7. Code conventions
 

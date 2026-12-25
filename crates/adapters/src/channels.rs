@@ -1,6 +1,6 @@
 //! Fake customer channel used by local tests and the day-7 flow.
 //! It verifies the account binding before trusting a session key. Real
-//! providers (Zalo OA, Messenger) must add their own signature verification
+//! providers (Zalo personal, Messenger) must add their own signature verification
 //! in an adapter with the same `Channel` contract.
 use ninebiz_domain::{
     Fault, Result,
@@ -168,7 +168,7 @@ mod tests {
                 knowledge: 1,
                 policy: 1,
             },
-            text: "Giá GH-01".into(),
+            text: "Price GH-01".into(),
             amount_vnd: amount,
         }
     }
@@ -200,12 +200,12 @@ mod tests {
     fn unknown_and_failed_are_not_delivered() {
         let mut ch = FakeChannel::new("A", "C1");
         let mut uncertain = draft("A3", "P1", 1);
-        uncertain.text = "Giá [unknown]".into();
+        uncertain.text = "Price [unknown]".into();
         assert_eq!(ch.send(&uncertain).unwrap(), Receipt::Unknown);
         assert_eq!(ch.reconcile("A3").unwrap(), Receipt::Unknown);
         assert!(ch.outbox().is_empty());
         let mut failed = draft("A4", "P1", 1);
-        failed.text = "Giá [fail]".into();
+        failed.text = "Price [fail]".into();
         assert_eq!(ch.send(&failed).unwrap(), Receipt::Failed);
         assert!(ch.outbox().is_empty());
     }

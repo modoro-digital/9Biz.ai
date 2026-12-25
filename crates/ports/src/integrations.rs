@@ -1,4 +1,4 @@
-//! M03–M05. Capability-specific ports. No shell, path or arbitrary URL parameter.
+//! M03-M05. Capability-specific ports. No shell, path or arbitrary URL parameter.
 use ninebiz_domain::{
     Result,
     agent::{Inbound, Intent, SessionKey},

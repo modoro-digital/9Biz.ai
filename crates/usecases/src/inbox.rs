@@ -1,4 +1,4 @@
-//! M03–M05 orchestration for one workspace: verified inbound, agent route,
+//! M03-M05 orchestration for one workspace: verified inbound, agent route,
 //! model intent, policy price, human approval and delivery receipts.
 //!
 //! The inbox holds conversation state in memory for the local slice. A
@@ -625,7 +625,7 @@ fn grouped(value: u64) -> String {
 
 fn reply_text(sku: &str, quantity: u32, amount_vnd: u64) -> String {
     format!(
-        "Giá {sku} cho {quantity} sản phẩm là {} VND.",
+        "The price for {quantity} units of {sku} is {} VND.",
         grouped(amount_vnd)
     )
 }
@@ -696,7 +696,7 @@ mod tests {
             "fake-model-v1"
         }
         fn infer(&self, text: &str) -> Result<Intent> {
-            if text.contains("gặp người") {
+            if text.contains("human") {
                 return Ok(Intent::AskHuman);
             }
             if text.contains("GH-01") {

@@ -132,7 +132,7 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
           setScopeUntil(snapshot.scopeValidUntil);
           cursorRef.current = snapshot.cursor;
           syncRef.current = emptySync(snapshot.cursor);
-          setNotice('Mốc đồng bộ cũ đã được thay bằng ảnh chụp mới trong phạm vi quyền hiện tại.');
+          setNotice('The old sync cursor was replaced with a fresh snapshot within the current permissions.');
           setWsEpoch((value) => value + 1);
         } catch (inner) {
           if (isSessionExpired(inner)) onSessionExpired();
@@ -239,15 +239,15 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
           </div>
         </div>
         <div className="topbar-actions">
-          <span className={`sync-pill ${syncStatus}`} title="Kênh WebSocket chỉ báo có thay đổi; dữ liệu luôn đọc lại qua API có kiểm quyền.">
+          <span className={`sync-pill ${syncStatus}`} title="The WebSocket only signals that changes exist; data is always re-read through the permission-checked API.">
             {syncStatus === 'live' ? <Wifi size={14} /> : <WifiOff size={14} />}
-            {syncStatus === 'live' ? 'Đồng bộ trực tiếp' : syncStatus === 'connecting' ? 'Đang kết nối…' : 'Mất kết nối, đang thử lại'}
+            {syncStatus === 'live' ? 'Live sync' : syncStatus === 'connecting' ? 'Connecting…' : 'Offline, retrying'}
           </span>
           <button className="button ghost" onClick={() => void refreshNow()} disabled={refreshing}>
-            <RefreshCw size={15} className={refreshing ? 'spin' : ''} /> Tải lại
+            <RefreshCw size={15} className={refreshing ? 'spin' : ''} /> Reload
           </button>
           <button className="button ghost" onClick={() => void logout()} disabled={loggingOut}>
-            <LogOut size={15} /> {loggingOut ? 'Đang thoát…' : 'Đăng xuất'}
+            <LogOut size={15} /> {loggingOut ? 'Signing out…' : 'Sign out'}
           </button>
         </div>
       </header>
@@ -256,17 +256,17 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
         <section className="panel">
           <div className="panel-head">
             <div>
-              <p className="eyebrow">M02 · CRM được lọc theo quyền</p>
-              <h2>Hồ sơ khách hàng</h2>
+              <p className="eyebrow">M02 · Permission-filtered CRM</p>
+              <h2>Customer records</h2>
             </div>
             <span className="count-chip">{leads.length}</span>
           </div>
           {loading ? (
-            <p className="muted" aria-live="polite">Đang tải danh sách được phép…</p>
+            <p className="muted" aria-live="polite">Loading permitted records…</p>
           ) : error ? (
             <p className="error-box" role="alert">{error}</p>
           ) : leads.length === 0 ? (
-            <p className="muted">Chưa có hồ sơ nào trong phạm vi tài khoản này.</p>
+            <p className="muted">No records in this account's scope.</p>
           ) : (
             <ul className="lead-list">
               {leads.map((lead) => (
@@ -280,39 +280,39 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
                       <strong>{lead.name}</strong>
                       <span className="muted-inline">{lead.id} · v{lead.version}</span>
                     </span>
-                    {lead.sample && <span className="tag">Mẫu</span>}
+                    {lead.sample && <span className="tag">Sample</span>}
                   </button>
                 </li>
               ))}
             </ul>
           )}
           <p className="fine-print">
-            Phạm vi đọc: {session.role === 'trainer' ? 'chỉ hồ sơ được cấp còn hạn' : canManage(session.role) ? 'toàn bộ doanh nghiệp' : 'chỉ hồ sơ được giao'}.
-            {scopeUntil ? ` Quyền đọc tạm thời hết hạn lúc ${formatDate(scopeUntil)}.` : ' Không có quyền đọc tạm thời.'}
+            Read scope: {session.role === 'trainer' ? 'granted records only, within their time limit' : canManage(session.role) ? 'the whole workspace' : 'assigned records only'}.
+            {scopeUntil ? ` Temporary read access ends at ${formatDate(scopeUntil)}.` : ' No temporary read access.'}
           </p>
         </section>
 
         <section className="panel detail-panel">
           <div className="panel-head">
             <div>
-              <p className="eyebrow">Hồ sơ đang chọn</p>
-              <h2>{selectedLead ? selectedLead.name : 'Chi tiết khách hàng'}</h2>
+              <p className="eyebrow">Selected record</p>
+              <h2>{selectedLead ? selectedLead.name : 'Customer detail'}</h2>
             </div>
           </div>
           {selectedLead ? (
             <dl className="facts wide-facts">
-              <div><dt>Mã hồ sơ</dt><dd>{selectedLead.id}</dd></div>
-              <div><dt>Phiên bản</dt><dd>{selectedLead.version}</dd></div>
-              <div><dt>Liên hệ</dt><dd>{selectedLead.contact ?? 'Chưa có'}</dd></div>
-              <div><dt>Loại</dt><dd>{selectedLead.sample ? 'Hồ sơ mẫu' : 'Hồ sơ thật'}</dd></div>
+              <div><dt>Record ID</dt><dd>{selectedLead.id}</dd></div>
+              <div><dt>Version</dt><dd>{selectedLead.version}</dd></div>
+              <div><dt>Contact</dt><dd>{selectedLead.contact ?? 'Not set'}</dd></div>
+              <div><dt>Type</dt><dd>{selectedLead.sample ? 'Sample record' : 'Real record'}</dd></div>
             </dl>
           ) : (
-            <p className="muted">Chọn một hồ sơ trong danh sách bên trái.</p>
+            <p className="muted">Select a record from the list on the left.</p>
           )}
           {notice && <p className="notice-box" role="status">{notice}</p>}
           <p className="fine-print">
-            Đổi người nhận hoặc khóa tài khoản sẽ làm mốc đồng bộ cũ mất hiệu lực. Khi nhận mã lỗi
-            410, giao diện tải lại danh sách thay vì giữ dữ liệu cũ.
+            Changing the assignee or locking an account invalidates the old sync cursor. When a
+            410 error is returned, the UI reloads the list instead of keeping stale data.
           </p>
         </section>
 
@@ -366,8 +366,8 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
       );
       setIssued(result);
       onNotice(result.inviteUrl
-        ? 'Đã phát lời mời mới. Liên kết chỉ hiển thị một lần.'
-        : 'Lời mời này đã được cấp trước đó; mã bí mật không được trả lại.');
+        ? 'A new invitation was issued. The link is shown only once.'
+        : 'This invitation was issued earlier; the secret token cannot be returned again.');
     } catch (err) {
       if (isSessionExpired(err)) onSessionExpired();
       else setError(friendlyError(err));
@@ -382,7 +382,7 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
       await navigator.clipboard.writeText(issued.inviteUrl);
       setCopied(true);
     } catch {
-      setError('Trình duyệt không cho phép sao chép tự động. Hãy chọn và sao chép liên kết bên dưới.');
+      setError('The browser blocked automatic copying. Select and copy the link below.');
     }
   };
 
@@ -393,7 +393,7 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
     try {
       await api.revokeInvite(csrf, issued.id);
       setIssued(null);
-      onNotice('Đã thu hồi lời mời đang chờ.');
+      onNotice('Pending invitation revoked.');
     } catch (err) {
       if (isSessionExpired(err)) onSessionExpired();
       else setError(friendlyError(err));
@@ -406,30 +406,30 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
     <section className="panel">
       <div className="panel-head">
         <div>
-          <p className="eyebrow">M01 · Phát và thu hồi lời mời</p>
-          <h2>Mời thành viên</h2>
+          <p className="eyebrow">M01 · Issue and revoke invitations</p>
+          <h2>Invite a member</h2>
         </div>
         <UserPlus size={18} />
       </div>
       <form className="stack" onSubmit={submit}>
         <div className="form-row">
           <label>
-            Vai trò
+            Role
             <select value={role} onChange={(e) => setRole(e.target.value as InviteRole)}>
-              <option value="sales">Kinh doanh (Sales)</option>
-              <option value="care">Chăm sóc khách hàng</option>
-              <option value="manager">Quản lý</option>
-              <option value="trainer">Đào tạo (Trainer)</option>
+              <option value="sales">Sales</option>
+              <option value="care">Customer care</option>
+              <option value="manager">Manager</option>
+              <option value="trainer">Trainer</option>
             </select>
           </label>
           <label>
-            Hồ sơ mẫu giao kèm
+            Sample record to assign
             <input
               list="sample-leads"
               value={sampleLeadId}
               disabled={!frontline}
               onChange={(e) => setSampleLeadId(e.target.value)}
-              placeholder={frontline ? 'L1' : 'Không áp dụng'}
+              placeholder={frontline ? 'L1' : 'Not applicable'}
             />
             <datalist id="sample-leads">
               {sampleChoices.map((lead) => <option key={lead.id} value={lead.id}>{lead.name}</option>)}
@@ -437,16 +437,16 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
           </label>
         </div>
         <p className="fine-print">
-          Chỉ Sales và CSKH được giao kèm một hồ sơ mẫu. Quản lý chỉ mời được khi có ủy quyền còn hạn.
+          Only Sales and Customer care can be assigned a sample record. Managers can invite only with an active authorization.
         </p>
         {error && <p className="error-box" role="alert">{error}</p>}
         <div className="button-row">
           <button className="button primary" type="submit" disabled={busy}>
-            {busy ? 'Đang phát…' : 'Phát lời mời'}
+            {busy ? 'Issuing…' : 'Issue invitation'}
           </button>
           {issued && (
             <button className="button secondary" type="button" onClick={() => void revoke()} disabled={busy}>
-              Thu hồi {issued.id}
+              Revoke {issued.id}
             </button>
           )}
         </div>
@@ -454,19 +454,19 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
       {issued && (
         <div className="invite-result">
           <div className="invite-meta">
-            <span>Mã lời mời <strong>{issued.id}</strong></span>
-            <span>Hết hạn {formatDate(issued.expiresAt)}</span>
+            <span>Invitation code <strong>{issued.id}</strong></span>
+            <span>Expires {formatDate(issued.expiresAt)}</span>
           </div>
           {issued.inviteUrl ? (
             <>
               <code className="invite-url">{issued.inviteUrl}</code>
               <button className="button ghost" type="button" onClick={() => void copy()}>
                 {copied ? <Check size={15} /> : <Copy size={15} />}
-                {copied ? 'Đã sao chép' : 'Sao chép liên kết'}
+                {copied ? 'Copied' : 'Copy link'}
               </button>
             </>
           ) : (
-            <p className="muted">Mã bí mật chỉ trả một lần khi phát mới. Nếu đã mất, hãy thu hồi và phát mã mới.</p>
+            <p className="muted">The secret token is returned only once for a new invitation. If lost, revoke it and issue a new one.</p>
           )}
         </div>
       )}
@@ -522,37 +522,37 @@ function LockPanel({ api, csrf, onSessionExpired }: LockPanelProps) {
     <section className="panel">
       <div className="panel-head">
         <div>
-          <p className="eyebrow">M01 · Khóa và thu hồi phiên</p>
-          <h2>Khóa thành viên</h2>
+          <p className="eyebrow">M01 · Lock and revoke sessions</p>
+          <h2>Lock member</h2>
         </div>
         <Lock size={18} />
       </div>
       <form className="stack" onSubmit={lock}>
         <label>
-          Mã thành viên
+          Member ID
           <input
             value={memberId} onChange={(e) => setMemberId(e.target.value)}
-            placeholder="Dán mã member nhận được sau khi mời"
+            placeholder="Paste the member ID received after accepting an invitation"
           />
         </label>
         {error && <p className="error-box" role="alert">{error}</p>}
         <div className="button-row">
           <button className="button primary" type="submit" disabled={busy || !memberId.trim()}>
-            Khóa tài khoản
+            Lock account
           </button>
           <button className="button secondary" type="button" onClick={() => void check()} disabled={busy || !memberId.trim()}>
-            Đọc trạng thái
+            Read state
           </button>
         </div>
       </form>
       {result && (
         <p className="notice-box" role="status">
-          <strong>{result.memberId}</strong> · trạng thái <strong>{result.state}</strong> · epoch {result.epoch}
+          <strong>{result.memberId}</strong> · status <strong>{result.state}</strong> · epoch {result.epoch}
         </p>
       )}
       <p className="fine-print">
-        Khóa tăng epoch xác thực, hủy phiên hiện tại và chặn hồ sơ đang giao. Sau khi mất phản hồi,
-        hãy đọc lại trạng thái trước khi báo hoàn tất.
+        Locking increments the auth epoch, revokes current sessions and blocks assigned records. If the
+        response is lost, read the state again before reporting completion.
       </p>
     </section>
   );

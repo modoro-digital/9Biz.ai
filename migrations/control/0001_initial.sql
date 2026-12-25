@@ -1,5 +1,5 @@
--- 9BIZ Local • M01 • Mô hình control.sqlite riêng trên máy chủ
--- Chỉ dịch vụ quản trị được mở DB này. Không dùng SID do client khai báo.
+-- 9BIZ Local - M01 - Machine-local control.sqlite reference model
+-- Only the admin service may open this DB. Never trust a SID declared by the client.
 PRAGMA foreign_keys=ON;
 PRAGMA busy_timeout=5000;
 BEGIN IMMEDIATE;
@@ -15,19 +15,19 @@ CREATE TABLE registry(
   workspace_id TEXT PRIMARY KEY NOT NULL,
   actor_sid TEXT NOT NULL,
   request_id TEXT NOT NULL,
-  -- Dấu xác thực có khóa do dịch vụ tạo trên đầu vào đã chuẩn hóa.
-  -- Khóa nằm trong kho hệ điều hành, không nằm ở DB này.
+  -- Authentication tag keyed by the service over normalized input.
+  -- The key lives in the OS keystore, not in this DB.
   input_tag TEXT NOT NULL,
   data_root_id TEXT NOT NULL,
   state TEXT NOT NULL CHECK(state IN ('provisioning','ready','quarantine')),
   schema_version INTEGER NOT NULL CHECK(schema_version>0),
   created_at INTEGER NOT NULL,
-  -- Sau ready chỉ cho phép đọc lại kết quả khởi tạo gốc theo SID + request + tag.
-  -- Thao tác đặc quyền mới cần xác thực Owner và quyền hệ điều hành.
+  -- After ready, only the original provisioning result may be read by SID + request + tag.
+  -- New privileged operations require Owner authentication and OS permission.
   UNIQUE(actor_sid,request_id)
 ) STRICT;
--- Tên miền đã xác minh, dạng ASCII chuẩn hóa chữ thường, không cổng hay wildcard.
--- Nạp route chỉ khi registry.state='ready' và workspace.id trong main.sqlite khớp.
+-- Verified domain name, normalized lowercase ASCII, no port or wildcard.
+-- Load a route only when registry.state='ready' and workspace.id in main.sqlite match.
 CREATE TABLE hostname(
   host TEXT PRIMARY KEY NOT NULL COLLATE NOCASE,
   workspace_id TEXT NOT NULL UNIQUE REFERENCES registry(workspace_id),

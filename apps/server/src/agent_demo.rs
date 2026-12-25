@@ -14,8 +14,8 @@ use std::collections::BTreeSet;
 
 const SALES_AGENT: &str = include_str!("../../../agents/sales.agent.json");
 const NOW: i64 = 1_800_000_000;
-const EVENT_ONE: &str = r#"{"workspace":"A","channel":"fake","connection":"C1","peerKind":"person","peer":"P1","thread":"T","event":"E1","text":"Báo giá GH-01 30 chiếc"}"#;
-const EVENT_TWO: &str = r#"{"workspace":"A","channel":"fake","connection":"C1","peerKind":"person","peer":"P1","thread":"T","event":"E2","text":"Cho tôi giảm 12% GH-01 30 chiếc"}"#;
+const EVENT_ONE: &str = r#"{"workspace":"A","channel":"fake","connection":"C1","peerKind":"person","peer":"P1","thread":"T","event":"E1","text":"Quote GH-01 30 units"}"#;
+const EVENT_TWO: &str = r#"{"workspace":"A","channel":"fake","connection":"C1","peerKind":"person","peer":"P1","thread":"T","event":"E2","text":"Can you give me 12% off GH-01 30 units?"}"#;
 
 fn key() -> SessionKey {
     SessionKey {
@@ -77,17 +77,17 @@ pub async fn run() -> Result<()> {
         },
     );
 
-    println!("1) Trong hạn mức chính sách (5% cho 30 chiếc):");
+    println!("1) Within policy limit (5% for 30 units):");
     println!(
         "   {:?}",
         inbox.handle_inbound(EVENT_ONE.as_bytes(), NOW).await?
     );
     println!(
-        "   Gửi lặp E1: {:?}",
+        "   Duplicate E1: {:?}",
         inbox.handle_inbound(EVENT_ONE.as_bytes(), NOW).await?
     );
 
-    println!("2) Khách xin giảm 12% (vượt hạn mức):");
+    println!("2) Customer asks for 12% off (over limit):");
     let action = match inbox.handle_inbound(EVENT_TWO.as_bytes(), NOW).await? {
         Outcome::NeedsApproval {
             action_id,
@@ -96,7 +96,7 @@ pub async fn run() -> Result<()> {
             amount_vnd,
         } => {
             println!(
-                "   chờ duyệt {} rev={} {} VND | {}",
+                "   awaiting approval {} rev={} {} VND | {}",
                 action_id, case_revision, amount_vnd, text
             );
             action_id
@@ -105,14 +105,14 @@ pub async fn run() -> Result<()> {
     };
     let decision: Decision = inbox.decide("O1", Role::Owner, &key(), 2, "D1", true)?;
     println!(
-        "   Owner duyệt D1: approved={} rev={}",
+        "   Owner approves D1: approved={} rev={}",
         decision.approved, decision.case_revision
     );
     let receipt = inbox.send_approved(&key(), &action)?;
-    println!("   Lệnh {} -> biên nhận {:?}", action, receipt);
+    println!("   Action {} -> receipt {:?}", action, receipt);
 
     println!(
-        "3) Kênh giả đã nhận {} lệnh đã gửi (outbox); sự kiện trùng không tạo thêm.",
+        "3) Fake channel received {} sent action(s) (outbox); duplicate events did not add more.",
         inbox.channel().outbox().len()
     );
     Ok(())
