@@ -1,10 +1,10 @@
 # Danh sách màn hình và cây menu 9BIZ.AI
 
-> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Ngày 26/12/2026 đã vẽ xong 84 màn, rồi thêm 11 màn về chatbox, form, link cho khách, luật tự động, quyền riêng tư, đánh giá, cùng 66 popup. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
+> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Ngày 26/12/2026 đã vẽ xong 84 màn, rồi thêm 11 màn về chatbox, form, link cho khách, luật tự động, quyền riêng tư, đánh giá, cùng 66 popup. Tiếp theo thêm 14 màn và 16 popup: tìm khách mới, thanh toán, tag, lệnh nhanh, ưu đãi, mức tự chủ, báo cáo, menu gọn. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
 
-**95 màn hình, 8 mục menu chính, ba đợt:** 63 màn đợt 1, 23 màn đợt 2, 9 màn đợt 3. Popup liệt kê riêng ở mục [Popup chức năng](#popup-chức-năng).
+**109 màn hình, 8 mục menu chính, ba đợt:** 73 màn đợt 1, 27 màn đợt 2, 9 màn đợt 3. Popup liệt kê riêng ở mục [Popup chức năng](#popup-chức-năng).
 
-- Một "màn" là một trang, hoặc một tab hay khung chi tiết có nội dung riêng. Hộp xác nhận, thông báo nhỏ và trạng thái trống không tính.
+- Một "màn" là một trang, hoặc một tab hay khung chi tiết có nội dung riêng. Hộp xác nhận, thông báo nhỏ và trạng thái trống không tính. Mỗi mục menu chính có bản “chưa có dữ liệu” chỉ ra việc đầu tiên cần làm.
 - "Đợt" là thứ tự lập trình đề xuất, không phải giai đoạn trong README.
 - Tên màn hình là tiếng Anh. Chữ trên giao diện lấy từ `apps/web/src/i18n/messages/`, tiếng Anh là bản gốc.
 - Tìm cây thư mục mã nguồn thì đọc [9biz-source-tree.vi.md](../architecture/9biz-source-tree.vi.md).
@@ -12,7 +12,7 @@
 ## Cây menu 9Biz.ai
 
 ```
-9BIZ.AI (95)
+9BIZ.AI (109)
 ├── Before the app (4)
 │   ├── Set up workspace
 │   ├── Sign in
@@ -30,14 +30,17 @@
 │   │   ├── New chat
 │   │   ├── Conversation
 │   │   └── Team room
-│   ├── Inbox (6)
+│   ├── Inbox (9)
 │   │   ├── Inbox
 │   │   ├── Handover
 │   │   ├── Website chat (khách thấy, trên website hoặc qua link)
 │   │   ├── Rate the help (khách thấy)
 │   │   ├── Open a ticket (khách thấy)
-│   │   └── Ticket status (khách thấy)
-│   ├── Customers (13)
+│   │   ├── Ticket status (khách thấy)
+│   │   ├── Pay, fixed link (khách thấy)
+│   │   ├── Cart, cart link (khách thấy)
+│   │   └── After sending (khách thấy)
+│   ├── Customers (16)
 │   │   ├── Contacts
 │   │   │   └── Contact profile
 │   │   ├── Companies
@@ -47,10 +50,13 @@
 │   │   ├── Tickets
 │   │   │   └── Ticket details
 │   │   ├── Orders
-│   │   │   └── Order details
-│   │   └── Outreach
-│   │       ├── Sequence editor
-│   │       └── Sequence results
+│   │   │   ├── Order details
+│   │   │   └── Payment links
+│   │   ├── Outreach
+│   │   │   ├── Sequence editor
+│   │   │   └── Sequence results
+│   │   └── Find customers
+│   │       └── Ideal customer
 │   ├── Work (15)
 │   │   ├── Board
 │   │   │   └── Task details
@@ -67,34 +73,39 @@
 │   │   │   └── Rule editor
 │   │   ├── Activity log
 │   │   └── Data log
-│   ├── Agents (11)
+│   ├── Agents (12)
 │   │   ├── Team
 │   │   │   ├── Agent overview
 │   │   │   ├── Agent skills
 │   │   │   ├── Agent profile and rules
 │   │   │   ├── Agent data access
+│   │   │   ├── Agent autonomy
 │   │   │   ├── Teach agent
 │   │   │   └── Create agent
 │   │   ├── Skills
 │   │   │   └── Skill details
 │   │   └── Agent Store
 │   │       └── Store listing
-│   ├── Knowledge (5)
+│   ├── Knowledge (6)
 │   │   ├── Documents
 │   │   │   └── Document viewer
 │   │   ├── Products and services
+│   │   ├── Offers
 │   │   ├── Media
 │   │   └── Knowledge map
-│   └── Analytics (4)
+│   └── Analytics (6)
 │       ├── Results
 │       ├── Agent quality
 │       ├── AI usage
-│       └── Customer feedback
+│       ├── Customer feedback
+│       └── Reports
+│           └── Read a report
 │
 └── BOTTOM OF MENU
     ├── Mobile app (1)
-    ├── Settings (22)
+    ├── Settings (26)
     │   ├── General
+    │   ├── Menu
     │   ├── Account
     │   ├── Members and roles
     │   ├── Departments
@@ -107,10 +118,13 @@
     │   │   └── Form editor
     │   ├── Permissions and security
     │   ├── AI models
+    │   ├── Quick commands
+    │   ├── Payments
     │   ├── Apps and MCP
     │   ├── Data model
     │   │   └── Object settings
     │   │       └── Edit field
+    │   ├── Tags
     │   ├── Import and duplicates
     │   ├── Privacy
     │   ├── Remote access
@@ -140,7 +154,7 @@
 
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
-| B1 | Today | Xem việc cần mình quyết, khách đang chờ, trợ lý đang làm gì và kết quả hôm nay. Người mới thấy các bước bắt đầu tại đây. | 1 |
+| B1 | Today | Xem việc cần mình quyết, khách đang chờ, trợ lý đang làm gì và kết quả hôm nay. Người mới thấy các bước bắt đầu tại đây. Ba con số đầu trang: tỷ lệ trợ lý tự làm xong, tỷ lệ đúng ngay lần đầu, lãi trên mỗi $1 chi phí AI. | 1 |
 | B2 | Ideas | Chọn mẫu việc có sẵn để giao cho trợ lý. | 3 |
 | B3 | Search | Tìm khách, đơn, hội thoại, tài liệu, hoặc nhảy tới màn khác bằng bàn phím. | 2 |
 | B4 | Notifications | Danh sách việc mới. Lọc phần chưa đọc, mở thẳng nơi cần xử lý. | 1 |
@@ -153,12 +167,15 @@
 | C1 | New chat | Chọn trợ lý, giao việc bằng chữ, giọng nói hoặc file. Xem lại các cuộc chat cũ. | 1 |
 | C2 | Conversation | Làm việc với trợ lý, xem các bước và file tạo ra, duyệt ngay trong chat, chia đôi màn hình. Sau mỗi câu trả lời, trợ lý đưa 2 đến 3 bước tiếp theo để chọn, bước nào cần duyệt thì ghi rõ. | 1 |
 | C3 | Team room | Nhân sự và trợ lý bàn một ca trong nội bộ. Luôn ghi rõ “Internal”, không gửi được cho khách từ đây. | 1 |
-| D1 | Inbox | Hội thoại đa kênh: gom tin khách từ mọi kênh và mọi tài khoản. Lọc theo kênh, phòng ban, người phụ trách, chưa trả lời. Trả lời qua đúng kênh khách nhắn, giao cho người, phòng ban hoặc trợ lý, ghi chú nội bộ, xem hồ sơ khách ở cột bên. | 1 |
+| D1 | Inbox | Hội thoại đa kênh: gom tin khách từ mọi kênh và mọi tài khoản. Lọc theo kênh, phòng ban, người phụ trách, chưa trả lời. Trả lời qua đúng kênh khách nhắn, giao cho người, phòng ban hoặc trợ lý, ghi chú nội bộ, xem hồ sơ khách ở cột bên. Gõ “/” để mở lệnh nhanh, xem trước rồi mới gửi. Lọc theo tag. | 1 |
 | D2 | Handover | Xem vì sao trợ lý cần người, tóm tắt ca và gợi ý trả lời. Nhận ca, trả lại trợ lý hoặc đóng ca. | 1 |
 | D3 | Website chat | Chatbox khách thấy, nhúng trên website bất kỳ hoặc mở bằng link. Trợ lý chào và hỏi trước, có câu gợi ý chạm là hỏi. Hết số tin miễn phí thì xác thực email, hành vi lạ thì hiện CAPTCHA. | 1 |
 | D4 | Rate the help | Khách chấm 1 đến 5 sau khi được hỗ trợ, nói thêm lý do, hoặc báo là chưa xong. | 2 |
 | D5 | Open a ticket | Khách tự báo sự cố qua link: loại, mã đơn, mô tả, ảnh, xác thực email. | 2 |
 | D6 | Ticket status | Khách theo dõi ticket của mình, nhắn thêm, xác nhận đã xong hoặc xin gặp người. | 2 |
+| D7 | Pay | Trang thanh toán của link cố định: một món, một giá, chọn cách trả. Chỉ hiện đếm ngược khi ưu đãi thật sự hết hạn. Có trang báo đã trả. | 1 |
+| D8 | Cart | Giỏ hàng trợ lý hoặc nhân viên soạn sẵn. Khách đổi số lượng, bỏ hoặc thêm món. Đếm ngược tới lúc hết giữ giá và giữ hàng, hết giờ thì xin link mới. | 1 |
+| D9 | After sending | Sau khi khách gửi form, ticket, đánh giá, đặt lịch hoặc trả tiền: chat tiếp với trợ lý (đã biết nội dung vừa gửi), cảm ơn rồi đóng, hoặc chuyển sang link khác. | 1 |
 
 ### E. Customers
 
@@ -177,6 +194,9 @@
 | E11 | Deal details | Bước bán hàng, báo giá theo phiên bản, khả năng thắng, ngày dự kiến, hoạt động. Đóng cơ hội thua phải chọn lý do. | 1 |
 | E12 | Tickets | Phàn nàn của khách từ mọi kênh. Mỗi ticket có mã, loại, mức ưu tiên, người phụ trách, trạng thái và hạn trả lời. | 1 |
 | E13 | Ticket details | Vấn đề, đơn và hội thoại liên quan, nguyên nhân, cách giải quyết, diễn biến, hạn xử lý. Đóng ticket thì hỏi khách có hài lòng không. | 1 |
+| E14 | Find customers | Trợ lý gợi ý khách hợp chân dung và nói rõ lý do, ưu tiên người đã từng tương tác. Người đọc tin đầu tiên trước khi gửi, có giới hạn mỗi ngày. | 2 |
+| E15 | Ideal customer | Mô tả khách lý tưởng, nguồn được tìm, ai không được làm phiền, trần chi phí. | 2 |
+| E16 | Payment links | Link cố định và link giỏ hàng: đã mở, đã trả, hết hạn, còn bao nhiêu suất. Đơn tự cập nhật khi tiền về. | 1 |
 
 ### F. Work
 
@@ -187,7 +207,7 @@
 | F3 | Approvals | Một nơi để duyệt giảm giá, hoàn tiền, đăng bài, mua hàng. Trợ lý hỏi người phụ trách trước, vượt hạn mức mới lên cấp trên. Duyệt, sửa hoặc từ chối, xem lịch sử. | 1 |
 | F4 | Missions | Đặt mục tiêu kinh doanh và theo dõi các chiến dịch đang chạy. | 2 |
 | F5 | Mission details | Nhóm khách, kế hoạch, trợ lý tham gia, chi phí và doanh thu của một chiến dịch. | 2 |
-| F6 | Schedules | Danh sách việc tự chạy theo giờ hoặc theo sự kiện, tạm dừng hoặc chạy ngay. | 2 |
+| F6 | Schedules | Danh sách việc tự chạy theo giờ hoặc theo sự kiện, tạm dừng hoặc chạy ngay. Báo việc bị lỡ khi máy chủ tắt, chọn chạy bù hoặc bỏ qua. | 2 |
 | F7 | Schedule details | Tạo, sửa lịch, chọn trợ lý, xem các lần chạy và lỗi. | 2 |
 | F8 | Activity log | Tra trợ lý đã làm gì, dùng thông tin nào, ai duyệt và lỗi ở đâu. | 1 |
 | F9 | Data log | Ai đọc, truy vấn, thay đổi dữ liệu nào, giá trị cũ và mới, vì việc gì. Ghi cả lần bị chặn. Hoàn tác được thay đổi. Không tắt được. | 1 |
@@ -195,8 +215,8 @@
 | F11 | Timeline | Mỗi việc một thanh: bắt đầu lúc nào, xong bao nhiêu phần trăm, dự kiến xong khi nào so với hạn. Báo việc trễ, tắc hoặc có nguy cơ trễ. | 1 |
 | F12 | Booking calendar | Tạo nhiều lịch cho khách đặt, mỗi dịch vụ một lịch: thời lượng, số người, giờ mở, người tiếp, thời gian nghỉ giữa hai lịch, nhắc hẹn, trợ lý nào được đặt giúp khách. | 1 |
 | F13 | Booking page | Trang khách tự chọn ngày, giờ và để lại liên hệ. Dùng tốt trên điện thoại. | 1 |
-| F14 | Rules | Danh sách luật “khi A thì làm B”, số lần chạy, bật và tắt. Luật không vượt qua phê duyệt. | 2 |
-| F15 | Rule editor | Chọn sự kiện, điều kiện, các bước, thời gian chờ. Thử với dữ liệu 30 ngày qua, giới hạn số lần chạy mỗi ngày. | 2 |
+| F14 | Rules | Danh sách luật “khi A thì làm B”, số lần chạy, bật và tắt. Luật không vượt qua phê duyệt. Viết luật bằng lời thường, trợ lý soạn thành luật để người kiểm tra. | 2 |
+| F15 | Rule editor | Chọn sự kiện, điều kiện, các bước, thời gian chờ. Thử với dữ liệu 30 ngày qua, giới hạn số lần chạy mỗi ngày. Bắt đầu khi bất kỳ bản ghi nào được tạo, sửa, xóa hoặc một trường đổi, kể cả trường tự thêm. Rẽ nhánh “nếu không”. Nhận và gửi dữ liệu với hệ thống khác ở phần nâng cao. | 2 |
 
 ### G. Agents
 
@@ -213,6 +233,7 @@
 | G9 | Agent Store | Tìm và so sánh trợ lý làm sẵn theo ngành, giá, đánh giá. | 3 |
 | G10 | Store listing | Trợ lý làm được gì, giá bao nhiêu, cần quyền nào. Cài đặt sau khi đồng ý. | 3 |
 | G11 | Agent data access | Quyền đọc, truy vấn, ghi của trợ lý theo từng đối tượng dữ liệu: được phép, chỉ khách phụ trách, phải hỏi, không bao giờ. Kiểm tra thử một quyền. | 1 |
+| G12 | Agent autonomy | Mức tự chủ theo từng loại việc: gợi ý, hỏi trước, tự làm trong hạn mức. Làm đúng đủ nhiều thì đề nghị lên mức, sai thì tự hạ. Có việc không bao giờ được tự làm. | 1 |
 
 ### H. Knowledge và I. Analytics
 
@@ -220,13 +241,16 @@
 | --- | --- | --- | --- |
 | H1 | Documents | Tải lên, phân nhóm, chọn trợ lý được đọc, báo tài liệu cũ hoặc lỗi. | 1 |
 | H2 | Document viewer | Đọc, sửa, xem phiên bản và nơi tài liệu được dùng. | 1 |
-| H3 | Products and services | Danh mục sản phẩm, giá, tồn kho, ảnh. Nhập từ file. | 1 |
+| H3 | Products and services | Danh mục sản phẩm, giá, tồn kho, ảnh. Nhập từ file. Mỗi sản phẩm có mức giảm tối đa. | 1 |
 | H4 | Media | Ảnh doanh nghiệp, ảnh AI tạo và mẫu ảnh. | 2 |
 | H5 | Knowledge map | Xem tài liệu, sản phẩm và khách liên hệ với nhau ra sao. | 3 |
+| H6 | Offers | Mọi chương trình ưu đãi, gồm flash sale: sản phẩm, mức giảm, giờ, số lượng, nhóm khách, trợ lý nào bán. Trợ lý tự đề xuất, người duyệt. Đo doanh thu và lãi sau giảm. | 2 |
 | I1 | Results | Khách mới, đơn, doanh thu theo kênh, lý do mất cơ hội và khách phàn nàn điều gì. | 1 |
 | I2 | Agent quality | Tốc độ trả lời, tỷ lệ phải chuyển người, đánh giá của khách. | 2 |
 | I3 | AI usage | Lượng dùng và chi phí AI theo trợ lý, theo ngày. | 2 |
 | I4 | Customer feedback | Điểm trung bình, từng nhận xét, trợ lý hay người đã giúp. Chọn lúc nào thì hỏi khách. Điểm 1 hoặc 2 tự tạo ticket. | 2 |
+| I5 | Reports | Báo cáo ngày, tuần, tháng: ai nhận, qua đâu, lúc nào. Kho báo cáo cũ và quyết định còn mở. | 1 |
+| I6 | Read a report | Kết luận trước, rồi việc cần quyết kèm nút, kết quả so với mục tiêu, nguyên nhân kèm link tới nguồn số. Hỏi tiếp trợ lý về báo cáo. | 1 |
 
 ### J. Settings
 
@@ -255,6 +279,10 @@
 | J21 | Chatbox and forms | Mọi chatbox và form, trợ lý phụ trách từng cái, và các link gửi khách: chat, báo sự cố, đánh giá, đặt lịch. | 1 |
 | J22 | Chatbox editor | Chọn trợ lý, lời chào, câu gợi ý và việc xảy ra khi chạm, giao diện, website được phép nhúng, số tin miễn phí, CAPTCHA, trần chi phí AI mỗi tháng. Xem trước ngay bên cạnh. | 1 |
 | J23 | Form editor | Chọn câu hỏi, ghi vào trường nào, tạo liên hệ, cơ hội hoặc ticket, giao cho ai, xin phép gửi tin. | 2 |
+| J24 | Payments | Nối công ty thanh toán, cách trả tiền, hạn của link, trần giá trị một link. | 1 |
+| J25 | Menu | Menu gọn 5 mục hoặc đủ mục, chọn mục hiện cho từng vai trò. | 1 |
+| J26 | Tags | Một danh sách tag cho hội thoại, khách, công ty, cơ hội, đơn, ticket, việc. Trợ lý chỉ dùng tag có sẵn, tag mới phải có người duyệt. | 1 |
+| J27 | Quick commands | Lệnh gõ nhanh trong Inbox: /product, /flashsale, /pay, /book, /ticket, /review và lệnh tự tạo. Ai được dùng lệnh nào. | 2 |
 
 ### K. Account menu
 
@@ -269,7 +297,7 @@
 
 ## Popup chức năng
 
-66 popup. Mã gồm mã màn mở popup và số thứ tự, ví dụ E5.1 mở từ E5. “Mọi màn” là popup dùng chung. Popup rủi ro cao luôn nói rõ hậu quả trước khi bấm. Trên điện thoại, popup trượt lên từ đáy màn hình.
+82 popup. Mã gồm mã màn mở popup và số thứ tự, ví dụ E5.1 mở từ E5. “Mọi màn” là popup dùng chung. Popup rủi ro cao luôn nói rõ hậu quả trước khi bấm. Trên điện thoại, popup trượt lên từ đáy màn hình.
 
 | Mã | Popup | Chức năng |
 | --- | --- | --- |
@@ -339,8 +367,24 @@
 | Mọi màn | Leave without saving | Lưu, không lưu hoặc ở lại. |
 | Mọi màn | Short message after an action | Báo đã xong, kèm nút hoàn tác. |
 | Mọi màn | Switch business | Chuyển giữa các doanh nghiệp. |
+| E14.1 | Read a first message to a new customer | Đọc và sửa tin đầu tiên gửi khách mới. |
+| E16.1 | Payment link, fixed | Tạo link cố định: món, giá, số suất, ngày hết. |
+| E16.2 | Payment link, cart | Soạn giỏ hàng, giảm giá trong hạn mức, thời hạn, đếm ngược. |
+| J21.1 | What happens after sending or paying | Chat tiếp, đóng hoặc chuyển link cho từng loại link. |
+| F6.1 | Jobs that did not run | Chọn chạy bù hoặc bỏ qua từng việc bị lỡ. |
+| Mọi màn | Add to the simple menu | Thêm mục vào menu gọn. |
+| D1.3 | Add or remove tags | Gắn và gỡ tag. |
+| J26.1 | Create or edit a tag | Tên, màu, ý nghĩa tag, ai được gắn. |
+| J27.1 | Create or edit a quick command | Tạo lệnh, nội dung gửi, ai được dùng. |
+| H6.1 | Set up an offer | Loại ưu đãi, sản phẩm, mức giảm, thời gian, số lượng, nhóm khách, trợ lý bán. |
+| H3.2 | Max discount for a product | Mức giảm tối đa, giá thấp nhất, từng người được giảm bao nhiêu. |
+| H6.2 | Review a suggested offer | Xem lý do và lời chào trợ lý đề xuất, sửa rồi cho chạy. |
+| G12.1 | Let an agent act alone | Cho trợ lý tự làm một loại việc, kèm trần và điều kiện hạ mức. |
+| I5.1 | Set up a report | Lịch gửi, người nhận, kênh, mục tiêu, nội dung báo cáo. |
+| F14.1 | Describe a rule in plain words | Viết luật bằng lời thường, xem bản dịch thành luật. |
+| F15.1 | Connect a rule to another system | Địa chỉ nhận và gửi dữ liệu, chữ ký bảo mật. |
 
-## Ba quy tắc xuyên suốt
+## Quy tắc xuyên suốt
 
 **Trợ lý luôn có người phụ trách**
 
@@ -362,13 +406,29 @@
 | --- | --- |
 | Khách và công ty | E1, E2, E9, E10 |
 | Cơ hội và báo giá | E3, E11 |
-| Đơn hàng, sản phẩm | E4, E5, H3 |
+| Đơn hàng, sản phẩm, ưu đãi | E4, E5, H3, H6 |
+| Thanh toán | E16, D7, D8, J24 |
+| Tag | J26 |
 | Phàn nàn của khách | E12, E13 |
 | Hoạt động, lịch hẹn, việc | E2, F1, F2, F10, F11 |
 | Khách tự đặt lịch | F12, F13 |
 | Hội thoại đa kênh | D1, D2 |
 | Trường tự thêm, nhập file, gộp trùng | J15 đến J18 |
-| Báo cáo | I1 |
+| Báo cáo | I1, I5, I6 |
+
+**Mức tự chủ của trợ lý**
+
+1. Mỗi loại việc có mức riêng: gợi ý (người gửi), hỏi trước (duyệt rồi làm), tự làm trong hạn mức (báo cáo sau).
+2. Lên mức phải có số liệu và một người đồng ý. Sai thì hạ mức ngay và báo người phụ trách.
+3. Tự chủ không thay cho người phụ trách: vượt hạn mức vẫn phải hỏi.
+4. Luật tự động không cho trợ lý thêm quyền. Các luật không được kích hoạt nhau thành vòng lặp.
+
+**Ưu đãi**
+
+1. Mức thấp hơn được áp dụng: giới hạn của sản phẩm hoặc hạn mức của người, trợ lý. Vượt thì hỏi người phụ trách.
+2. Nhiều ưu đãi cùng lúc thì cộng lại, tổng không vượt mức tối đa của sản phẩm.
+3. Trợ lý không nói mức tối đa cho khách, và không tự mở flash sale.
+4. Chỉ nhắn ưu đãi cho khách đã đồng ý, có số lần tối đa mỗi tháng.
 
 **Get started**
 
@@ -384,7 +444,7 @@
 
 ## Khớp với tài liệu của đội kỹ thuật
 
-SAD đã đặc tả 17 màn, mã U01 đến U17. Tất cả đã nằm trong đợt 1. 17 màn mới (B5, E9 đến E13, F9 đến F13, G11, J15 đến J19) chưa có trong đặc tả:
+SAD đã đặc tả 17 màn, mã U01 đến U17. Tất cả đã nằm trong đợt 1. 17 màn mới (B5, E9 đến E13, F9 đến F13, G11, J15 đến J19) và mọi màn thêm sau đó chưa có trong đặc tả:
 
 | Màn trong đặc tả | Màn ở đây |
 | --- | --- |
@@ -414,7 +474,7 @@ Nguồn: [đặc tả giao diện, mục 29 đến 31](../sad/9BIZ-Local-SAD.vi.
 | [Grok Bot](https://grok.com/news/designing-grok-bot) | Trợ lý là trung tâm, trạng thái hiện ngay trên avatar, thẻ duyệt nằm trong chat | Màn điều khiển máy tính của trợ lý |
 | [Twenty CRM](https://docs.twenty.com/user-guide/data-model/overview) | Đối tượng có sẵn và tự thêm, trường có kiểu, liên kết hai chiều, tắt thay vì xóa, [quyền tới từng trường và gán được cho trợ lý](https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions) | Trường JSON, mảng, chỉ mục và bảng nối: tự xử lý ngầm, không bắt chủ doanh nghiệp hiểu |
 
-## Chưa nằm trong 95 màn
+## Chưa nằm trong 109 màn
 
 App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. README xếp cả ba vào giai đoạn 3. Bản web vẫn phải dùng được trên điện thoại.
 
@@ -428,6 +488,16 @@ App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. R
 - **F12, F13 đặt lịch.** Đây là trang công khai đầu tiên của máy chủ khách: cần chống spam, giới hạn số lần đặt và chống trùng giờ. Khách chỉ mở được khi máy chủ có đường truy cập từ xa (J10). Doanh nghiệp không nhận lịch thì ẩn cả hai.
 - **F11 giờ dự kiến xong.** Lấy từ thời gian của các việc tương tự. Chưa đủ dữ liệu thì chỉ hiện hạn chót, không đoán.
 - **D3, J22 chatbox công khai.** Số tin miễn phí (đề xuất 5), CAPTCHA và trần chi phí phải kiểm tra ở máy chủ. Khóa trong mã nhúng ai cũng đọc được, nên chỉ dùng để nhận diện chatbox, không cấp quyền. Website được phép nhúng cũng kiểm tra ở máy chủ, nhưng không thay được giới hạn tin.
+- **D7, D8, E16, J24 thanh toán.** Chỉ coi là đã trả khi công ty thanh toán báo về máy chủ, không dựa vào việc khách quay lại trang. Số thẻ không đi qua 9Biz.ai. Giá, giảm giá, tồn kho kiểm tra lại ở máy chủ lúc trả. Chưa chọn công ty thanh toán.
+- **D8 đếm ngược.** Tính theo giờ máy chủ, tải lại trang không chạy lại từ đầu. Hết giờ thì giá và hàng thật sự được nhả, không dùng đếm ngược giả.
+- **D9 chuyển link.** Chỉ nhận địa chỉ https, không gắn thông tin cá nhân vào link. Trình duyệt có thể không cho trang tự đóng, nên luôn có lời cảm ơn và nút đóng.
+- **E14, E15 tìm khách.** Luật về nhắn người lạ khác nhau theo nước, cần hỏi luật sư. Không dùng danh sách mua.
+- **F6 việc bị lỡ.** Máy chủ tắt thì không tự báo được. Cần một dịch vụ bên ngoài kiểm tra, dịch vụ này chỉ biết máy bật hay tắt.
+- **F15 luật theo dữ liệu.** Địa chỉ nhận dữ liệu phải có chữ ký. Gửi dữ liệu ra ngoài chỉ chủ doanh nghiệp bật được, chặn địa chỉ mạng nội bộ, và ghi vào Data log.
+- **G12 mức tự chủ.** Con số 50 lần đúng để lên, 2 lỗi trong tuần để hạ là ví dụ. Cần định nghĩa rõ thế nào là “phải sửa lại” trước khi đo.
+- **I5, I6 báo cáo.** Con số lấy thẳng từ dữ liệu, trợ lý chỉ viết lời. Người nhận chỉ thấy số mà họ có quyền xem. Lãi cần giá nhập đầy đủ mới tính được.
+- **J27 lệnh nhanh.** Chưa chốt khách có được gõ lệnh không. Bản thiết kế để tắt.
+- **Số ví dụ.** Giỏ hàng giữ 24 giờ, link tối đa $500, 10 khách mới mỗi ngày, giảm 15%, 2 flash sale mỗi tháng đều chưa được quyết.
 - **D5, D6 ticket công khai.** Khách chỉ xem được ticket sau khi xác thực email. Không để mã ticket đoán được trong link.
 - **J20 Privacy.** Thời gian lưu và hạn trả lời trong bản thiết kế là ví dụ, cần hỏi luật sư theo từng thị trường.
 - **K1, K2, K5, G9, G10.** Giá gói, phần thưởng giới thiệu và giá trợ lý trong bản thiết kế chỉ là số ví dụ, chưa được quyết.
