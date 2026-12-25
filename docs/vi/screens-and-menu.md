@@ -1,8 +1,8 @@
 # Danh sách màn hình và cây menu 9BIZ.AI
 
-> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Ngày 26/12/2026 đã vẽ xong cả 84 màn. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
+> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Ngày 26/12/2026 đã vẽ xong 84 màn, rồi thêm 11 màn về chatbox, form, link cho khách, luật tự động, quyền riêng tư, đánh giá, cùng 66 popup. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
 
-**84 màn hình, 8 mục menu chính, ba đợt:** 59 màn đợt 1, 16 màn đợt 2, 9 màn đợt 3. Đợt 1 tăng từ 39 lên 59: 17 màn mới, và 3 màn E4, E5, I1 chuyển lên từ đợt 2.
+**95 màn hình, 8 mục menu chính, ba đợt:** 63 màn đợt 1, 23 màn đợt 2, 9 màn đợt 3. Popup liệt kê riêng ở mục [Popup chức năng](#popup-chức-năng).
 
 - Một "màn" là một trang, hoặc một tab hay khung chi tiết có nội dung riêng. Hộp xác nhận, thông báo nhỏ và trạng thái trống không tính.
 - "Đợt" là thứ tự lập trình đề xuất, không phải giai đoạn trong README.
@@ -12,7 +12,7 @@
 ## Cây menu 9Biz.ai
 
 ```
-9BIZ.AI (84)
+9BIZ.AI (95)
 ├── Before the app (4)
 │   ├── Set up workspace
 │   ├── Sign in
@@ -30,9 +30,13 @@
 │   │   ├── New chat
 │   │   ├── Conversation
 │   │   └── Team room
-│   ├── Inbox (2)
+│   ├── Inbox (6)
 │   │   ├── Inbox
-│   │   └── Handover
+│   │   ├── Handover
+│   │   ├── Website chat (khách thấy, trên website hoặc qua link)
+│   │   ├── Rate the help (khách thấy)
+│   │   ├── Open a ticket (khách thấy)
+│   │   └── Ticket status (khách thấy)
 │   ├── Customers (13)
 │   │   ├── Contacts
 │   │   │   └── Contact profile
@@ -47,7 +51,7 @@
 │   │   └── Outreach
 │   │       ├── Sequence editor
 │   │       └── Sequence results
-│   ├── Work (13)
+│   ├── Work (15)
 │   │   ├── Board
 │   │   │   └── Task details
 │   │   ├── Calendar
@@ -59,6 +63,8 @@
 │   │   │   └── Mission details
 │   │   ├── Schedules
 │   │   │   └── Schedule details
+│   │   ├── Rules
+│   │   │   └── Rule editor
 │   │   ├── Activity log
 │   │   └── Data log
 │   ├── Agents (11)
@@ -79,14 +85,15 @@
 │   │   ├── Products and services
 │   │   ├── Media
 │   │   └── Knowledge map
-│   └── Analytics (3)
+│   └── Analytics (4)
 │       ├── Results
 │       ├── Agent quality
-│       └── AI usage
+│       ├── AI usage
+│       └── Customer feedback
 │
 └── BOTTOM OF MENU
     ├── Mobile app (1)
-    ├── Settings (18)
+    ├── Settings (22)
     │   ├── General
     │   ├── Account
     │   ├── Members and roles
@@ -95,6 +102,9 @@
     │   ├── Channels
     │   │   ├── Connect a channel
     │   │   └── Channel details
+    │   ├── Chatbox and forms
+    │   │   ├── Chatbox editor
+    │   │   └── Form editor
     │   ├── Permissions and security
     │   ├── AI models
     │   ├── Apps and MCP
@@ -102,6 +112,7 @@
     │   │   └── Object settings
     │   │       └── Edit field
     │   ├── Import and duplicates
+    │   ├── Privacy
     │   ├── Remote access
     │   ├── Backup
     │   └── System and updates
@@ -140,10 +151,14 @@
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
 | C1 | New chat | Chọn trợ lý, giao việc bằng chữ, giọng nói hoặc file. Xem lại các cuộc chat cũ. | 1 |
-| C2 | Conversation | Làm việc với trợ lý, xem các bước và file tạo ra, duyệt ngay trong chat, chia đôi màn hình. | 1 |
+| C2 | Conversation | Làm việc với trợ lý, xem các bước và file tạo ra, duyệt ngay trong chat, chia đôi màn hình. Sau mỗi câu trả lời, trợ lý đưa 2 đến 3 bước tiếp theo để chọn, bước nào cần duyệt thì ghi rõ. | 1 |
 | C3 | Team room | Nhân sự và trợ lý bàn một ca trong nội bộ. Luôn ghi rõ “Internal”, không gửi được cho khách từ đây. | 1 |
 | D1 | Inbox | Hội thoại đa kênh: gom tin khách từ mọi kênh và mọi tài khoản. Lọc theo kênh, phòng ban, người phụ trách, chưa trả lời. Trả lời qua đúng kênh khách nhắn, giao cho người, phòng ban hoặc trợ lý, ghi chú nội bộ, xem hồ sơ khách ở cột bên. | 1 |
 | D2 | Handover | Xem vì sao trợ lý cần người, tóm tắt ca và gợi ý trả lời. Nhận ca, trả lại trợ lý hoặc đóng ca. | 1 |
+| D3 | Website chat | Chatbox khách thấy, nhúng trên website bất kỳ hoặc mở bằng link. Trợ lý chào và hỏi trước, có câu gợi ý chạm là hỏi. Hết số tin miễn phí thì xác thực email, hành vi lạ thì hiện CAPTCHA. | 1 |
+| D4 | Rate the help | Khách chấm 1 đến 5 sau khi được hỗ trợ, nói thêm lý do, hoặc báo là chưa xong. | 2 |
+| D5 | Open a ticket | Khách tự báo sự cố qua link: loại, mã đơn, mô tả, ảnh, xác thực email. | 2 |
+| D6 | Ticket status | Khách theo dõi ticket của mình, nhắn thêm, xác nhận đã xong hoặc xin gặp người. | 2 |
 
 ### E. Customers
 
@@ -168,7 +183,7 @@
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
 | F1 | Board | Bảng việc chung của người và trợ lý. Kéo thả, lọc theo người, trợ lý, hạn. | 1 |
-| F2 | Task details | Mục tiêu, tiến độ, kết quả, vướng mắc và bình luận. Duyệt hoặc trả lại. | 1 |
+| F2 | Task details | Mục tiêu, tiến độ, kết quả, vướng mắc, bình luận, việc con và việc phải xong trước. Duyệt hoặc trả lại. | 1 |
 | F3 | Approvals | Một nơi để duyệt giảm giá, hoàn tiền, đăng bài, mua hàng. Trợ lý hỏi người phụ trách trước, vượt hạn mức mới lên cấp trên. Duyệt, sửa hoặc từ chối, xem lịch sử. | 1 |
 | F4 | Missions | Đặt mục tiêu kinh doanh và theo dõi các chiến dịch đang chạy. | 2 |
 | F5 | Mission details | Nhóm khách, kế hoạch, trợ lý tham gia, chi phí và doanh thu của một chiến dịch. | 2 |
@@ -180,6 +195,8 @@
 | F11 | Timeline | Mỗi việc một thanh: bắt đầu lúc nào, xong bao nhiêu phần trăm, dự kiến xong khi nào so với hạn. Báo việc trễ, tắc hoặc có nguy cơ trễ. | 1 |
 | F12 | Booking calendar | Tạo nhiều lịch cho khách đặt, mỗi dịch vụ một lịch: thời lượng, số người, giờ mở, người tiếp, thời gian nghỉ giữa hai lịch, nhắc hẹn, trợ lý nào được đặt giúp khách. | 1 |
 | F13 | Booking page | Trang khách tự chọn ngày, giờ và để lại liên hệ. Dùng tốt trên điện thoại. | 1 |
+| F14 | Rules | Danh sách luật “khi A thì làm B”, số lần chạy, bật và tắt. Luật không vượt qua phê duyệt. | 2 |
+| F15 | Rule editor | Chọn sự kiện, điều kiện, các bước, thời gian chờ. Thử với dữ liệu 30 ngày qua, giới hạn số lần chạy mỗi ngày. | 2 |
 
 ### G. Agents
 
@@ -209,18 +226,19 @@
 | I1 | Results | Khách mới, đơn, doanh thu theo kênh, lý do mất cơ hội và khách phàn nàn điều gì. | 1 |
 | I2 | Agent quality | Tốc độ trả lời, tỷ lệ phải chuyển người, đánh giá của khách. | 2 |
 | I3 | AI usage | Lượng dùng và chi phí AI theo trợ lý, theo ngày. | 2 |
+| I4 | Customer feedback | Điểm trung bình, từng nhận xét, trợ lý hay người đã giúp. Chọn lúc nào thì hỏi khách. Điểm 1 hoặc 2 tự tạo ticket. | 2 |
 
 ### J. Settings
 
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
 | J1 | General | Thông tin doanh nghiệp, ngôn ngữ, múi giờ, tiền tệ, sáng tối, loại thông báo muốn nhận. | 1 |
-| J2 | Account | Hồ sơ cá nhân, mật khẩu, các thiết bị đang đăng nhập. | 1 |
+| J2 | Account | Hồ sơ cá nhân, mật khẩu, đăng nhập 2 bước, các thiết bị đang đăng nhập. | 1 |
 | J3 | Members and roles | Mời người, chọn vai trò và phòng ban, chọn trợ lý được làm việc cùng, thu hồi lời mời, khóa thành viên. | 1 |
 | J4 | Channels | Các kênh đã nối, trạng thái, cảnh báo mất kết nối. | 1 |
 | J5 | Connect a channel | Nối kênh mới từng bước, kiểm tra trước khi bật. | 1 |
 | J6 | Channel details | Trợ lý phụ trách, giờ trả lời, ai được nhắn, đăng nhập lại hoặc ngắt kênh. | 1 |
-| J7 | Permissions and security | Bảng quyền theo vai trò và phòng ban cho cả người và trợ lý: xem, sửa, gửi, duyệt. Việc nào phải duyệt, quyền đã cấp sẵn, khóa bí mật. | 1 |
+| J7 | Permissions and security | Bảng quyền theo vai trò và phòng ban cho cả người và trợ lý: xem, sửa, gửi, duyệt. Việc nào phải duyệt, quyền đã cấp sẵn, khóa bí mật. Bắt buộc đăng nhập 2 bước. Trợ lý chỉ trả lời trong quyền của người hỏi. | 1 |
 | J8 | AI models | Nối tài khoản AI, chọn model mặc định, dự phòng và mức chi tối đa. | 1 |
 | J9 | Apps and MCP | Nối lịch, email, bảng tính và công cụ ngoài. | 2 |
 | J10 | Remote access | Tên miền, đường truy cập từ xa, kiểm tra kết nối và ghép điện thoại. | 1 |
@@ -233,6 +251,10 @@
 | J17 | Edit field | Loại trường, lựa chọn, bắt buộc, không trùng, ai được xem và sửa, trợ lý nào được đọc, truy vấn, ghi. | 1 |
 | J18 | Import and duplicates | Nhập khách từ file, ghép cột, gộp hồ sơ trùng, hoàn tác lần nhập. | 1 |
 | J19 | Mobile app | Nối app điện thoại bằng mã quét dùng một lần, danh sách máy đã nối, đăng xuất từ xa, chọn việc báo về điện thoại, khóa bằng khuôn mặt hoặc vân tay. | 1 |
+| J20 | Privacy | Khách nào đồng ý nhận tin, yêu cầu xin bản sao hoặc xóa dữ liệu kèm hạn trả lời, thời gian lưu từng loại dữ liệu. | 1 |
+| J21 | Chatbox and forms | Mọi chatbox và form, trợ lý phụ trách từng cái, và các link gửi khách: chat, báo sự cố, đánh giá, đặt lịch. | 1 |
+| J22 | Chatbox editor | Chọn trợ lý, lời chào, câu gợi ý và việc xảy ra khi chạm, giao diện, website được phép nhúng, số tin miễn phí, CAPTCHA, trần chi phí AI mỗi tháng. Xem trước ngay bên cạnh. | 1 |
+| J23 | Form editor | Chọn câu hỏi, ghi vào trường nào, tạo liên hệ, cơ hội hoặc ticket, giao cho ai, xin phép gửi tin. | 2 |
 
 ### K. Account menu
 
@@ -244,6 +266,79 @@
 | K4 | Lesson | Xem bài học và thực hành ngay trong app. | 3 |
 | K5 | Refer and earn | Link giới thiệu, người đã mời, phần thưởng. | 3 |
 | K6 | Help and reports | Tìm hướng dẫn, gửi báo lỗi, xem lỗi đã gửi. | 2 |
+
+## Popup chức năng
+
+66 popup. Mã gồm mã màn mở popup và số thứ tự, ví dụ E5.1 mở từ E5. “Mọi màn” là popup dùng chung. Popup rủi ro cao luôn nói rõ hậu quả trước khi bấm. Trên điện thoại, popup trượt lên từ đáy màn hình.
+
+| Mã | Popup | Chức năng |
+| --- | --- | --- |
+| A2.1 | Forgot password | Gửi link đặt lại mật khẩu. |
+| D1.1 | Assign to someone | Giao hội thoại cho người, trợ lý hoặc phòng ban. |
+| D1.2 | Write first | Nhắn trước cho khách, chọn kênh, gửi ngay hoặc hẹn giờ. |
+| E1.1 | Add contact | Thêm khách, báo khi email đã có. |
+| E1.2 | Add your own field | Tự thêm trường, chọn loại và quyền của trợ lý. |
+| E2.1 | Log activity | Ghi cuộc gọi, buổi gặp, email, ghi chú và việc tiếp theo. |
+| E2.2 | What agents remember | Sửa hoặc xóa điều trợ lý nhớ về khách. |
+| E2.3 | Delete a customer | Xóa vĩnh viễn, nói rõ mất gì và giữ gì, phải gõ DELETE. |
+| E3.1 | Add deal | Thêm cơ hội, trợ lý nhắc khi im lặng. |
+| E3.2 | Edit stages | Đổi tên, thứ tự, thêm và xóa bước bán hàng. |
+| E4.1 | Create order | Tạo đơn, báo hết hàng. |
+| E5.1 | Refund | Chọn món, số tiền, lý do, hoàn về thẻ hay tín dụng mua hàng. |
+| E7.1 | Ask for approval | Chọn người duyệt, ghi chú, nói rõ khi không ai trả lời. |
+| E7.2 | Edit a message | Sửa tiêu đề, nội dung, giờ gửi, gửi thử. |
+| E7.3 | Choose who gets it | Đặt điều kiện chọn người nhận, loại người chưa đồng ý. |
+| E9.1 | Add company | Thêm công ty, gợi ý thông tin từ website. |
+| E11.1 | Close a deal as lost | Chọn lý do thua để báo cáo. |
+| E11.2 | Edit quote | Sửa sản phẩm, giảm giá, hạn báo giá. |
+| E11.3 | Quote preview | Xem báo giá như khách thấy, gửi hoặc tải. |
+| E11.4 | Close a deal as won | Tạo đơn, giao việc giao hàng khi thắng. |
+| E12.1 | Create ticket | Ghi phàn nàn, mức ưu tiên, người và hạn xử lý. |
+| E13.1 | Close ticket | Chọn cách giải quyết, nguyên nhân, hỏi khách hài lòng. |
+| F1.1 | Add task | Thêm việc, người làm, hạn, người kiểm tra. |
+| F2.1 | Set the order of work | Việc nào phải xong trước, báo lệch hạn. |
+| F3.1 | Decline a request | Nói lý do, trợ lý từ chối khách một cách lịch sự. |
+| F3.2 | Change before approving | Sửa mức giảm hoặc số tiền rồi duyệt, thấy ngay lợi nhuận còn lại. |
+| F4.1 | New mission | Viết mục tiêu, hạn và ngân sách AI, trợ lý lập kế hoạch. |
+| F5.1 | Pause a mission or task | Tạm dừng chiến dịch hoặc việc, giữ hay gửi tin đã hẹn. |
+| F7.1 | Delete a schedule | Báo việc nào bị ảnh hưởng, gợi ý chỉ tạm dừng. |
+| F8.1 | Export | Chọn loại file, khoảng ngày, bỏ thông tin liên hệ. |
+| F10.1 | Add appointment | Đặt lịch, báo trùng giờ, mời khách. |
+| F10.2 | Appointment details | Xem lịch hẹn, ghi kết quả, dời, xóa. |
+| G1.1 | Pause all agents | Dừng mọi trợ lý, chọn khách nhận tin gì trong lúc đó. |
+| G2.1 | Pause one agent | Dừng một trợ lý, chọn ai nhận thay và đến khi nào. |
+| G5.1 | Publish what an agent learned | Xem thay đổi và kết quả thử trước khi công bố. |
+| G5.2 | Compare versions | So câu trả lời của hai phiên bản. |
+| G5.3 | Correct or add an example | Sửa câu trả lời và nói lý do để trợ lý học. |
+| G8.1 | Edit a step | Sửa một bước của kỹ năng và cách xử lý khi lỗi. |
+| H1.1 | Add documents | Tải file, xử lý file trùng, chọn ai được đọc. |
+| H2.1 | Who may use a document | Chọn người và trợ lý được dùng tài liệu. |
+| H3.1 | Add product | Ảnh, mã, giá, giá nhập ẩn với trợ lý, tồn kho. |
+| I3.1 | Change an AI limit | Đặt trần và việc xảy ra khi chạm trần. |
+| J2.1 | Turn on two-step sign-in | Quét mã, nhập 6 số, nhận mã khẩn cấp. |
+| J3.1 | Edit a member | Đổi vai trò, phòng ban, người thay thế. |
+| J3.2 | Remove a member | Chuyển trợ lý, khách và phê duyệt cho người khác trước. |
+| J6.1 | Disconnect a channel | Báo hậu quả, gợi ý đăng nhập lại trước khi ngắt. |
+| J6.2 | Sign in to a channel again | Quét mã để đăng nhập lại kênh. |
+| J7.1 | Add approval rule | Việc gì, từ mức nào, ai duyệt, nếu không ai trả lời. |
+| J7.2 | Secret keys | Xem khóa đang dùng ở đâu, thay hoặc xóa. |
+| J8.1 | Connect an AI account | Nhập khóa, trần chi phí, thử trước khi nối. |
+| J9.1 | Choose what an app may do | Bật từng công cụ, đọc, ghi hay rủi ro. |
+| J9.2 | Connect an app | Chọn mức truy cập trước khi đăng nhập ứng dụng. |
+| J11.1 | Restore a backup | Nói rõ mất bao nhiêu hội thoại và đơn, cần mật khẩu. |
+| J11.2 | Recovery key | Sao chép hoặc in khóa, xác nhận đã cất. |
+| J12.1 | Update the server | Các bước cập nhật, đề xuất làm lúc 03:00. |
+| J13.1 | Create department | Tạo phòng ban, trưởng phòng, thành viên. |
+| J17.1 | Turn off a field, object or booking page | Tắt mà giữ dữ liệu. |
+| J18.1 | Merge duplicates | So hai hồ sơ, chọn thông tin giữ lại, hoàn tác 30 ngày. |
+| J19.1 | Sign out a phone | Đăng xuất máy bị mất từ xa. |
+| J19.2 | Type a code instead | Mã 6 số cho điện thoại không quét được. |
+| J20.1 | Answer a privacy request | Kiểm tra danh tính, gửi bản sao hoặc xóa. |
+| J22.1 | Add a chatbox or form to a website | Chép mã nhúng, chọn website được phép, kiểm tra đã gắn. |
+| J22.2 | Send a link to customers | Chép link, mã quét, gửi qua WhatsApp, email, Zalo. |
+| Mọi màn | Leave without saving | Lưu, không lưu hoặc ở lại. |
+| Mọi màn | Short message after an action | Báo đã xong, kèm nút hoàn tác. |
+| Mọi màn | Switch business | Chuyển giữa các doanh nghiệp. |
 
 ## Ba quy tắc xuyên suốt
 
@@ -319,7 +414,7 @@ Nguồn: [đặc tả giao diện, mục 29 đến 31](../sad/9BIZ-Local-SAD.vi.
 | [Grok Bot](https://grok.com/news/designing-grok-bot) | Trợ lý là trung tâm, trạng thái hiện ngay trên avatar, thẻ duyệt nằm trong chat | Màn điều khiển máy tính của trợ lý |
 | [Twenty CRM](https://docs.twenty.com/user-guide/data-model/overview) | Đối tượng có sẵn và tự thêm, trường có kiểu, liên kết hai chiều, tắt thay vì xóa, [quyền tới từng trường và gán được cho trợ lý](https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions) | Trường JSON, mảng, chỉ mục và bảng nối: tự xử lý ngầm, không bắt chủ doanh nghiệp hiểu |
 
-## Chưa nằm trong 84 màn
+## Chưa nằm trong 95 màn
 
 App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. README xếp cả ba vào giai đoạn 3. Bản web vẫn phải dùng được trên điện thoại.
 
@@ -332,6 +427,9 @@ App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. R
 - **J15 đến J17 Data model.** Cần chốt cách lưu trường tự thêm trước khi tạo bảng khách hàng, vì sửa sau rất tốn. Nên khóa kiểu trường khi đã có dữ liệu.
 - **F12, F13 đặt lịch.** Đây là trang công khai đầu tiên của máy chủ khách: cần chống spam, giới hạn số lần đặt và chống trùng giờ. Khách chỉ mở được khi máy chủ có đường truy cập từ xa (J10). Doanh nghiệp không nhận lịch thì ẩn cả hai.
 - **F11 giờ dự kiến xong.** Lấy từ thời gian của các việc tương tự. Chưa đủ dữ liệu thì chỉ hiện hạn chót, không đoán.
+- **D3, J22 chatbox công khai.** Số tin miễn phí (đề xuất 5), CAPTCHA và trần chi phí phải kiểm tra ở máy chủ. Khóa trong mã nhúng ai cũng đọc được, nên chỉ dùng để nhận diện chatbox, không cấp quyền. Website được phép nhúng cũng kiểm tra ở máy chủ, nhưng không thay được giới hạn tin.
+- **D5, D6 ticket công khai.** Khách chỉ xem được ticket sau khi xác thực email. Không để mã ticket đoán được trong link.
+- **J20 Privacy.** Thời gian lưu và hạn trả lời trong bản thiết kế là ví dụ, cần hỏi luật sư theo từng thị trường.
 - **K1, K2, K5, G9, G10.** Giá gói, phần thưởng giới thiệu và giá trợ lý trong bản thiết kế chỉ là số ví dụ, chưa được quyết.
 - **J19 Mobile app.** README xếp app điện thoại vào giai đoạn 3, SAD để app native lại sau. Trong lúc chờ, mã quét mở bản web trên điện thoại và thêm vào màn hình chính.
 - **J5 Connect a channel.** SAD và RD còn khác nhau về Zalo. Thứ tự các kênh đầu tiên cũng chưa chốt.
