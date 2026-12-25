@@ -3,10 +3,12 @@ import {
   Check, Copy, Lock, LogOut, RefreshCw, ShieldCheck, UserPlus, Wifi, WifiOff,
 } from 'lucide-react';
 import {
-  Api, ROLE_LABELS, applyChangePage, canManage, emptySync, formatDate, friendlyError,
+  Api, applyChangePage, canManage, emptySync, friendlyError,
   isCursorReset, isSessionExpired, makeIdempotencyKey,
   type IssuedInvite, type Lead, type MemberState, type SessionInfo, type SyncCursor,
 } from './client';
+import { ROLE_KEYS, useI18n } from './i18n';
+import { LanguageSwitch } from './i18n/LanguageSwitch';
 
 interface Props {
   session: SessionInfo;
@@ -18,6 +20,7 @@ type SyncStatus = 'connecting' | 'live' | 'offline';
 type InviteRole = 'sales' | 'care' | 'manager' | 'trainer';
 
 export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
+  const { t, formatDate } = useI18n();
   const api = useMemo(() => new Api(() => session.csrf), [session.csrf]);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -61,9 +64,9 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
     } catch (err) {
       if (!aliveRef.current) return;
       if (isSessionExpired(err)) { onSessionExpired(); return; }
-      setError(friendlyError(err));
+      setError(friendlyError(err, t));
     }
-  }, [api, onSessionExpired]);
+  }, [api, onSessionExpired, t]);
 
   useEffect(() => {
     let active = true;
@@ -132,19 +135,19 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
           setScopeUntil(snapshot.scopeValidUntil);
           cursorRef.current = snapshot.cursor;
           syncRef.current = emptySync(snapshot.cursor);
-          setNotice('The old sync cursor was replaced with a fresh snapshot within the current permissions.');
+          setNotice(t('dashboard.syncNotice'));
           setWsEpoch((value) => value + 1);
         } catch (inner) {
           if (isSessionExpired(inner)) onSessionExpired();
-          else setError(friendlyError(inner));
+          else setError(friendlyError(inner, t));
         }
       } else {
-        setError(friendlyError(err));
+        setError(friendlyError(err, t));
       }
     } finally {
       catchUpBusy.current = false;
     }
-  }, [api, loadSnapshot, onSessionExpired]);
+  }, [api, loadSnapshot, onSessionExpired, t]);
 
   useEffect(() => {
     if (!ready) return;
@@ -223,7 +226,7 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
     try {
       await onLogout();
     } catch (err) {
-      setError(friendlyError(err));
+      setError(friendlyError(err, t));
       setLoggingOut(false);
     }
   };
@@ -235,19 +238,24 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
           <span className="brand-mark small" aria-hidden="true"><ShieldCheck size={18} /></span>
           <div>
             <strong>{session.workspaceId}</strong>
-            <span className="muted-inline"> · {ROLE_LABELS[session.role]}</span>
+            <span className="muted-inline"> · {t(ROLE_KEYS[session.role])}</span>
           </div>
         </div>
         <div className="topbar-actions">
-          <span className={`sync-pill ${syncStatus}`} title="The WebSocket only signals that changes exist; data is always re-read through the permission-checked API.">
+          <span className={`sync-pill ${syncStatus}`} title={t('dashboard.syncTitle')}>
             {syncStatus === 'live' ? <Wifi size={14} /> : <WifiOff size={14} />}
-            {syncStatus === 'live' ? 'Live sync' : syncStatus === 'connecting' ? 'Connecting…' : 'Offline, retrying'}
+            {syncStatus === 'live'
+              ? t('dashboard.syncLive')
+              : syncStatus === 'connecting'
+                ? t('dashboard.syncConnecting')
+                : t('dashboard.syncOffline')}
           </span>
+          <LanguageSwitch />
           <button className="button ghost" onClick={() => void refreshNow()} disabled={refreshing}>
-            <RefreshCw size={15} className={refreshing ? 'spin' : ''} /> Reload
+            <RefreshCw size={15} className={refreshing ? 'spin' : ''} /> {t('dashboard.reload')}
           </button>
           <button className="button ghost" onClick={() => void logout()} disabled={loggingOut}>
-            <LogOut size={15} /> {loggingOut ? 'Signing out…' : 'Sign out'}
+            <LogOut size={15} /> {loggingOut ? t('dashboard.signingOut') : t('dashboard.signOut')}
           </button>
         </div>
       </header>
@@ -256,17 +264,17 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
         <section className="panel">
           <div className="panel-head">
             <div>
-              <p className="eyebrow">M02 · Permission-filtered CRM</p>
-              <h2>Customer records</h2>
+              <p className="eyebrow">{t('dashboard.crmEyebrow')}</p>
+              <h2>{t('dashboard.customerRecords')}</h2>
             </div>
             <span className="count-chip">{leads.length}</span>
           </div>
           {loading ? (
-            <p className="muted" aria-live="polite">Loading permitted records…</p>
+            <p className="muted" aria-live="polite">{t('dashboard.loadingRecords')}</p>
           ) : error ? (
             <p className="error-box" role="alert">{error}</p>
           ) : leads.length === 0 ? (
-            <p className="muted">No records in this account's scope.</p>
+            <p className="muted">{t('dashboard.emptyRecords')}</p>
           ) : (
             <ul className="lead-list">
               {leads.map((lead) => (
@@ -280,40 +288,43 @@ export function Dashboard({ session, onSessionExpired, onLogout }: Props) {
                       <strong>{lead.name}</strong>
                       <span className="muted-inline">{lead.id} · v{lead.version}</span>
                     </span>
-                    {lead.sample && <span className="tag">Sample</span>}
+                    {lead.sample && <span className="tag">{t('dashboard.sampleTag')}</span>}
                   </button>
                 </li>
               ))}
             </ul>
           )}
           <p className="fine-print">
-            Read scope: {session.role === 'trainer' ? 'granted records only, within their time limit' : canManage(session.role) ? 'the whole workspace' : 'assigned records only'}.
-            {scopeUntil ? ` Temporary read access ends at ${formatDate(scopeUntil)}.` : ' No temporary read access.'}
+            {t('dashboard.readScopeLabel', {
+              scope: session.role === 'trainer'
+                ? t('dashboard.scopeTrainer')
+                : canManage(session.role) ? t('dashboard.scopeManager') : t('dashboard.scopeAssigned'),
+            })}{' '}
+            {scopeUntil
+              ? t('dashboard.scopeUntil', { date: formatDate(scopeUntil) })
+              : t('dashboard.noScopeUntil')}
           </p>
         </section>
 
         <section className="panel detail-panel">
           <div className="panel-head">
             <div>
-              <p className="eyebrow">Selected record</p>
-              <h2>{selectedLead ? selectedLead.name : 'Customer detail'}</h2>
+              <p className="eyebrow">{t('dashboard.selectedRecord')}</p>
+              <h2>{selectedLead ? selectedLead.name : t('dashboard.customerDetail')}</h2>
             </div>
           </div>
           {selectedLead ? (
             <dl className="facts wide-facts">
-              <div><dt>Record ID</dt><dd>{selectedLead.id}</dd></div>
-              <div><dt>Version</dt><dd>{selectedLead.version}</dd></div>
-              <div><dt>Contact</dt><dd>{selectedLead.contact ?? 'Not set'}</dd></div>
-              <div><dt>Type</dt><dd>{selectedLead.sample ? 'Sample record' : 'Real record'}</dd></div>
+              <div><dt>{t('dashboard.recordId')}</dt><dd>{selectedLead.id}</dd></div>
+              <div><dt>{t('dashboard.version')}</dt><dd>{selectedLead.version}</dd></div>
+              <div><dt>{t('dashboard.contact')}</dt><dd>{selectedLead.contact ?? t('dashboard.notSet')}</dd></div>
+              <div><dt>{t('dashboard.type')}</dt><dd>{selectedLead.sample ? t('dashboard.sampleRecord') : t('dashboard.realRecord')}</dd></div>
             </dl>
           ) : (
-            <p className="muted">Select a record from the list on the left.</p>
+            <p className="muted">{t('dashboard.selectRecord')}</p>
           )}
           {notice && <p className="notice-box" role="status">{notice}</p>}
-          <p className="fine-print">
-            Changing the assignee or locking an account invalidates the old sync cursor. When a
-            410 error is returned, the UI reloads the list instead of keeping stale data.
-          </p>
+          <p className="fine-print">{t('dashboard.cursorNote')}</p>
         </section>
 
         {canManage(session.role) && (
@@ -342,6 +353,7 @@ interface InvitePanelProps {
 }
 
 function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePanelProps) {
+  const { t, formatDate } = useI18n();
   const [role, setRole] = useState<InviteRole>('sales');
   const [sampleLeadId, setSampleLeadId] = useState('L1');
   const [issued, setIssued] = useState<IssuedInvite | null>(null);
@@ -366,11 +378,11 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
       );
       setIssued(result);
       onNotice(result.inviteUrl
-        ? 'A new invitation was issued. The link is shown only once.'
-        : 'This invitation was issued earlier; the secret token cannot be returned again.');
+        ? t('dashboard.inviteIssued')
+        : t('dashboard.inviteAlreadyIssued'));
     } catch (err) {
       if (isSessionExpired(err)) onSessionExpired();
-      else setError(friendlyError(err));
+      else setError(friendlyError(err, t));
     } finally {
       setBusy(false);
     }
@@ -382,7 +394,7 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
       await navigator.clipboard.writeText(issued.inviteUrl);
       setCopied(true);
     } catch {
-      setError('The browser blocked automatic copying. Select and copy the link below.');
+      setError(t('dashboard.copyBlocked'));
     }
   };
 
@@ -393,10 +405,10 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
     try {
       await api.revokeInvite(csrf, issued.id);
       setIssued(null);
-      onNotice('Pending invitation revoked.');
+      onNotice(t('dashboard.inviteRevoked'));
     } catch (err) {
       if (isSessionExpired(err)) onSessionExpired();
-      else setError(friendlyError(err));
+      else setError(friendlyError(err, t));
     } finally {
       setBusy(false);
     }
@@ -406,30 +418,30 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
     <section className="panel">
       <div className="panel-head">
         <div>
-          <p className="eyebrow">M01 · Issue and revoke invitations</p>
-          <h2>Invite a member</h2>
+          <p className="eyebrow">{t('dashboard.inviteEyebrow')}</p>
+          <h2>{t('dashboard.inviteTitle')}</h2>
         </div>
         <UserPlus size={18} />
       </div>
       <form className="stack" onSubmit={submit}>
         <div className="form-row">
           <label>
-            Role
+            {t('dashboard.role')}
             <select value={role} onChange={(e) => setRole(e.target.value as InviteRole)}>
-              <option value="sales">Sales</option>
-              <option value="care">Customer care</option>
-              <option value="manager">Manager</option>
-              <option value="trainer">Trainer</option>
+              <option value="sales">{t('dashboard.optionSales')}</option>
+              <option value="care">{t('dashboard.optionCare')}</option>
+              <option value="manager">{t('dashboard.optionManager')}</option>
+              <option value="trainer">{t('dashboard.optionTrainer')}</option>
             </select>
           </label>
           <label>
-            Sample record to assign
+            {t('dashboard.sampleLeadLabel')}
             <input
               list="sample-leads"
               value={sampleLeadId}
               disabled={!frontline}
               onChange={(e) => setSampleLeadId(e.target.value)}
-              placeholder={frontline ? 'L1' : 'Not applicable'}
+              placeholder={frontline ? 'L1' : t('dashboard.sampleLeadNotApplicable')}
             />
             <datalist id="sample-leads">
               {sampleChoices.map((lead) => <option key={lead.id} value={lead.id}>{lead.name}</option>)}
@@ -437,16 +449,16 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
           </label>
         </div>
         <p className="fine-print">
-          Only Sales and Customer care can be assigned a sample record. Managers can invite only with an active authorization.
+          {t('dashboard.inviteNote')}
         </p>
         {error && <p className="error-box" role="alert">{error}</p>}
         <div className="button-row">
           <button className="button primary" type="submit" disabled={busy}>
-            {busy ? 'Issuing…' : 'Issue invitation'}
+            {busy ? t('dashboard.issuing') : t('dashboard.issueInvite')}
           </button>
           {issued && (
             <button className="button secondary" type="button" onClick={() => void revoke()} disabled={busy}>
-              Revoke {issued.id}
+              {t('dashboard.revoke', { id: issued.id })}
             </button>
           )}
         </div>
@@ -454,19 +466,19 @@ function InvitePanel({ api, csrf, leads, onSessionExpired, onNotice }: InvitePan
       {issued && (
         <div className="invite-result">
           <div className="invite-meta">
-            <span>Invitation code <strong>{issued.id}</strong></span>
-            <span>Expires {formatDate(issued.expiresAt)}</span>
+            <span>{t('dashboard.invitationCode')} <strong>{issued.id}</strong></span>
+            <span>{t('dashboard.expires', { date: formatDate(issued.expiresAt) })}</span>
           </div>
           {issued.inviteUrl ? (
             <>
               <code className="invite-url">{issued.inviteUrl}</code>
               <button className="button ghost" type="button" onClick={() => void copy()}>
                 {copied ? <Check size={15} /> : <Copy size={15} />}
-                {copied ? 'Copied' : 'Copy link'}
+                {copied ? t('dashboard.copied') : t('dashboard.copyLink')}
               </button>
             </>
           ) : (
-            <p className="muted">The secret token is returned only once for a new invitation. If lost, revoke it and issue a new one.</p>
+            <p className="muted">{t('dashboard.inviteSecretNote')}</p>
           )}
         </div>
       )}
@@ -481,6 +493,7 @@ interface LockPanelProps {
 }
 
 function LockPanel({ api, csrf, onSessionExpired }: LockPanelProps) {
+  const { t } = useI18n();
   const [memberId, setMemberId] = useState('');
   const [result, setResult] = useState<MemberState | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -497,7 +510,7 @@ function LockPanel({ api, csrf, onSessionExpired }: LockPanelProps) {
       setResult(await api.lockMember(csrf, id));
     } catch (err) {
       if (isSessionExpired(err)) onSessionExpired();
-      else setError(friendlyError(err));
+      else setError(friendlyError(err, t));
     } finally {
       setBusy(false);
     }
@@ -512,7 +525,7 @@ function LockPanel({ api, csrf, onSessionExpired }: LockPanelProps) {
       setResult(await api.memberState(id));
     } catch (err) {
       if (isSessionExpired(err)) onSessionExpired();
-      else setError(friendlyError(err));
+      else setError(friendlyError(err, t));
     } finally {
       setBusy(false);
     }
@@ -522,37 +535,40 @@ function LockPanel({ api, csrf, onSessionExpired }: LockPanelProps) {
     <section className="panel">
       <div className="panel-head">
         <div>
-          <p className="eyebrow">M01 · Lock and revoke sessions</p>
-          <h2>Lock member</h2>
+          <p className="eyebrow">{t('dashboard.lockEyebrow')}</p>
+          <h2>{t('dashboard.lockTitle')}</h2>
         </div>
         <Lock size={18} />
       </div>
       <form className="stack" onSubmit={lock}>
         <label>
-          Member ID
+          {t('dashboard.memberId')}
           <input
             value={memberId} onChange={(e) => setMemberId(e.target.value)}
-            placeholder="Paste the member ID received after accepting an invitation"
+            placeholder={t('dashboard.memberIdPlaceholder')}
           />
         </label>
         {error && <p className="error-box" role="alert">{error}</p>}
         <div className="button-row">
           <button className="button primary" type="submit" disabled={busy || !memberId.trim()}>
-            Lock account
+            {t('dashboard.lockAccount')}
           </button>
           <button className="button secondary" type="button" onClick={() => void check()} disabled={busy || !memberId.trim()}>
-            Read state
+            {t('dashboard.readState')}
           </button>
         </div>
       </form>
       {result && (
         <p className="notice-box" role="status">
-          <strong>{result.memberId}</strong> · status <strong>{result.state}</strong> · epoch {result.epoch}
+          {t('dashboard.memberStateLine', {
+            id: result.memberId,
+            state: result.state,
+            epoch: result.epoch,
+          })}
         </p>
       )}
       <p className="fine-print">
-        Locking increments the auth epoch, revokes current sessions and blocks assigned records. If the
-        response is lost, read the state again before reporting completion.
+        {t('dashboard.lockNote')}
       </p>
     </section>
   );

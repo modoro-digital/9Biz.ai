@@ -1,5 +1,6 @@
 // Pure client helpers + typed fetch wrapper. State that must survive reload
 // lives in the HttpOnly cookie; CSRF stays in memory only.
+import { errorKey, type Translator } from './i18n/core';
 
 export type Role = 'owner' | 'manager' | 'sales' | 'care' | 'trainer';
 
@@ -152,29 +153,16 @@ export function isCursorReset(error: unknown): boolean {
   return error instanceof ApiError && error.status === 410;
 }
 
-const MESSAGES: Record<string, string> = {
-  INVALID_REQUEST: 'Invalid request.',
-  VALIDATION_FAILED: 'The data is missing or in the wrong format.',
-  SESSION_INVALID: 'Your session expired. Please sign in again.',
-  FORBIDDEN: 'You do not have permission to perform this action.',
-  ORIGIN_DENIED: 'Request origin is not allowed. Open the app from the correct server address.',
-  NOT_FOUND: 'The requested data was not found in your permitted scope.',
-  LOGIN_REQUIRED: 'This email already has an account. Sign in instead of reusing the invitation.',
-  CONFLICT: 'The data changed or conflicts with an existing key. Reload and try again.',
-  LEAD_CONFLICT: 'The sample record was already assigned. Choose another record or request a new invitation.',
-  INVITE_UNAVAILABLE: 'This invitation is no longer valid. Ask a manager to issue a new code.',
-  CURSOR_RESET: 'The sync cursor is stale. The list will be reloaded.',
-  VERSION_CONFLICT: 'The version changed. Read the latest state before continuing.',
-  RATE_LIMITED: 'You are acting too quickly. Please wait a moment.',
-  UNAVAILABLE: 'The service is temporarily unavailable. Your changes were not recorded.',
-};
-
-export function friendlyError(error: unknown): string {
+export function friendlyError(error: unknown, t: Translator): string {
   if (error instanceof ApiError) {
-    const base = MESSAGES[error.code] ?? 'Something went wrong.';
-    return `${base} (${error.code}, request ${error.requestId})`;
+    const message = t(errorKey(error.code));
+    return t('error.detail', {
+      message,
+      code: error.code,
+      requestId: error.requestId,
+    });
   }
-  return 'Could not reach the server. Check your connection and try again.';
+  return t('error.NETWORK');
 }
 
 export function makeIdempotencyKey(): string {
@@ -324,21 +312,6 @@ export class Api {
   }
 }
 
-export const ROLE_LABELS: Record<Role, string> = {
-  owner: 'Owner',
-  manager: 'Manager',
-  sales: 'Sales',
-  care: 'Customer care',
-  trainer: 'Trainer',
-};
-
 export function canManage(role: Role): boolean {
   return role === 'owner' || role === 'manager';
-}
-
-export function formatDate(value: string | null): string {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString('en-US');
 }

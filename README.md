@@ -194,7 +194,7 @@ crates/
   adapters/     SQLite stores, security, channels, models, plugins, MCP
 apps/
   server/       9bizd: HTTP API (/v1), WebSocket (/v1/events), host routing
-  web/          React + Vite web app
+  web/          React + Vite web app, including the shared i18n module in src/i18n/
   desktop/      Optional shell that opens the web app
   tunnel/       Optional remote-access tunnel configuration
 agents/         Built-in agent manifests (sales, care)
@@ -213,6 +213,24 @@ output/         Exported PDF/DOCX/ZIP deliverables
 - `package.json` / `package-lock.json` manage the web toolchain (Vite, TypeScript, tests).
 - `migrations/control/0001_initial.sql` and `migrations/workspace/0001_initial.sql` are kept byte-identical to the contracts in `docs/sad/contracts/`.
 - Dependencies point one way: `apps/server → adapters → usecases → ports → domain`. `domain` stays free of SQL, HTTP and IO; `unsafe_code = "forbid"` applies across the Rust workspace.
+
+## Internationalization (i18n)
+
+The shared UI i18n module lives in `apps/web/src/i18n/` and is used by the web app (`apps/web`) and the optional desktop shell (`apps/desktop/ui`).
+
+| Path | Purpose |
+|---|---|
+| `apps/web/src/i18n/messages/en.ts` | Source-of-truth message catalogue (English). `MessageKey` is derived from it; source code and default UI copy stay English. |
+| `apps/web/src/i18n/messages/vi.ts` | Vietnamese catalogue typed as `Record<MessageKey, string>`, so a missing key fails the TypeScript build. |
+| `apps/web/src/i18n/core.ts` | Pure helpers with no React dependency: `translate`, `resolveLocale`, `formatDateValue`, `errorKey`, `ROLE_KEYS`, `LOCALE_STORAGE_KEY`. |
+| `apps/web/src/i18n/index.tsx` | `I18nProvider`, `useI18n()` (`locale`, `setLocale`, `t`, `formatDate`); sets `<html lang>` and persists the choice in `localStorage["9biz.locale"]`. |
+| `apps/web/src/i18n/LanguageSwitch.tsx` | Compact EN / VI switcher shown on login, join, dashboard and the desktop shell. |
+
+- **Detection order:** stored choice in `localStorage["9biz.locale"]` → browser language (`vi*` → `vi`) → English (`en`, default).
+- **Usage:** components call `const { t, formatDate } = useI18n()` and render `t('some.key', { name })`; never hardcode UI copy in TSX. API error codes are mapped by `friendlyError(error, t)` / `errorKey(code)` to `error.<CODE>` and fall back to `error.unknown`; dates use `formatDate(value)` instead of `toLocaleString` with a hardcoded locale.
+- **Adding a language:** add its code to `Locale` / `SUPPORTED_LOCALES` and `CATALOGS` in `core.ts`, create `messages/<code>.ts` implementing `Record<MessageKey, string>`, add its label to `LanguageSwitch.tsx`, and cover it in `tests/web/i18n.test.ts` (run by `npm run test:ci`).
+- **Adding a string:** add the key to `messages/en.ts` (English source) and `messages/vi.ts` in the same change; TypeScript enforces catalog parity.
+- **Language policy:** all source code, comments, logs, errors, fixtures and default UI strings in Git are English; non-English copy belongs only in dedicated locale catalogs such as `messages/vi.ts`. Documentation under `docs/` may be split into `docs/en/` and `docs/vi/` (or use explicit `*.en.md` / `*.vi.md` suffixes).
 
 ## Deployment
 

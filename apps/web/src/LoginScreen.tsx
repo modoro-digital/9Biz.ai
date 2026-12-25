@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { Api, friendlyError, type SessionInfo } from './client';
+import { useI18n } from './i18n';
+import { LanguageSwitch } from './i18n/LanguageSwitch';
 
 interface Props {
   onSignedIn: (session: SessionInfo) => void;
@@ -8,6 +10,7 @@ interface Props {
 }
 
 export function LoginScreen({ onSignedIn, bootError }: Props) {
+  const { t } = useI18n();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -22,7 +25,7 @@ export function LoginScreen({ onSignedIn, bootError }: Props) {
       const session = await new Api().login(email.trim(), password);
       onSignedIn(session);
     } catch (err) {
-      setError(friendlyError(err));
+      setError(friendlyError(err, t));
     } finally {
       setBusy(false);
     }
@@ -31,22 +34,23 @@ export function LoginScreen({ onSignedIn, bootError }: Props) {
   return (
     <main className="auth-shell">
       <section className="auth-card">
-        <div className="brand-mark" aria-hidden="true"><ShieldCheck size={22} /></div>
-        <p className="eyebrow">9BIZ.AI · Internal build</p>
-        <h1>Business sign-in</h1>
-        <p className="muted">
-          Data is isolated by company domain. Each account sees only records within its granted scope.
-        </p>
+        <div className="auth-top">
+          <div className="brand-mark" aria-hidden="true"><ShieldCheck size={22} /></div>
+          <LanguageSwitch />
+        </div>
+        <p className="eyebrow">{t('login.eyebrow')}</p>
+        <h1>{t('login.title')}</h1>
+        <p className="muted">{t('login.subtitle')}</p>
         <form className="stack" onSubmit={submit}>
           <label>
-            Email
+            {t('login.email')}
             <input
               type="email" required autoComplete="username" value={email}
               onChange={(e) => setEmail(e.target.value)} placeholder="owner@example.invalid"
             />
           </label>
           <label>
-            Password
+            {t('login.password')}
             <input
               type="password" required autoComplete="current-password" value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -55,13 +59,10 @@ export function LoginScreen({ onSignedIn, bootError }: Props) {
           {bootError && !error && <p className="error-box" role="status">{bootError}</p>}
           {error && <p className="error-box" role="alert">{error}</p>}
           <button className="button primary wide" disabled={busy} type="submit">
-            {busy ? 'Signing in…' : 'Sign in'}
+            {busy ? t('login.signingIn') : t('login.signIn')}
           </button>
         </form>
-        <p className="fine-print">
-          The session uses an HttpOnly cookie and stores no access token in localStorage. Reloading
-          the page restores the session from the server.
-        </p>
+        <p className="fine-print">{t('login.finePrint')}</p>
       </section>
     </main>
   );

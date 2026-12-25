@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ShieldCheck } from 'lucide-react';
-import { Api, friendlyError, ROLE_LABELS, type Accepted, type Preview } from './client';
+import { Api, friendlyError, type Accepted, type Preview } from './client';
+import { ROLE_KEYS, useI18n } from './i18n';
+import { LanguageSwitch } from './i18n/LanguageSwitch';
 
 interface Props {
   token: string;
@@ -10,6 +12,7 @@ interface Props {
 const api = new Api();
 
 export function JoinScreen({ token, onGoToLogin }: Props) {
+  const { t, formatDate } = useI18n();
   const [preview, setPreview] = useState<Preview | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [email, setEmail] = useState('');
@@ -21,16 +24,16 @@ export function JoinScreen({ token, onGoToLogin }: Props) {
   useEffect(() => {
     let active = true;
     if (!token) {
-      setLoadError('The link has no valid invitation token.');
+      setLoadError(t('join.invalidToken'));
       return;
     }
     api.preview(token).then((value) => {
       if (active) setPreview(value);
     }).catch((error: unknown) => {
-      if (active) setLoadError(friendlyError(error));
+      if (active) setLoadError(friendlyError(error, t));
     });
     return () => { active = false; };
-  }, [token]);
+  }, [token, t]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -42,7 +45,7 @@ export function JoinScreen({ token, onGoToLogin }: Props) {
       setAccepted(result);
       setPassword('');
     } catch (error) {
-      setSubmitError(friendlyError(error));
+      setSubmitError(friendlyError(error, t));
     } finally {
       setBusy(false);
     }
@@ -51,43 +54,45 @@ export function JoinScreen({ token, onGoToLogin }: Props) {
   return (
     <main className="auth-shell">
       <section className="auth-card">
-        <div className="brand-mark" aria-hidden="true"><ShieldCheck size={22} /></div>
-        <p className="eyebrow">9BIZ.AI · Member invitation</p>
+        <div className="auth-top">
+          <div className="brand-mark" aria-hidden="true"><ShieldCheck size={22} /></div>
+          <LanguageSwitch />
+        </div>
+        <p className="eyebrow">{t('join.eyebrow')}</p>
         {accepted ? (
           <>
-            <h1>Account created</h1>
+            <h1>{t('join.accountCreated')}</h1>
             <p className="muted">
-              Role <strong>{ROLE_LABELS[accepted.role]}</strong> has been recorded. Sign in to
-              open the records assigned to you.
+              {t('join.roleRecorded', { role: t(ROLE_KEYS[accepted.role]) })}
             </p>
-            <button className="button primary wide" onClick={onGoToLogin}>Go to sign in</button>
+            <button className="button primary wide" onClick={onGoToLogin}>{t('join.goToLogin')}</button>
           </>
         ) : loadError ? (
           <>
-            <h1>Could not open invitation</h1>
+            <h1>{t('join.cannotOpen')}</h1>
             <p className="error-box" role="alert">{loadError}</p>
-            <p className="muted">The code is single-use and may have expired or been revoked.</p>
-            <button className="button secondary wide" onClick={onGoToLogin}>Open sign-in page</button>
+            <p className="muted">{t('join.singleUseNote')}</p>
+            <button className="button secondary wide" onClick={onGoToLogin}>{t('join.openLogin')}</button>
           </>
         ) : !preview ? (
-          <p className="muted" aria-live="polite">Checking invitation…</p>
+          <p className="muted" aria-live="polite">{t('join.checking')}</p>
         ) : (
           <>
-            <h1>Join {preview.workspaceName}</h1>
+            <h1>{t('join.joinWorkspace', { workspace: preview.workspaceName })}</h1>
             <dl className="facts">
-              <div><dt>Role</dt><dd>{ROLE_LABELS[preview.role]}</dd></div>
-              <div><dt>Expires</dt><dd>{new Date(preview.expiresAt).toLocaleString('en-US')}</dd></div>
+              <div><dt>{t('join.role')}</dt><dd>{t(ROLE_KEYS[preview.role])}</dd></div>
+              <div><dt>{t('join.expires')}</dt><dd>{formatDate(preview.expiresAt)}</dd></div>
             </dl>
             <form className="stack" onSubmit={submit}>
               <label>
-                Email
+                {t('join.email')}
                 <input
                   type="email" required autoComplete="email" value={email}
-                  onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com"
+                  onChange={(e) => setEmail(e.target.value)} placeholder={t('join.emailPlaceholder')}
                 />
               </label>
               <label>
-                New password (minimum 15 characters)
+                {t('join.newPassword')}
                 <input
                   type="password" required minLength={15} maxLength={128} autoComplete="new-password"
                   value={password} onChange={(e) => setPassword(e.target.value)}
@@ -95,13 +100,10 @@ export function JoinScreen({ token, onGoToLogin }: Props) {
               </label>
               {submitError && <p className="error-box" role="alert">{submitError}</p>}
               <button className="button primary wide" disabled={busy} type="submit">
-                {busy ? 'Creating account…' : 'Create account'}
+                {busy ? t('join.creatingAccount') : t('join.createAccount')}
               </button>
             </form>
-            <p className="fine-print">
-              Invitations are only for creating a new account. If the email already belongs to the
-              team, sign in instead of reusing this link.
-            </p>
+            <p className="fine-print">{t('join.finePrint')}</p>
           </>
         )}
       </section>

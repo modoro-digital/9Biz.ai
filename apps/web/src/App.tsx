@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Api, friendlyError, isSessionExpired, type SessionInfo } from './client';
 import { Dashboard } from './Dashboard';
+import { useI18n } from './i18n';
 import { JoinScreen } from './JoinScreen';
 import { LoginScreen } from './LoginScreen';
 
@@ -12,11 +13,16 @@ function joinTokenFromLocation(): string | null {
 }
 
 export function App() {
+  const { t } = useI18n();
   const [joinToken, setJoinToken] = useState<string | null>(() => joinTokenFromLocation());
   const [session, setSession] = useState<SessionInfo | null>(null);
   const [booting, setBooting] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
   const api = useMemo(() => new Api(() => session?.csrf), [session?.csrf]);
+
+  useEffect(() => {
+    document.title = t('app.documentTitle');
+  }, [t]);
 
   useEffect(() => {
     if (joinToken !== null) {
@@ -28,12 +34,12 @@ export function App() {
       if (active) setSession(current);
     }).catch((error: unknown) => {
       if (!active) return;
-      if (!isSessionExpired(error)) setBootError(friendlyError(error));
+      if (!isSessionExpired(error)) setBootError(friendlyError(error, t));
     }).finally(() => {
       if (active) setBooting(false);
     });
     return () => { active = false; };
-  }, [api, joinToken]);
+  }, [api, joinToken, t]);
 
   const goToLogin = useCallback(() => {
     window.history.replaceState(null, '', '/');
@@ -43,8 +49,8 @@ export function App() {
 
   const onSessionExpired = useCallback(() => {
     setSession(null);
-    setBootError('Your session expired or the account was locked. Please sign in again.');
-  }, []);
+    setBootError(t('app.sessionExpired'));
+  }, [t]);
 
   const logout = useCallback(async () => {
     if (!session) return;
@@ -60,7 +66,7 @@ export function App() {
     return (
       <main className="auth-shell">
         <section className="auth-card">
-          <p className="muted" aria-live="polite">Restoring session…</p>
+          <p className="muted" aria-live="polite">{t('app.restoring')}</p>
         </section>
       </main>
     );

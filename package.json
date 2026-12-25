@@ -15,7 +15,7 @@
     "build:desktop": "npm run build:desktop-ui && cargo build --locked -p ninebiz-desktop --features custom-protocol -p ninebiz-server",
     "desktop": "npm run build:desktop && cargo run --locked -p ninebiz-desktop --features custom-protocol",
     "typecheck": "tsc --noEmit",
-    "test:ci": "npm run typecheck && npm run check:structure && node --import tsx --test tests/web/client.test.ts",
+    "test:ci": "npm run typecheck && npm run check:structure && node --import tsx --test tests/web/client.test.ts tests/web/i18n.test.ts",
     "check:structure": "node scripts/check-structure.mjs"
   },
   "dependencies": {

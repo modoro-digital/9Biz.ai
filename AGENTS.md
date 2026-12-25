@@ -56,7 +56,21 @@
 
 - **Repo-level project documents must be written in English** — `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, root guides, PR/issue templates, code comments, commit messages, error strings and API docs.
 - **Documents under `docs/` may be split into language subfolders** (`docs/en/…`, `docs/vi/…`) or use an explicit language suffix (existing `*.vi.md`, `*.en.md`). New docs default to English under `docs/en/` unless the task asks for Vietnamese; Vietnamese-only documentation goes under `docs/vi/` (keep existing files/links working until migrated).
-- **All source code, comments, logs, error strings, fixtures and UI source strings in Git must be English.** Localization, if needed later, belongs in dedicated locale resource files (e.g. `locales/vi.*`), not hardcoded in source files.
+- **All source code, comments, logs, error strings, fixtures and UI source strings in Git must be English.** Localization belongs only in dedicated locale catalogs under `apps/web/src/i18n/messages/` (currently `en.ts` and `vi.ts`), never hardcoded in components or server code.
+
+### 6.1 UI internationalization (i18n) — mandatory rules
+
+- Shared module: `apps/web/src/i18n/` (also imported by `apps/desktop/ui`). Do not create a second, divergent i18n layer.
+  - `messages/en.ts`: source-of-truth catalog; `MessageKey = keyof typeof en`.
+  - `messages/vi.ts`: `Record<MessageKey, string>`; both catalogs must be updated in the same change (typecheck enforces parity).
+  - `core.ts`: pure functions (`translate`, `resolveLocale`, `formatDateValue`, `errorKey`, `ROLE_KEYS`) with no React import, safe to test in Node.
+  - `index.tsx`: `I18nProvider` + `useI18n()` returning `{ locale, setLocale, t, formatDate }`; sets `<html lang>` and stores the choice in `localStorage["9biz.locale"]`. Detection order: stored value → browser language (`vi*` → `vi`) → English default.
+  - `LanguageSwitch.tsx`: the only language switcher component; include it on user-facing screens.
+- **Never hardcode UI copy** in TSX/TS: use `const { t, formatDate } = useI18n()` and `t('key', { var })`. Use `formatDate(value)` for dates instead of `toLocaleString('en-US')` / `'vi-VN'` in components.
+- **API errors:** server returns stable error codes; map via `friendlyError(error, t)` (which calls `errorKey(code)`) to `error.<CODE>` keys, falling back to `error.unknown`. Never render raw backend messages or arbitrary payload text.
+- **Role labels / shared labels:** use `ROLE_KEYS[role]` with `t(...)`; do not keep a separate hardcoded label map.
+- **Adding a locale:** extend `Locale` / `SUPPORTED_LOCALES` / `CATALOGS` in `core.ts`, add `messages/<code>.ts` typed `Record<MessageKey, string>`, add a `LanguageSwitch` option, and update `tests/web/i18n.test.ts`.
+- **Tests:** `tests/web/i18n.test.ts` must keep passing under `npm run test:ci` (catalog parity, interpolation, locale resolution, error-code fallback, date formatting).
 
 ## 7. Code conventions
 
