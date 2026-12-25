@@ -1,6 +1,6 @@
 # Danh sách màn hình và cây menu 9BIZ.AI
 
-> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
+> **Trạng thái (25/12/2026):** danh sách 67 màn đầu đã được duyệt. 17 màn thêm sau đó theo yêu cầu về người phụ trách trợ lý, quyền dữ liệu, ticket, CRM cơ bản, cách tổ chức dữ liệu, lịch, khởi đầu và nối điện thoại đang chờ duyệt. Ngày 26/12/2026 đã vẽ xong cả 84 màn. Đây là đích thiết kế, không phải phần đã lập trình. Khi khác với `docs/sad/`, SAD là căn cứ.
 
 **84 màn hình, 8 mục menu chính, ba đợt:** 59 màn đợt 1, 16 màn đợt 2, 9 màn đợt 3. Đợt 1 tăng từ 39 lên 59: 17 màn mới, và 3 màn E4, E5, I1 chuyển lên từ đợt 2.
 
@@ -332,6 +332,7 @@ App điện thoại riêng, đăng bài mạng xã hội và trang bán hàng. R
 - **J15 đến J17 Data model.** Cần chốt cách lưu trường tự thêm trước khi tạo bảng khách hàng, vì sửa sau rất tốn. Nên khóa kiểu trường khi đã có dữ liệu.
 - **F12, F13 đặt lịch.** Đây là trang công khai đầu tiên của máy chủ khách: cần chống spam, giới hạn số lần đặt và chống trùng giờ. Khách chỉ mở được khi máy chủ có đường truy cập từ xa (J10). Doanh nghiệp không nhận lịch thì ẩn cả hai.
 - **F11 giờ dự kiến xong.** Lấy từ thời gian của các việc tương tự. Chưa đủ dữ liệu thì chỉ hiện hạn chót, không đoán.
+- **K1, K2, K5, G9, G10.** Giá gói, phần thưởng giới thiệu và giá trợ lý trong bản thiết kế chỉ là số ví dụ, chưa được quyết.
 - **J19 Mobile app.** README xếp app điện thoại vào giai đoạn 3, SAD để app native lại sau. Trong lúc chờ, mã quét mở bản web trên điện thoại và thêm vào màn hình chính.
 - **J5 Connect a channel.** SAD và RD còn khác nhau về Zalo. Thứ tự các kênh đầu tiên cũng chưa chốt.
 - **E7 Sequence editor.** Mỗi kênh có giới hạn gửi tin riêng. Màn này phải báo giới hạn trước khi gửi.
