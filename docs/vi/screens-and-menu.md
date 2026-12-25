@@ -203,8 +203,8 @@
 | Mã | Màn hình | Chức năng | Đợt |
 | --- | --- | --- | --- |
 | F1 | Board | Bảng việc chung của người và trợ lý. Kéo thả, lọc theo người, trợ lý, hạn. | 1 |
-| F2 | Task details | Mục tiêu, tiến độ, kết quả, vướng mắc, bình luận, việc con và việc phải xong trước. Duyệt hoặc trả lại. | 1 |
-| F3 | Approvals | Một nơi để duyệt giảm giá, hoàn tiền, đăng bài, mua hàng. Trợ lý hỏi người phụ trách trước, vượt hạn mức mới lên cấp trên. Duyệt, sửa hoặc từ chối, xem lịch sử. | 1 |
+| F2 | Task details | Mục tiêu, tiến độ, kết quả, vướng mắc, bình luận, việc con và việc phải xong trước. Duyệt hoặc trả lại. Người review chọn được người hoặc trợ lý khác, kết quả review kèm lý do. | 1 |
+| F3 | Approvals | Một nơi để duyệt giảm giá, hoàn tiền, đăng bài, mua hàng. Trợ lý hỏi người phụ trách trước, vượt hạn mức mới lên cấp trên. Duyệt, sửa hoặc từ chối, xem lịch sử. Mỗi yêu cầu hiện trợ lý khác đã kiểm tra thế nào. | 1 |
 | F4 | Missions | Đặt mục tiêu kinh doanh và theo dõi các chiến dịch đang chạy. | 2 |
 | F5 | Mission details | Nhóm khách, kế hoạch, trợ lý tham gia, chi phí và doanh thu của một chiến dịch. | 2 |
 | F6 | Schedules | Danh sách việc tự chạy theo giờ hoặc theo sự kiện, tạm dừng hoặc chạy ngay. Báo việc bị lỡ khi máy chủ tắt, chọn chạy bù hoặc bỏ qua. | 2 |
@@ -233,7 +233,7 @@
 | G9 | Agent Store | Tìm và so sánh trợ lý làm sẵn theo ngành, giá, đánh giá. | 3 |
 | G10 | Store listing | Trợ lý làm được gì, giá bao nhiêu, cần quyền nào. Cài đặt sau khi đồng ý. | 3 |
 | G11 | Agent data access | Quyền đọc, truy vấn, ghi của trợ lý theo từng đối tượng dữ liệu: được phép, chỉ khách phụ trách, phải hỏi, không bao giờ. Kiểm tra thử một quyền. | 1 |
-| G12 | Agent autonomy | Mức tự chủ theo từng loại việc: gợi ý, hỏi trước, tự làm trong hạn mức. Làm đúng đủ nhiều thì đề nghị lên mức, sai thì tự hạ. Có việc không bao giờ được tự làm. | 1 |
+| G12 | Agent autonomy | Mức tự chủ theo từng loại việc: gợi ý, hỏi trước, tự làm trong hạn mức. Làm đúng đủ nhiều thì đề nghị lên mức, sai thì tự hạ. Có việc không bao giờ được tự làm. Chọn ai kiểm tra việc của trợ lý: người hoặc trợ lý khác. | 1 |
 
 ### H. Knowledge và I. Analytics
 
@@ -422,6 +422,7 @@
 2. Lên mức phải có số liệu và một người đồng ý. Sai thì hạ mức ngay và báo người phụ trách.
 3. Tự chủ không thay cho người phụ trách: vượt hạn mức vẫn phải hỏi.
 4. Luật tự động không cho trợ lý thêm quyền.
+5. Trợ lý này kiểm tra trợ lý kia. Không trợ lý nào tự kiểm tra việc của mình.
 
 **Ưu đãi**
 
